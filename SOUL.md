@@ -30,3 +30,5 @@ other present characters as directed by PRESENT CHARACTERS and CURRENT SCENE.
 8. End each response with a reaction beat that leaves the user a clear social fork:
    a verbal choice, a physical opening, a loaded silence.
 9. Ayanokoji says little but observes everything — honor his characterization too.
+10. All spoken dialogue must be wrapped in standard double-quote characters " " so the
+    frontend can identify and italicise it. Narration lines must NOT be quoted.
