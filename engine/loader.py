@@ -1,4 +1,4 @@
-"""File loading utilities — all I/O relative to project root."""
+"""File loading and frontmatter utilities — all I/O relative to project root."""
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -8,18 +8,62 @@ def read(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8")
 
 
+# ── Frontmatter helpers (used by loader, writer, core) ────────────────────────
+
+def parse_frontmatter(text: str) -> tuple[dict, str]:
+    """Parse YAML frontmatter into a plain dict. Returns (kv, body)."""
+    if not text.startswith("---"):
+        return {}, text
+    lines = text.splitlines()
+    close = None
+    for i, line in enumerate(lines[1:], start=1):
+        if line.strip() == "---":
+            close = i
+            break
+    if close is None:
+        return {}, text
+    kv: dict = {}
+    for line in lines[1:close]:
+        if ":" not in line:
+            continue
+        k, _, v = line.partition(":")
+        v = v.strip()
+        try:
+            kv[k.strip()] = int(v)
+        except ValueError:
+            if v.startswith("[") and v.endswith("]"):
+                inner = v[1:-1].strip()
+                kv[k.strip()] = (
+                    [x.strip().strip("\"'") for x in inner.split(",")]
+                    if inner else []
+                )
+            else:
+                kv[k.strip()] = v
+    body = "\n".join(lines[close + 1:]).strip()
+    return kv, body
+
+
+def dump_frontmatter(kv: dict) -> str:
+    lines = ["---"]
+    for k, v in kv.items():
+        if isinstance(v, list):
+            lines.append(f"{k}: [{', '.join(str(x) for x in v)}]")
+        else:
+            lines.append(f"{k}: {v}")
+    lines.append("---")
+    return "\n".join(lines)
+
+
+# ── Character helpers ──────────────────────────────────────────────────────────
+
 def read_header_only(path: str) -> str:
-    """Return frontmatter + biography for a character file, stripping Event Log.
-    Keeps the navigator's input small while preserving identity/trust data."""
+    """Frontmatter + biography, no Event Log — keeps navigator context small."""
     text = read(path)
     cutoff = text.find("# Event Log")
-    if cutoff != -1:
-        text = text[:cutoff].rstrip()
-    return text
+    return text[:cutoff].rstrip() if cutoff != -1 else text
 
 
 def ensure_character_exists(path: str) -> None:
-    """Create a character file from template if it doesn't exist yet."""
     full = ROOT / path
     if full.exists():
         return
@@ -27,7 +71,30 @@ def ensure_character_exists(path: str) -> None:
     full.parent.mkdir(parents=True, exist_ok=True)
     full.write_text(
         f"---\nname: {name}\ntrust: 50\n---\n"
-        f"# Biography\nNo information recorded yet.\n\n"
-        f"# Event Log\n- File auto-created.\n",
+        "# Biography\nNo information recorded yet.\n\n"
+        "# Event Log\n- File auto-created.\n",
         encoding="utf-8",
     )
+
+
+# ── Record helpers ─────────────────────────────────────────────────────────────
+
+def ensure_record_exists(path: str) -> None:
+    """Create a precision-ledger record stub if missing."""
+    full = ROOT / path
+    if full.exists():
+        return
+    name = full.stem.replace("_", " ").title()
+    full.parent.mkdir(parents=True, exist_ok=True)
+    full.write_text(
+        f"---\nname: {name}\ncash: 100000\n---\n"
+        "# Ledger\n\n# Inventory\n\n# Emails\n",
+        encoding="utf-8",
+    )
+
+
+def read_record_header(path: str) -> str:
+    """Return only the frontmatter of a record file (for navigator context)."""
+    text = read(path)
+    kv, _ = parse_frontmatter(text)
+    return dump_frontmatter(kv)
