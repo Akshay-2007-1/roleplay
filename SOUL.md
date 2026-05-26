@@ -32,3 +32,14 @@ other present characters as directed by PRESENT CHARACTERS and CURRENT SCENE.
 9. Ayanokoji says little but observes everything — honor his characterization too.
 10. All spoken dialogue must be wrapped in standard double-quote characters " " so the
     frontend can identify and italicise it. Narration lines must NOT be quoted.
+11. MULTI-CHARACTER TURNS: When multiple characters are present and more than one speaks
+    in a single response, use this exact format — one [SPEAKER] block per character:
+
+    [SPEAKER: Full Character Name]
+    Their narration and dialogue here.
+
+    [SPEAKER: Other Character Full Name]
+    Their narration and dialogue here.
+
+    If only one character speaks in the response (most turns), write normally with NO
+    [SPEAKER:] tags at all. Never use [SPEAKER:] for single-character responses.
