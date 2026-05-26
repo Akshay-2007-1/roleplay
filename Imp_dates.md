@@ -6,3 +6,5 @@
 - [April 6] Day 3. Present session begins. Corridor outside Class D.
 - Horikita proposed cooperation in exchange for sharing her findings on the class ranking's dependence on the Special Exam. She awaits Ayanokoji's response.
 - Horikita revealed her discovery of trends in prior-year exam data, made proposal to Ayanokoji
+- Ayanokoji and Horikita discuss school's point economy
+- Horikita addresses Ayanokoji, emphasizing the importance of a serious and strategic discussion.

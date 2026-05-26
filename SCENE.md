@@ -1,7 +1,7 @@
 ---
 location: First-year corridor, near Class D entrance
 time: Afternoon, Day 3 of semester
-active_flags: [intense, strategic]
+active_flags: [intense, professional, strategic]
 ---
 
 # Context
