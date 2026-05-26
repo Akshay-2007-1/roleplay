@@ -61,8 +61,29 @@ def apply_delta(delta: dict) -> None:
         _write(path, _read(path).rstrip() + f"\n- {entry}\n")
 
     # ── Char_Pres.md — add/remove characters ──────────────────────────────────
-    adds = [s.strip() for s in (delta.get("char_pres_add") or []) if s.strip()]
+    adds_raw = [s.strip() for s in (delta.get("char_pres_add") or []) if s.strip()]
     removes = [s.strip().lower() for s in (delta.get("char_pres_remove") or []) if s.strip()]
+
+    # Validate adds: reject any entry whose key is a concatenation of two known character
+    # names — a common LLM hallucination. A valid key is a single surname, max 20 chars,
+    # no digits, and must not contain an underscore-joined pair of existing character stems.
+    known_stems = {p.stem for p in (ROOT / "characters").glob("*.md") if p.stem != "USER"}
+    def _valid_add(entry: str) -> bool:
+        key = entry.split("(")[0].strip().lower().replace(" ", "_")
+        if len(key) > 25 or not key.replace("_", "").isalpha():
+            return False
+        # Reject if the key is two known stems joined: e.g. "ayanokoji_kushida"
+        parts = key.split("_")
+        if len(parts) >= 2:
+            for i in range(1, len(parts)):
+                left  = "_".join(parts[:i])
+                right = "_".join(parts[i:])
+                if left in known_stems and right in known_stems:
+                    return False
+        return True
+
+    adds = [e for e in adds_raw if _valid_add(e)]
+
     if adds or removes:
         path = ROOT / "Char_Pres.md"
         lines = _read(path).splitlines()
