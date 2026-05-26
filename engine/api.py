@@ -32,9 +32,8 @@ class ChatRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
-    narrative: str
+    segments: list[dict]
     delta: dict
-    speaker: str
 
 
 @app.post("/chat", response_model=ChatResponse)
@@ -42,8 +41,8 @@ async def chat(req: ChatRequest):
     if not req.message.strip():
         raise HTTPException(status_code=400, detail="Empty message")
     try:
-        narrative, delta, speaker = engine.run_turn(req.message.strip())
-        return ChatResponse(narrative=narrative, delta=delta, speaker=speaker)
+        segments, delta = engine.run_turn(req.message.strip())
+        return ChatResponse(segments=segments, delta=delta)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -71,6 +70,17 @@ async def reset_session():
     engine.full_log = []
     engine.recent_turns = []
     return {"ok": True}
+
+
+@app.post("/session/full-reset")
+async def full_reset():
+    engine.full_reset()
+    return {"ok": True}
+
+
+@app.get("/history")
+async def history():
+    return engine.get_history()
 
 
 @app.get("/start-text")

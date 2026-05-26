@@ -47,9 +47,10 @@ def main() -> None:
             continue
 
         try:
-            narrative, delta, speaker = engine.run_turn(user_input)
+            segments, delta = engine.run_turn(user_input)
             _sep()
-            print(f"[ {speaker} ]\n\n{narrative}")
+            for seg in segments:
+                print(f"[ {seg['speaker']} ]\n\n{seg['text']}\n")
             _sep()
         except Exception as e:
             print(f"\n[Error: {e}]")
