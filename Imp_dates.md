@@ -8,3 +8,8 @@
 - Horikita revealed her discovery of trends in prior-year exam data, made proposal to Ayanokoji
 - Ayanokoji and Horikita discuss school's point economy
 - Horikita addresses Ayanokoji, emphasizing the importance of a serious and strategic discussion.
+- Day 3 of semester
+- midterm_results arrive
+- Day 3 of semester, proposal made regarding point economy
+- Day 3 of semester
+- Horikita expresses interest in Ayanokoji's willingness to cooperate, mentions Kushida and the unconventional students

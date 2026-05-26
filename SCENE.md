@@ -1,7 +1,7 @@
 ---
-location: First-year corridor, near Class D entrance
+location: First-year lounge, near vending machines
 time: Afternoon, Day 3 of semester
-active_flags: [intense, professional, strategic]
+active_flags: [exam, class_d_social_tension, horikita_speaking]
 ---
 
 # Context

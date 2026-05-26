@@ -1,5 +1,5 @@
 ---
-name: Horikita Ayanokoji
+name: Ike
 cash: 100000
 ---
 

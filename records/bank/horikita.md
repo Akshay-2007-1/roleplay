@@ -2,12 +2,7 @@
 name: Suzune Horikita
 cash: 100000
 ---
+
 # Ledger
-
-# Inventory
-- Student uniform (x1)
-- Textbooks (x5)
-- Student ID
-- Prior-year exam data (printed)
-
-# Emails
+- [Day 3] 0 ¥ — spoke to Ayanokoji about potential strategies
+- [no change]
