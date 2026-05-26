@@ -43,7 +43,12 @@ All providers speak the OpenAI REST format. Swap `NARRATOR_BASE_URL` + `NARRATOR
 - New ledger entries are **appended** to the `# Ledger` section of record files, never overwritten.
 - LLMs never write files — only `writer.py` does.
 - All spoken dialogue in narratives must be wrapped in standard double-quote characters `" "` so the frontend can identify and italicise it. Narration lines must NOT be quoted.
+- Multi-character turns use `[SPEAKER: Full Name]` header blocks; single-character turns write normally with no tags.
+- `writer.py` validates `char_pres_add` entries — rejects keys that are two known character stems joined by underscore (LLM hallucination guard).
 - `parse_frontmatter` / `dump_frontmatter` are shared utilities in `loader.py` — import from there, never duplicate.
+
+## Multi-Character Segments
+`run_turn()` returns `(segments, delta)` where `segments` is a list of `{speaker, text}` dicts split on `[SPEAKER: Name]` blocks. Single-character turns produce one segment with no tags. The frontend and CLI both iterate segments.
 
 ## Pass 3 Delta Schema
 ```json
@@ -95,6 +100,8 @@ All providers speak the OpenAI REST format. Swap `NARRATOR_BASE_URL` + `NARRATOR
 POST /chat            — run one turn {message: str} → {narrative, delta, speaker}
 GET  /state           — current scene + character + record frontmatter
 GET  /session-info    — {is_new, exchange_count}
-POST /session/reset   — clear dialogue_log.jsonl
-GET  /start-text      — START.md content
+POST /session/reset      — clear dialogue_log.jsonl
+POST /session/full-reset — restore day-1 state (scene, chars, records)
+GET  /history            — full log as [{type, segments}] for replay
+GET  /start-text         — START.md content
 ```
