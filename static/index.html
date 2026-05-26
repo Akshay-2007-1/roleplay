@@ -1,440 +1,645 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MASM — Classroom of the Elite</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MASM — Classroom of the Elite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+/* ── Reset & tokens ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+:root {
+  --bg:          #080c14;
+  --surface:     #0d1321;
+  --card:        #111827;
+  --card-hover:  #152035;
+  --border:      #1c2d44;
+  --border-soft: #162030;
+  --gold:        #c9a43c;
+  --gold-glow:   rgba(201,164,60,.15);
+  --gold-dim:    #6b5520;
+  --text:        #c8d4e8;
+  --text-dim:    #5a6a85;
+  --text-warm:   #ecdfc8;
+  --player-bg:   #0e1d32;
+  --player-bdr:  #1a3050;
+  --trust-hi:    #3ddc84;
+  --trust-mid:   #f0b429;
+  --trust-lo:    #e05252;
+  --radius:      10px;
+  --radius-sm:   6px;
+}
 
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
 
-    :root {
-      --bg:        #080c14;
-      --surface:   #0d1321;
-      --surface2:  #111827;
-      --border:    #1e2d44;
-      --gold:      #c9a227;
-      --gold-dim:  #7a611a;
-      --text:      #d4dbe8;
-      --text-dim:  #6b7a99;
-      --text-warm: #f0e6d3;
-      --player-bg: #0e1a2d;
-      --player-border: #1b3050;
-      --accent:    #2a4a7f;
-      --red:       #c0392b;
-      --green:     #27ae60;
-    }
+/* ── App shell — true 100dvh with no body scroll ─────────────────────────── */
+#root { height: 100dvh; height: 100vh; display: flex; }
 
-    html, body, #root { height: 100%; }
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  border-left: 1px solid var(--border-soft);
+  border-right: 1px solid var(--border-soft);
+}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
-    }
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+  gap: 12px;
+}
+.header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.header-diamond {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+.header-title {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-sub {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.btn-ghost {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--gold-dim); color: var(--gold); }
+.btn-ghost:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-    /* ── Layout ── */
-    .app {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      max-width: 860px;
-      margin: 0 auto;
-    }
+/* ── Status bar ──────────────────────────────────────────────────────────── */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 38px;
+}
+.status::-webkit-scrollbar { display: none; }
+.stat-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 0;
+  margin-right: 16px;
+  border-right: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+.stat-group:last-child { border-right: none; }
+.stat-name {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: .04em;
+}
+.trust-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 20px;
+}
+.trust-hi { color: var(--trust-hi); background: rgba(61,220,132,.1); }
+.trust-mid { color: var(--trust-mid); background: rgba(240,180,41,.1); }
+.trust-lo { color: var(--trust-lo); background: rgba(224,82,82,.1); }
+.cash-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e8c06a;
+  background: rgba(232,192,106,.08);
+  padding: 1px 6px;
+  border-radius: 20px;
+}
+.scene-loc {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-dim);
+  font-style: italic;
+  white-space: nowrap;
+  padding-left: 16px;
+}
 
-    /* ── Header ── */
-    .header {
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-      background: var(--surface);
-    }
-    .header-title {
-      font-family: 'Crimson Text', Georgia, serif;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .header-subtitle {
-      font-size: 11px;
-      color: var(--text-dim);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-    .new-game-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      font-size: 11px;
-      padding: 5px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: all 0.15s;
-    }
-    .new-game-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+/* ── Chat area ───────────────────────────────────────────────────────────── */
+/* min-height:0 is critical — without it flex children expand past parent */
+.chat {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+.chat::-webkit-scrollbar { width: 4px; }
+.chat::-webkit-scrollbar-track { background: transparent; }
+.chat::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 
-    /* ── Status bar ── */
-    .status-bar {
-      padding: 8px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      align-items: center;
-      flex-shrink: 0;
-      background: var(--surface);
-      min-height: 36px;
-    }
-    .status-chip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-    }
-    .status-label {
-      color: var(--text-dim);
-      letter-spacing: 0.05em;
-    }
-    .status-value {
-      font-weight: 600;
-      color: var(--text);
-    }
-    .status-value.cash { color: #f0c040; }
-    .status-value.trust-high { color: var(--green); }
-    .status-value.trust-mid  { color: #e0a020; }
-    .status-value.trust-low  { color: var(--red); }
-    .status-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      opacity: 0.6;
-    }
-    .scene-chip {
-      margin-left: auto;
-      font-size: 11px;
-      color: var(--text-dim);
-      font-style: italic;
-    }
+/* ── Welcome / system messages ───────────────────────────────────────────── */
+.msg-system {
+  align-self: center;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: .05em;
+  text-align: center;
+  padding: 4px 0;
+}
+.msg-welcome {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--gold-dim);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #8a9ab8;
+  white-space: pre-wrap;
+}
 
-    /* ── Chat area ── */
-    .chat-area {
-      flex: 1;
-      overflow-y: auto;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      scroll-behavior: smooth;
-    }
-    .chat-area::-webkit-scrollbar { width: 4px; }
-    .chat-area::-webkit-scrollbar-track { background: transparent; }
-    .chat-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+/* ── Character card ──────────────────────────────────────────────────────── */
+.msg-char {
+  align-self: flex-start;
+  max-width: min(88%, 640px);
+  width: 100%;
+}
+.char-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.char-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--gold-glow);
+  border-bottom: 1px solid var(--border);
+}
+.char-card-head-bar {
+  width: 3px;
+  height: 16px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.char-card-name {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.char-card-body { padding: 14px 18px; }
 
-    /* ── Welcome ── */
-    .welcome-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--gold-dim);
-      border-radius: 6px;
-      padding: 18px 20px;
-      font-family: 'Crimson Text', Georgia, serif;
-      font-size: 16px;
-      color: var(--text-dim);
-      white-space: pre-wrap;
-      line-height: 1.7;
-    }
+/* Narrative rendering */
+.narrative { display: flex; flex-direction: column; gap: 10px; }
+.np { /* narration paragraph */
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+.np em { /* quoted dialogue inside a paragraph */
+  font-family: 'Crimson Text', Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--text-warm);
+  line-height: 1.7;
+}
 
-    /* ── Character message card ── */
-    .char-card {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      max-width: 90%;
-      align-self: flex-start;
-    }
-    .char-card-header {
-      padding: 8px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(201,162,39,0.06);
-    }
-    .char-name {
-      font-family: 'Crimson Text', Georgia, serif;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-    .char-card-body {
-      padding: 14px 18px;
-    }
-    .narrative-para {
-      margin-bottom: 10px;
-      color: var(--text-dim);
-      font-size: 15px;
-      line-height: 1.75;
-    }
-    .narrative-para:last-child { margin-bottom: 0; }
-    .dialogue-text {
-      font-family: 'Crimson Text', Georgia, serif;
-      font-style: italic;
-      font-size: 17px;
-      color: var(--text-warm);
-      line-height: 1.7;
-    }
+/* ── Player bubble ───────────────────────────────────────────────────────── */
+.msg-player {
+  align-self: flex-end;
+  max-width: min(72%, 520px);
+}
+.player-bubble {
+  background: var(--player-bg);
+  border: 1px solid var(--player-bdr);
+  border-radius: var(--radius) var(--radius) 3px var(--radius);
+  padding: 10px 14px;
+}
+.player-label {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.player-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
 
-    /* ── Player message bubble ── */
-    .player-bubble {
-      align-self: flex-end;
-      background: var(--player-bg);
-      border: 1px solid var(--player-border);
-      border-radius: 8px 8px 2px 8px;
-      padding: 10px 16px;
-      max-width: 70%;
-      font-size: 15px;
-      color: var(--text);
-    }
-    .player-label {
-      font-size: 11px;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
+/* ── Error message ───────────────────────────────────────────────────────── */
+.msg-error {
+  align-self: flex-start;
+  background: rgba(224,82,82,.08);
+  border: 1px solid rgba(224,82,82,.25);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--trust-lo);
+  max-width: 80%;
+}
 
-    /* ── Loading dots ── */
-    .loading-card {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px 20px;
-      align-self: flex-start;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-dim);
-      font-size: 13px;
-    }
-    .dot-pulse { display: flex; gap: 4px; align-items: center; }
-    .dot-pulse span {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--gold-dim);
-      animation: pulse 1.2s infinite ease-in-out;
-    }
-    .dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
-    .dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes pulse {
-      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
-      40% { transform: scale(1); opacity: 1; }
-    }
+/* ── Typing indicator ────────────────────────────────────────────────────── */
+.msg-typing {
+  align-self: flex-start;
+}
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.typing-dots span {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  animation: blink 1.3s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: .18s; }
+.typing-dots span:nth-child(3) { animation-delay: .36s; }
+@keyframes blink {
+  0%,80%,100% { transform: scale(.7); opacity: .3; }
+  40% { transform: scale(1); opacity: 1; }
+}
 
-    /* ── Input area ── */
-    .input-area {
-      border-top: 1px solid var(--border);
-      padding: 14px 20px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-end;
-      flex-shrink: 0;
-      background: var(--surface);
-    }
-    .player-tag {
-      font-size: 12px;
-      color: var(--gold-dim);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding-bottom: 10px;
-      white-space: nowrap;
-    }
-    .input-wrap { flex: 1; position: relative; }
-    textarea {
-      width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      padding: 10px 14px;
-      resize: none;
-      outline: none;
-      min-height: 44px;
-      max-height: 140px;
-      line-height: 1.5;
-      transition: border-color 0.15s;
-    }
-    textarea:focus { border-color: var(--accent); }
-    textarea::placeholder { color: var(--text-dim); }
-    .send-btn {
-      background: var(--gold);
-      color: #0a0e1a;
-      border: none;
-      border-radius: 6px;
-      padding: 10px 18px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      letter-spacing: 0.04em;
-      transition: opacity 0.15s;
-      height: 44px;
-      flex-shrink: 0;
-    }
-    .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .send-btn:not(:disabled):hover { opacity: 0.85; }
+/* ── Input bar ───────────────────────────────────────────────────────────── */
+.input-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.input-prefix {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold-dim);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding-bottom: 11px;
+  flex-shrink: 0;
+  user-select: none;
+}
+.textarea-wrap { flex: 1; min-width: 0; }
+textarea {
+  display: block;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 9px 13px;
+  resize: none;
+  outline: none;
+  min-height: 40px;
+  max-height: 130px;
+  overflow-y: auto;
+  transition: border-color .15s;
+}
+textarea:focus { border-color: #2a4a7f; }
+textarea::placeholder { color: var(--text-dim); }
+textarea:disabled { opacity: .5; cursor: not-allowed; }
+.send-btn {
+  flex-shrink: 0;
+  background: var(--gold);
+  color: #0a0e14;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0 20px;
+  height: 40px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+}
+.send-btn:not(:disabled):hover { opacity: .88; }
+.send-btn:not(:disabled):active { transform: scale(.97); }
+.send-btn:disabled { opacity: .3; cursor: not-allowed; }
+.send-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-    /* ── Resuming banner ── */
-    .resume-banner {
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-dim);
-      padding: 6px;
-      letter-spacing: 0.06em;
-    }
-  </style>
+/* ── Scrollbar anchor ────────────────────────────────────────────────────── */
+.scroll-anchor { height: 1px; }
+
+/* ── Confirmation modal ──────────────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.75);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+  animation: fadeIn .12s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--trust-lo);
+  border-radius: var(--radius);
+  padding: 28px 24px 20px;
+  max-width: 380px;
+  width: 90%;
+}
+.modal-title {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 18px;
+  color: var(--trust-lo);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.modal-body {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.btn-cancel {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  transition: border-color .15s, color .15s;
+}
+.btn-cancel:hover { border-color: var(--text-dim); color: var(--text); }
+.btn-cancel:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.btn-danger {
+  background: var(--trust-lo);
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: opacity .15s;
+}
+.btn-danger:hover { opacity: .85; }
+.btn-danger:focus-visible { outline: 2px solid var(--trust-lo); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
 </head>
 <body>
 <div id="root"></div>
 
 <script type="text/babel">
-const { useState, useEffect, useRef, useCallback } = React;
+const { useState, useEffect, useRef, useCallback, Fragment } = React;
 
-// ── Dialogue renderer ──────────────────────────────────────────────────────
+/* ── Narrative renderer ─────────────────────────────────────────────────── */
+// Splits text into paragraphs, then highlights quoted "dialogue" spans.
+const QUOTE_RE = /(["""][^"""]+["""]|"[^"]+")/g;
+
 function NarrativeBlock({ text }) {
-  const paragraphs = text.split(/\n{2,}/).filter(p => p.trim());
+  const paras = text.split(/\n{2,}|\n/).filter(p => p.trim());
   return (
-    <div>
-      {paragraphs.map((para, pi) => {
-        // Split each paragraph into quoted / non-quoted segments
-        const segments = para.split(/([“”"][^“”"]+[“”"]|"[^"]+")/g);
-        const hasDialogue = segments.length > 1;
+    <div className="narrative">
+      {paras.map((para, i) => {
+        const parts = para.split(QUOTE_RE);
         return (
-          <p key={pi} className="narrative-para">
-            {segments.map((seg, si) => {
-              const isQuote = /^[“"]/.test(seg) || /[”"]$/.test(seg);
-              return isQuote
-                ? <span key={si} className="dialogue-text">{seg}</span>
-                : <span key={si}>{seg}</span>;
-            })}
+          <p key={i} className="np">
+            {parts.map((seg, j) =>
+              QUOTE_RE.test(seg)
+                ? <em key={j}>{seg}</em>
+                : <Fragment key={j}>{seg}</Fragment>
+            )}
           </p>
         );
       })}
     </div>
   );
 }
+// Reset lastIndex after each test call
+function isQuote(s) { QUOTE_RE.lastIndex = 0; return QUOTE_RE.test(s); }
 
-// ── Status bar ─────────────────────────────────────────────────────────────
-function StatusBar({ gameState }) {
-  if (!gameState) return <div className="status-bar" />;
+/* ── Status bar ─────────────────────────────────────────────────────────── */
+function StatusBar({ stats, scene }) {
+  if (!stats) return <div className="status" />;
 
-  const { scene, characters, records } = gameState;
-  const charEntries = Object.entries(characters || {});
-  const recEntries  = Object.entries(records   || {});
-
-  function trustClass(t) {
-    if (t >= 65) return 'trust-high';
-    if (t >= 35) return 'trust-mid';
-    return 'trust-low';
+  function trustCls(t) {
+    if (t == null) return '';
+    return t >= 65 ? 'trust-hi' : t >= 35 ? 'trust-mid' : 'trust-lo';
   }
 
   return (
-    <div className="status-bar">
-      {charEntries.map(([key, kv]) => (
-        <div className="status-chip" key={key}>
-          <span className="status-dot" />
-          <span className="status-label">{kv.name || key}</span>
-          {kv.trust !== undefined && (
-            <span className={`status-value ${trustClass(kv.trust)}`}>
-              ♥ {kv.trust}
-            </span>
-          )}
+    <div className="status" role="status" aria-label="Character stats">
+      {Object.entries(stats).map(([key, s]) => (
+        <div className="stat-group" key={key}>
+          <span className="stat-name">{s.name || key}</span>
+          {s.trust != null &&
+            <span className={`trust-badge ${trustCls(s.trust)}`}>♥ {s.trust}</span>}
+          {s.cash != null &&
+            <span className="cash-badge">¥{Number(s.cash).toLocaleString()}</span>}
         </div>
       ))}
-      {recEntries.map(([key, kv]) => (
-        kv.cash !== undefined && (
-          <div className="status-chip" key={key}>
-            <span className="status-label">{kv.name || key}</span>
-            <span className="status-value cash">¥{Number(kv.cash).toLocaleString()}</span>
-          </div>
-        )
-      ))}
-      {scene?.location && (
-        <span className="scene-chip">📍 {scene.location}</span>
-      )}
+      {scene?.location &&
+        <span className="scene-loc">📍 {scene.location}</span>}
     </div>
   );
 }
 
-// ── Main App ───────────────────────────────────────────────────────────────
-function App() {
-  const [messages, setMessages]   = useState([]);
-  const [input, setInput]         = useState('');
-  const [loading, setLoading]     = useState(false);
-  const [gameState, setGameState] = useState(null);
-  const [welcome, setWelcome]     = useState('');
-  const [resuming, setResuming]   = useState(false);
-  const bottomRef = useRef(null);
-  const textareaRef = useRef(null);
+/* ── Message components ─────────────────────────────────────────────────── */
+function CharMsg({ speaker, text }) {
+  return (
+    <div className="msg-char">
+      <div className="char-card">
+        <div className="char-card-head">
+          <div className="char-card-head-bar" aria-hidden="true"/>
+          <span className="char-card-name">{speaker}</span>
+        </div>
+        <div className="char-card-body">
+          <NarrativeBlock text={text} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
-  // Auto-scroll
+function PlayerMsg({ text }) {
+  return (
+    <div className="msg-player">
+      <div className="player-bubble">
+        <div className="player-label">Ayanokoji</div>
+        <div className="player-text">{text}</div>
+      </div>
+    </div>
+  );
+}
+
+function TypingIndicator() {
+  return (
+    <div className="msg-typing" aria-live="polite" aria-label="Waiting for response">
+      <div className="typing-dots">
+        <span/><span/><span/>
+      </div>
+    </div>
+  );
+}
+
+/* ── Confirmation modal ─────────────────────────────────────────────────── */
+function ConfirmModal({ title, body, confirmLabel, onConfirm, onCancel }) {
+  // Close on Escape
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const handler = e => { if (e.key === 'Escape') onCancel(); };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [onCancel]);
+  return (
+    <div className="modal-backdrop" onClick={onCancel} role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <div id="modal-title" className="modal-title">{title}</div>
+        <div className="modal-body">{body}</div>
+        <div className="modal-actions">
+          <button className="btn-cancel" onClick={onCancel}>Cancel</button>
+          <button className="btn-danger" onClick={onConfirm}>{confirmLabel || 'Confirm'}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Main App ────────────────────────────────────────────────────────────── */
+function App() {
+  const [messages,   setMessages]   = useState([]);   // rendered messages
+  const [input,      setInput]      = useState('');
+  const [loading,    setLoading]    = useState(false);
+  const [stats,      setStats]      = useState(null);
+  const [scene,      setScene]      = useState(null);
+  const [welcome,    setWelcome]    = useState('');
+  const [modal,      setModal]      = useState(null); // { title, body, confirmLabel, onConfirm }
+
+  const anchorRef   = useRef(null);
+  const textareaRef = useRef(null);
+  const chatRef     = useRef(null);
+
+  /* Auto-scroll to bottom whenever messages or loading changes */
+  useEffect(() => {
+    anchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, loading]);
 
-  // On mount: fetch welcome text, session info, and state
+  /* Fetch fresh state (stats + scene) */
+  const refreshState = useCallback(async () => {
+    try {
+      const data = await fetch('/state').then(r => r.json());
+      setStats(data.stats  ?? null);
+      setScene(data.scene  ?? null);
+    } catch {}
+  }, []);
+
+  /* On mount: load history + start text + state in parallel */
   useEffect(() => {
     Promise.all([
-      fetch('/session-info').then(r => r.json()),
-      fetch('/state').then(r => r.json()),
-      fetch('/start-text').then(r => r.json()),
-    ]).then(([info, st, sw]) => {
-      setGameState(st);
+      fetch('/history').then(r => r.json()).catch(() => []),
+      fetch('/start-text').then(r => r.json()).catch(() => ({ text: '' })),
+      fetch('/state').then(r => r.json()).catch(() => ({})),
+      fetch('/session-info').then(r => r.json()).catch(() => ({ is_new: true, exchange_count: 0 })),
+    ]).then(([hist, sw, st, info]) => {
+      setStats(st.stats ?? null);
+      setScene(st.scene ?? null);
+
       if (info.is_new) {
-        setWelcome(sw.text);
+        setWelcome(sw.text || '');
       } else {
-        setResuming(true);
-        setMessages([{
-          id: 'resume',
-          type: 'system',
-          text: `Resuming session — ${info.exchange_count} prior exchange(s) loaded.`,
-        }]);
+        const prior = hist.map((m, i) => ({ ...m, id: `h${i}` }));
+        if (prior.length > 0) {
+          setMessages([
+            { id: 'resume', type: 'system',
+              text: `↩ Session restored — ${info.exchange_count} exchange(s)` },
+            ...prior,
+          ]);
+        }
       }
-    }).catch(() => {});
+    });
+    textareaRef.current?.focus();
   }, []);
 
-  const refreshState = useCallback(() => {
-    fetch('/state').then(r => r.json()).then(setGameState).catch(() => {});
-  }, []);
-
+  /* Send a message */
   const send = useCallback(async () => {
     const msg = input.trim();
     if (!msg || loading) return;
-    setInput('');
 
-    const userMsg = { id: Date.now(), type: 'player', text: msg };
-    setMessages(prev => [...prev, userMsg]);
+    setInput('');
+    // Reset textarea height
+    if (textareaRef.current) textareaRef.current.style.height = 'auto';
+
+    const id = Date.now();
+    setMessages(prev => [...prev, { id, type: 'player', text: msg }]);
     setLoading(true);
 
     try {
@@ -444,127 +649,127 @@ function App() {
         body: JSON.stringify({ message: msg }),
       });
       if (!res.ok) {
-        const err = await res.json();
+        const err = await res.json().catch(() => ({ detail: res.statusText }));
         throw new Error(err.detail || 'Server error');
       }
       const data = await res.json();
       setMessages(prev => [...prev, {
-        id: Date.now() + 1,
+        id: id + 1,
         type: 'char',
-        speaker: data.speaker,
-        text: data.narrative,
+        segments: data.segments,
       }]);
-      refreshState();
+      await refreshState();
     } catch (e) {
-      setMessages(prev => [...prev, {
-        id: Date.now() + 1,
-        type: 'error',
-        text: e.message,
-      }]);
+      setMessages(prev => [...prev, { id: id + 1, type: 'error', text: e.message }]);
     } finally {
       setLoading(false);
       textareaRef.current?.focus();
     }
   }, [input, loading, refreshState]);
 
-  const onKeyDown = useCallback((e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      send();
-    }
+  /* Enter = send; Shift+Enter = newline */
+  const onKeyDown = useCallback(e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
   }, [send]);
 
-  const newGame = useCallback(async () => {
-    if (!confirm('Start a new session? Current dialogue history will be cleared.')) return;
-    await fetch('/session/reset', { method: 'POST' });
-    const sw = await fetch('/start-text').then(r => r.json());
-    setMessages([]);
-    setWelcome(sw.text);
-    setResuming(false);
-    refreshState();
-  }, [refreshState]);
-
-  // Auto-resize textarea
-  const onInput = (e) => {
+  /* Auto-resize textarea */
+  const onTextareaChange = useCallback(e => {
     setInput(e.target.value);
-    e.target.style.height = 'auto';
-    e.target.style.height = Math.min(e.target.scrollHeight, 140) + 'px';
-  };
+    const el = e.target;
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 130) + 'px';
+  }, []);
+
+  /* Full game reset — shows confirmation modal */
+  const promptFullReset = useCallback(() => {
+    setModal({
+      title: 'New Game — Full Reset',
+      body: 'This will erase all dialogue history, reset all character files, and return to Day 1 of the semester. All progress will be permanently lost.',
+      confirmLabel: 'Reset Everything',
+      onConfirm: async () => {
+        setModal(null);
+        await fetch('/session/full-reset', { method: 'POST' });
+        const sw = await fetch('/start-text').then(r => r.json()).catch(() => ({ text: '' }));
+        setMessages([]);
+        setWelcome(sw.text || '');
+        setInput('');
+        if (textareaRef.current) textareaRef.current.style.height = 'auto';
+        await refreshState();
+        textareaRef.current?.focus();
+      },
+    });
+  }, [refreshState]);
 
   return (
     <div className="app">
-      {/* Header */}
-      <div className="header">
-        <div>
-          <div className="header-title">◆ Classroom of the Elite</div>
-          <div className="header-subtitle">Markdown-Based Agentic State Machine</div>
+      {/* ── Confirmation modal ── */}
+      {modal && (
+        <ConfirmModal
+          title={modal.title}
+          body={modal.body}
+          confirmLabel={modal.confirmLabel}
+          onConfirm={modal.onConfirm}
+          onCancel={() => setModal(null)}
+        />
+      )}
+
+      {/* ── Header ── */}
+      <header className="header">
+        <div className="header-left">
+          <div className="header-diamond" aria-hidden="true"/>
+          <div>
+            <div className="header-title">Classroom of the Elite</div>
+            <div className="header-sub">MASM Engine</div>
+          </div>
         </div>
-        <button className="new-game-btn" onClick={newGame}>New Session</button>
-      </div>
+        <button className="btn-ghost" onClick={promptFullReset}>New Game</button>
+      </header>
 
-      {/* Status */}
-      <StatusBar gameState={gameState} />
+      {/* ── Status bar ── */}
+      <StatusBar stats={stats} scene={scene} />
 
-      {/* Chat */}
-      <div className="chat-area">
-        {welcome && <div className="welcome-card">{welcome}</div>}
+      {/* ── Chat ── */}
+      <main className="chat" ref={chatRef} role="log" aria-live="polite" aria-label="Conversation">
+        {welcome && <div className="msg-welcome">{welcome}</div>}
 
-        {messages.map(msg => {
-          if (msg.type === 'player') return (
-            <div key={msg.id} className="player-bubble">
-              <div className="player-label">Ayanokoji</div>
-              {msg.text}
-            </div>
-          );
-          if (msg.type === 'char') return (
-            <div key={msg.id} className="char-card">
-              <div className="char-card-header">
-                <span className="char-name">{msg.speaker}</span>
-              </div>
-              <div className="char-card-body">
-                <NarrativeBlock text={msg.text} />
-              </div>
-            </div>
-          );
-          if (msg.type === 'system') return (
-            <div key={msg.id} className="resume-banner">{msg.text}</div>
-          );
-          if (msg.type === 'error') return (
-            <div key={msg.id} className="loading-card" style={{borderColor:'#c0392b', color:'#c0392b'}}>
-              ⚠ {msg.text}
-            </div>
-          );
+        {messages.map(m => {
+          if (m.type === 'player')  return <PlayerMsg key={m.id} text={m.text} />;
+          if (m.type === 'char') {
+            // segments is always an array; render one card per speaker
+            return (m.segments || []).map((seg, si) => (
+              <CharMsg key={`${m.id}-${si}`} speaker={seg.speaker} text={seg.text} />
+            ));
+          }
+          if (m.type === 'system')  return <div key={m.id} className="msg-system">{m.text}</div>;
+          if (m.type === 'error')   return <div key={m.id} className="msg-error">⚠ {m.text}</div>;
           return null;
         })}
 
-        {loading && (
-          <div className="loading-card">
-            <div className="dot-pulse">
-              <span /><span /><span />
-            </div>
-            thinking…
-          </div>
-        )}
+        {loading && <TypingIndicator />}
+        <div className="scroll-anchor" ref={anchorRef} />
+      </main>
 
-        <div ref={bottomRef} />
-      </div>
-
-      {/* Input */}
-      <div className="input-area">
-        <span className="player-tag">Ayanokoji ›</span>
-        <div className="input-wrap">
+      {/* ── Input ── */}
+      <div className="input-bar">
+        <span className="input-prefix" aria-hidden="true">Ayanokoji ›</span>
+        <div className="textarea-wrap">
           <textarea
             ref={textareaRef}
-            placeholder="Say something or take an action… (Enter to send, Shift+Enter for newline)"
             value={input}
-            onInput={onInput}
-            onChange={onInput}
+            onChange={onTextareaChange}
             onKeyDown={onKeyDown}
             disabled={loading}
+            placeholder="Say something or take an action… (Enter to send)"
             rows={1}
+            aria-label="Message input"
           />
         </div>
-        <button className="send-btn" onClick={send} disabled={loading || !input.trim()}>
+        <button
+          className="send-btn"
+          onClick={send}
+          disabled={loading || !input.trim()}
+          aria-label="Send message"
+        >
           Send
         </button>
       </div>
