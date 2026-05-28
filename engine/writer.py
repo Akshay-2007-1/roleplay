@@ -1,6 +1,10 @@
 """Apply JSON state deltas back to .md files. LLMs never touch files directly."""
+import re
 from pathlib import Path
-from loader import parse_frontmatter, dump_frontmatter, ensure_record_exists
+from loader import (
+    parse_frontmatter, dump_frontmatter, ensure_record_exists,
+    parse_game_datetime, format_game_datetime, format_game_timestamp, advance_game_datetime,
+)
 
 ROOT = Path(__file__).parent.parent
 
@@ -10,23 +14,96 @@ def _read(p: Path) -> str:
 
 
 def _write(p: Path, text: str) -> None:
-    p.write_text(text, encoding="utf-8")
+    """Atomic write — temp file then rename so a mid-write kill can't corrupt state."""
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(p)
 
 
 def _append_to_section(body: str, section: str, entry: str) -> str:
-    """Append a bullet entry under a named # Section, creating it if absent."""
-    if f"# {section}" in body:
-        idx = body.index(f"# {section}") + len(f"# {section}")
-        return body[:idx] + body[idx:].rstrip() + f"\n- {entry}"
-    return body.rstrip() + f"\n\n# {section}\n- {entry}"
+    """Append a bullet entry directly under the named # Section header.
+
+    Inserts before the next top-level section so the entry lands in the correct
+    block even when multiple # sections exist in the file.
+    """
+    header = f"# {section}"
+    if header not in body:
+        return body.rstrip() + f"\n\n{header}\n- {entry}"
+    start = body.index(header) + len(header)
+    # Find the start of the next top-level (single-#) section after this one
+    next_sec = re.search(r'\n(?=# [^#])', body[start:])
+    if next_sec:
+        insert_at = start + next_sec.start()
+        return body[:insert_at].rstrip() + f"\n- {entry}" + body[insert_at:]
+    return body.rstrip() + f"\n- {entry}"
 
 
-def apply_delta(delta: dict) -> None:
-    """Write a state delta returned by Pass 3 back to disk."""
+def _parse_char_pres_sections(content: str) -> tuple[list[str], list[str]]:
+    """Return (present_bullets, mentioned_bullets) — raw '- key (path)' lines."""
+    if "## Present" not in content:
+        present = [l.strip() for l in content.splitlines() if l.strip().startswith("- ")]
+        return present, []
+    present, mentioned, section = [], [], None
+    for line in content.splitlines():
+        stripped = line.strip()
+        if stripped == "## Present":
+            section = "present"
+        elif stripped == "## Mentioned":
+            section = "mentioned"
+        elif stripped.startswith("## "):
+            section = None
+        elif stripped.startswith("- ") and section == "present":
+            present.append(stripped)
+        elif stripped.startswith("- ") and section == "mentioned":
+            mentioned.append(stripped)
+    return present, mentioned
+
+
+def _write_char_pres(present_lines: list[str], mentioned_lines: list[str]) -> str:
+    out = ["# Characters Present in Active Scene", "", "## Present"]
+    out.extend(present_lines)
+    out.append("")
+    out.append("## Mentioned")
+    out.extend(mentioned_lines)
+    return "\n".join(out) + "\n"
+
+
+def apply_delta(delta: dict) -> list[str]:
+    """Write a state delta returned by Pass 3 back to disk. Returns list of changed file names."""
+    changed: list[str] = []
+
+    # Read old scene state before applying delta — needed for location-change detection and timestamps
+    old_location: str | None = None
+    game_dt = None
+    try:
+        old_kv, _ = parse_frontmatter(_read(ROOT / "SCENE.md"))
+        old_location = old_kv.get("location")
+        game_dt = parse_game_datetime(old_kv.get("game_datetime"))
+    except Exception:
+        pass
+    # Timestamp string used for all event/ledger entries this turn
+    ts = format_game_timestamp(game_dt) if game_dt else None
+
+    # Keys of characters physically present — used to gate trust changes
+    present_char_keys: set[str] = set()
+    try:
+        cp_lines, _ = _parse_char_pres_sections(_read(ROOT / "Char_Pres.md"))
+        for l in cp_lines:
+            key = l.split("(")[0].strip().lstrip("- ").lower()
+            if key:
+                present_char_keys.add(key)
+    except Exception:
+        pass
 
     # ── SCENE.md ──────────────────────────────────────────────────────────────
     scene_delta = delta.get("scene") or {}
+    ta = {}
     if scene_delta:
+        ta = scene_delta.get("time_advance") or {}
+    time_advanced = isinstance(ta, dict) and (ta.get("days") or ta.get("hours") or ta.get("minutes"))
+    needs_scene_write = bool(scene_delta) or time_advanced
+
+    if needs_scene_write:
         path = ROOT / "SCENE.md"
         kv, body = parse_frontmatter(_read(path))
         if "location" in scene_delta:
@@ -35,7 +112,17 @@ def apply_delta(delta: dict) -> None:
             kv["time"] = scene_delta["time"]
         if "active_flags" in scene_delta:
             kv["active_flags"] = scene_delta["active_flags"]
+        if time_advanced:
+            base = game_dt or parse_game_datetime(kv.get("game_datetime"))
+            new_dt = advance_game_datetime(
+                base,
+                days=int(ta.get("days", 0)),
+                hours=int(ta.get("hours", 0)),
+                minutes=int(ta.get("minutes", 0)),
+            )
+            kv["game_datetime"] = format_game_datetime(new_dt)
         _write(path, dump_frontmatter(kv) + "\n\n" + body + "\n")
+        changed.append("SCENE.md")
 
     # ── Character files ────────────────────────────────────────────────────────
     for char_key, char_delta in (delta.get("characters") or {}).items():
@@ -45,34 +132,58 @@ def apply_delta(delta: dict) -> None:
         kv, body = parse_frontmatter(_read(path))
 
         td = char_delta.get("trust_delta", 0)
-        if td:
+        # Only apply trust changes for characters physically present in the scene
+        if td and char_key in present_char_keys:
+            td = max(-8, min(8, int(td)))
             kv["trust"] = max(0, min(100, int(kv.get("trust", 50)) + td))
 
         event = char_delta.get("new_standalone_event", "").strip()
         if event:
-            body = _append_to_section(body, "Event Log", event)
+            imp = char_delta.get("event_importance", 3)
+            try:
+                imp = max(1, min(5, int(imp)))
+            except (TypeError, ValueError):
+                imp = 3
+            # Build entry: [timestamp] event text [imp:N]
+            entry = f"[{ts}] {event} [imp:{imp}]" if ts else f"{event} [imp:{imp}]"
+            body = _append_to_section(body, "Event Log", entry)
 
         _write(path, dump_frontmatter(kv) + "\n\n" + body + "\n")
+        changed.append(f"characters/{char_key}.md")
 
     # ── Imp_dates.md ───────────────────────────────────────────────────────────
     entry = (delta.get("imp_dates_entry") or "").strip()
     if entry:
         path = ROOT / "Imp_dates.md"
         _write(path, _read(path).rstrip() + f"\n- {entry}\n")
+        changed.append("Imp_dates.md")
 
-    # ── Char_Pres.md — add/remove characters ──────────────────────────────────
+    # ── Char_Pres.md — add/remove/mentioned characters ─────────────────────────
     adds_raw = [s.strip() for s in (delta.get("char_pres_add") or []) if s.strip()]
     removes = [s.strip().lower() for s in (delta.get("char_pres_remove") or []) if s.strip()]
+    mentioned_adds_raw = [s.strip() for s in (delta.get("char_mentioned_add") or []) if s.strip()]
 
-    # Validate adds: reject any entry whose key is a concatenation of two known character
-    # names — a common LLM hallucination. A valid key is a single surname, max 20 chars,
-    # no digits, and must not contain an underscore-joined pair of existing character stems.
+    _ALIASES = {
+        "suzune": "horikita", "kikyo": "kushida", "ken": "sudou",
+        "haruki": "yamauchi", "yosuke": "hirata", "kei": "karuizawa",
+        "rokusuke": "koenji", "kakeru": "ryuen", "honami": "ichinose",
+        "arisu": "sakayanagi", "sae": "chabashira", "kanji": "ike",
+        "saka": "sakayanagi", "hori": "horikita",
+    }
+    PLAYER_KEYS = {"ayanokoji", "kiyotaka", "ayanokoji_kiyotaka"}
     known_stems = {p.stem for p in (ROOT / "characters").glob("*.md") if p.stem != "USER"}
+
+    def _normalize_add(entry: str) -> str:
+        raw_key = entry.split("(")[0].strip().lower().replace(" ", "_")
+        key = _ALIASES.get(raw_key, raw_key)
+        return f"{key} (characters/{key}.md)"
+
     def _valid_add(entry: str) -> bool:
         key = entry.split("(")[0].strip().lower().replace(" ", "_")
+        if key in PLAYER_KEYS:
+            return False
         if len(key) > 25 or not key.replace("_", "").isalpha():
             return False
-        # Reject if the key is two known stems joined: e.g. "ayanokoji_kushida"
         parts = key.split("_")
         if len(parts) >= 2:
             for i in range(1, len(parts)):
@@ -82,25 +193,43 @@ def apply_delta(delta: dict) -> None:
                     return False
         return True
 
-    adds = [e for e in adds_raw if _valid_add(e)]
+    normalized_adds = [_normalize_add(e) for e in adds_raw]
+    adds = [e for e in normalized_adds if _valid_add(e)]
+    normalized_mentioned_adds = [_normalize_add(e) for e in mentioned_adds_raw]
 
-    if adds or removes:
-        path = ROOT / "Char_Pres.md"
-        lines = _read(path).splitlines()
-        if removes:
-            lines = [
-                l for l in lines
-                if not any(
-                    l.strip().startswith(f"- {r} ") or l.strip() == f"- {r}"
-                    for r in removes
-                )
-            ]
-        existing = "\n".join(lines).lower()
-        for e in adds:
-            key = e.split("(")[0].strip().lower()
-            if key not in existing:
-                lines.append(f"- {e}")
-        _write(path, "\n".join(lines).rstrip() + "\n")
+    # Always rewrite Char_Pres.md: reset Mentioned to this turn's output only (prevents accumulation)
+    path = ROOT / "Char_Pres.md"
+    present_lines, _ = _parse_char_pres_sections(_read(path))  # discard old mentioned_lines
+
+    # Apply present removes
+    if removes:
+        def _not_removed(line: str) -> bool:
+            return not any(
+                line.startswith(f"- {r} ") or line == f"- {r}" for r in removes
+            )
+        present_lines = [l for l in present_lines if _not_removed(l)]
+
+    # Apply present adds
+    present_keys = {l.split("(")[0].strip().lstrip("- ").lower() for l in present_lines}
+    for e in adds:
+        key = e.split("(")[0].strip().lower()
+        if key not in present_keys:
+            present_lines.append(f"- {e}")
+            present_keys.add(key)
+
+    # Build fresh Mentioned from this turn only (no accumulation across turns)
+    mentioned_lines: list[str] = []
+    mentioned_keys: set[str] = set()
+    for e in normalized_mentioned_adds:
+        if not _valid_add(e):
+            continue
+        key = e.split("(")[0].strip().lower()
+        if key not in present_keys and key not in mentioned_keys:
+            mentioned_lines.append(f"- {e}")
+            mentioned_keys.add(key)
+
+    _write(path, _write_char_pres(present_lines, mentioned_lines))
+    changed.append("Char_Pres.md")
 
     # ── Records (precision ledgers) ────────────────────────────────────────────
     for char_key, rec_delta in (delta.get("records") or {}).items():
@@ -114,16 +243,27 @@ def apply_delta(delta: dict) -> None:
             kv["cash"] = int(kv.get("cash", 100000)) + cd
 
         if le := rec_delta.get("ledger_entry", "").strip():
+            # Prepend timestamp if not already timestamped
+            if ts and not le.startswith("["):
+                le = f"[{ts}] {le}"
             body = _append_to_section(body, "Ledger", le)
 
         if ia := rec_delta.get("inventory_add", "").strip():
             body = _append_to_section(body, "Inventory", ia)
 
         if ir := rec_delta.get("inventory_remove", "").strip():
-            # Remove the line containing the item
-            body_lines = body.splitlines()
+            ir_lower = ir.lower()
             body = "\n".join(
-                l for l in body_lines if ir.lower() not in l.lower()
+                l for l in body.splitlines()
+                if not (
+                    l.strip().lower() == f"- {ir_lower}"
+                    or l.strip().lower() == ir_lower
+                    or l.strip().lower().startswith(f"- {ir_lower} ")
+                    or l.strip().lower().startswith(f"- {ir_lower}(")
+                )
             )
 
         _write(path, dump_frontmatter(kv) + "\n\n" + body + "\n")
+        changed.append(f"records/bank/{char_key}.md")
+
+    return changed

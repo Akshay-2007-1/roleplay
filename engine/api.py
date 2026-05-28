@@ -1,5 +1,7 @@
 """FastAPI backend for MASM. Run: uvicorn engine.api:app --reload"""
+import asyncio
 import sys
+from functools import partial
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -34,15 +36,22 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     segments: list[dict]
     delta: dict
+    file_changes: list[str]
+    tokens: dict
 
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat(req: ChatRequest):
     if not req.message.strip():
         raise HTTPException(status_code=400, detail="Empty message")
+    if len(req.message) > 2000:
+        raise HTTPException(status_code=400, detail="Message too long")
     try:
-        segments, delta = engine.run_turn(req.message.strip())
-        return ChatResponse(segments=segments, delta=delta)
+        loop = asyncio.get_running_loop()
+        segments, delta, file_changes, tokens = await loop.run_in_executor(
+            None, partial(engine.run_turn, req.message.strip())
+        )
+        return ChatResponse(segments=segments, delta=delta, file_changes=file_changes, tokens=tokens)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

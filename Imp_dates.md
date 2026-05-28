@@ -13,3 +13,25 @@
 - Day 3 of semester, proposal made regarding point economy
 - Day 3 of semester
 - Horikita expresses interest in Ayanokoji's willingness to cooperate, mentions Kushida and the unconventional students
+- Horikita spoke to Kushida in 1D classroom on Day 3. Conversation centered around studying for the Special Exam. Ayanokoji noticed subtle tension between Horikita and Kushida.
+- Kakeru Ryuen and Kei Karuizawa identified as key students
+- Suzune's expression remains composed, but a faint hint of surprise flickers in her eyes, as if she hadn't expected you to correct her.
+- Afternoon, Day 3 of semester
+- Discussion about an ongoing conversation that wasn't concluded yet.
+- Decided Horikita wants discretion regarding including Kei in conversation.
+- Horikita reiterates goal of advancing Class D, while warning of internal threats
+- Kei Karuizawa and Suzune Horikita discuss plan to exploit school\u2019s point system for Class D\u2019s advantage
+- Discussion of point economy, Chabashira's role, and mid-term results
+- Afternoon, Day 3 of semester
+- Day 3 of semester: Horikita approaches Ayanokoji regarding unique class performance evaluation.
+- Day 3 of semester, Horikita proposes exploiting school parameters to improve Class D's ranking
+- Ayanokoji agrees to a proposal from Horikita, possibly involving social dynamics and strategy.
+- Suzune Horikita considers alternative options
+- Afternoon, Day 3 of semester
+- Classmate Hirata expresses interest in the conversation; Horikita shares her plan and invites Ayanokoji to the rooftop garden.
+- You discussed class partnership and optimization with Horikita on day 3
+- Plotted policy review
+- Discussing next steps on Day 3 of semester
+- reviewed prior-year exam data, discussed Special Exam
+- observed Kushida's artificial demeanor, proposed continued observation
+- Day 3, mid-term results have not yet arrived; the group discusses Kei's study group.

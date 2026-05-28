@@ -4,13 +4,55 @@ from openai import OpenAI
 
 
 def _clean_json(text: str) -> str:
-    text = text.strip()
+    """Extract the first complete JSON object or array from any LLM output.
+
+    Handles: markdown fences (```json / ```JSON), prefix text ("Here is the JSON:"),
+    trailing text after the closing brace, and avoids crashing on truncated output.
+    """
+    text = (text or "").strip()
+    # Strip markdown fences case-insensitively
     if text.startswith("```"):
         lines = text.splitlines()[1:]
         if lines and lines[-1].strip() == "```":
             lines = lines[:-1]
-        text = "\n".join(lines)
-    return text.strip()
+        text = "\n".join(lines).strip()
+
+    def _find_block(s: str, open_c: str, close_c: str) -> str | None:
+        pos = s.find(open_c)
+        if pos == -1:
+            return None
+        depth, in_str, esc = 0, False, False
+        for i, ch in enumerate(s[pos:], pos):
+            if esc:
+                esc = False; continue
+            if ch == '\\' and in_str:
+                esc = True; continue
+            if ch == '"':
+                in_str = not in_str; continue
+            if in_str:
+                continue
+            if ch == open_c:
+                depth += 1
+            elif ch == close_c:
+                depth -= 1
+                if depth == 0:
+                    return s[pos:i + 1]
+        return None
+
+    # Extract both candidate blocks, then return whichever is valid JSON first.
+    # Sorting by position ensures we prefer the one that appears earlier in text,
+    # but validity wins — prevents a stray {word} prefix from masking a valid array.
+    obj = _find_block(text, '{', '}')
+    arr = _find_block(text, '[', ']')
+    candidates = sorted(filter(None, [obj, arr]), key=lambda c: text.find(c[0]))
+    for candidate in candidates:
+        try:
+            json.loads(candidate)
+            return candidate
+        except ValueError:
+            pass
+
+    return (obj or arr or text).strip()
 
 
 def navigate(
@@ -23,6 +65,7 @@ def navigate(
     absent_headers: dict[str, str],
     record_headers: dict[str, str],
     user_message: str,
+    char_key_table: str = "",
 ) -> list[str]:
     """Pass 1: Return list of extra file paths the narrator needs."""
     present_block = "\n\n".join(f"### {p} [IN SCENE]\n{h}" for p, h in present_headers.items())
@@ -33,11 +76,13 @@ def navigate(
     system = (
         "You are a file router for a roleplay engine. "
         "Output ONLY a valid JSON array of file paths to load for this turn.\n\n"
-        "Rules:\n"
+        + (f"{char_key_table}\n\n" if char_key_table else "")
+        + "Rules:\n"
         "- Output ONLY a raw JSON array. No markdown, no explanation.\n"
         "- Always include arc files relevant to the active beat.\n"
         "- Include [IN SCENE] character files — always needed.\n"
-        "- Include [OFF-SCREEN] character files if referenced by name in the message.\n"
+        "- Include [OFF-SCREEN] character files if referenced by name OR first name in the message.\n"
+        "  Use the CANONICAL CHARACTER KEYS table above to map first names to file paths.\n"
         "- Include [RECORD] files if the message involves money, items, or transactions.\n"
         "- Never include SOUL.md, SCENE.md, or Char_Pres.md.\n"
         "- Use exact paths as shown (e.g. characters/horikita.md, records/bank/horikita.md).\n"
@@ -61,7 +106,9 @@ def navigate(
             {"role": "user", "content": user_content},
         ],
     )
-    return json.loads(_clean_json(response.choices[0].message.content))
+    usage = response.usage
+    tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
+    return json.loads(_clean_json(response.choices[0].message.content)), tokens
 
 
 def extract(
@@ -70,24 +117,36 @@ def extract(
     narrative: str,
     scene: str,
     char_pres: str,
+    char_key_table: str = "",
 ) -> dict:
     """Pass 3: Extract state delta from narrative response."""
     system = (
         "You are a state extractor for a roleplay engine. "
         "Output ONLY a valid JSON object of what changed.\n\n"
-        "Output schema (omit unchanged fields entirely):\n"
+        + (f"{char_key_table}\n\n" if char_key_table else "")
+        + "Output schema (omit unchanged fields entirely):\n"
         "{\n"
-        '  "scene": {"location": "...", "time": "...", "active_flags": []},\n'
+        '  "scene": {\n'
+        '    "location": "...",\n'
+        '    "time": "human-readable e.g. Late afternoon, Day 3",\n'
+        '    "time_advance": {"days": 0, "hours": 0, "minutes": 15},\n'
+        '    "active_flags": []\n'
+        "  },\n"
         '  "characters": {\n'
-        '    "char_key": {"trust_delta": 0, "new_standalone_event": "under 15 words"}\n'
+        '    "char_key": {\n'
+        '      "trust_delta": 0,\n'
+        '      "new_standalone_event": "under 15 words",\n'
+        '      "event_importance": 3\n'
+        "    }\n"
         "  },\n"
         '  "imp_dates_entry": "timeline string",\n'
-        '  "char_pres_add": ["name (characters/name.md)"],\n'
+        '  "char_pres_add": ["surname (characters/surname.md)"],\n'
         '  "char_pres_remove": ["char_key"],\n'
+        '  "char_mentioned_add": ["surname (characters/surname.md)"],\n'
         '  "records": {\n'
         '    "char_key": {\n'
         '      "cash_delta": 0,\n'
-        '      "ledger_entry": "[date] +/-N ¥ — description",\n'
+        '      "ledger_entry": "+/-N ¥ — description",\n'
         '      "inventory_add": "item (xN)",\n'
         '      "inventory_remove": "item name"\n'
         "    }\n"
@@ -96,14 +155,35 @@ def extract(
         "Rules:\n"
         "- Output ONLY raw JSON. No markdown fences, no explanation.\n"
         "- trust_delta: positive = gained, negative = lost, 0 = unchanged.\n"
+        "- event_importance: 1=trivial, 2=minor, 3=moderate, 4=major, 5=critical. "
+        "Default 3. Only include when new_standalone_event is present.\n"
+        "- scene.time: human-readable description e.g. 'Late afternoon, Day 3'.\n"
+        "- scene.time_advance: in-story time elapsed during this exchange.\n"
+        "  Read current game_datetime from SCENE.md frontmatter (YYYY-MM-DD HH:MM).\n"
+        "  Default: {days:0, hours:0, minutes:15} for brief conversation.\n"
+        "  Brief chat=15min. Study session=60-90min. Sleep=7-8h. Explicit skip must match exactly.\n"
+        "  'Next morning' when current time>20:00: calculate hours to reach 08:00 next day.\n"
+        "  Always output all three keys. OMIT time_advance if you cannot determine it.\n"
+        "- scene.location: YOU MUST update this whenever characters move to a different place. "
+        "Compare the narrative carefully against the current location in SCENE.md — if ANY "
+        "movement occurred (e.g. 'went to the rooftop', 'stepped into the hallway', "
+        "'arrived at the cafeteria'), update location to the new specific place. Never leave "
+        "it unchanged if the narrative describes a scene transition.\n"
         "- active_flags replaces the entire array when provided.\n"
         "- char_pres_add: ONLY use this when a BRAND NEW character (not in Char_Pres.md) "
-        "physically enters the scene in the narrative. Use their real surname as the key: "
-        "'surname (characters/surname.md)' e.g. 'kushida (characters/kushida.md)'. "
+        "physically enters the scene with spoken dialogue or a physical action. "
+        "Use their real surname as the key: 'surname (characters/surname.md)' "
+        "e.g. 'tanaka (characters/tanaka.md)'. "
+        "NEVER add 'ayanokoji' — that is the player character, never an NPC. "
         "NEVER combine two existing character names. NEVER add a character already listed "
-        "in Char_Pres.md. If no new character entered, omit this field entirely.\n"
-        "- char_pres_remove: surname stem only, e.g. 'horikita'. Only if they left the scene.\n"
+        "in Char_Pres.md. If no new character physically entered, omit this field entirely.\n"
+        "- char_pres_remove: surname stem only, e.g. 'horikita'. Only if they explicitly left.\n"
+        "- char_mentioned_add: ONLY use when a character is discussed substantively in the "
+        "narrative — a meaningful conversation about them, NOT a casual name-drop or brief "
+        "reference. Must NOT be physically present. Format: 'surname (characters/surname.md)'. "
+        "Omit when in doubt — vector search handles absent character context automatically.\n"
         "- records.cash_delta: signed integer; omit if no money moved.\n"
+        "- records.ledger_entry: do NOT include a date prefix — writer adds timestamp automatically.\n"
         "- records can include off-screen characters if assets are revealed.\n"
         "- If nothing changed output {}"
     )
@@ -116,10 +196,12 @@ def extract(
 
     response = client.chat.completions.create(
         model=model,
-        max_tokens=600,
+        max_tokens=900,
         messages=[
             {"role": "system", "content": system},
             {"role": "user", "content": user_content},
         ],
     )
-    return json.loads(_clean_json(response.choices[0].message.content))
+    usage = response.usage
+    tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
+    return json.loads(_clean_json(response.choices[0].message.content)), tokens

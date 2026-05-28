@@ -1,5 +1,36 @@
 """File loading and frontmatter utilities — all I/O relative to project root."""
+from datetime import datetime, timedelta
 from pathlib import Path
+
+# ── In-game datetime helpers ──────────────────────────────────────────────────
+
+_GAME_FMT = "%Y-%m-%d %H:%M"
+_GAME_DISPLAY_FMT = "%d %b %Y %H:%M"
+# Day 1 = Monday 7 April 2024 (ANHS semester start, COTE canon)
+GAME_BASE_DATETIME = datetime(2024, 4, 7, 9, 0)
+
+
+def parse_game_datetime(dt_str: str | None) -> datetime:
+    """Parse frontmatter game_datetime. Fallback: Day 3 afternoon."""
+    try:
+        return datetime.strptime(str(dt_str or "").strip(), _GAME_FMT)
+    except ValueError:
+        return datetime(2024, 4, 9, 14, 0)
+
+
+def format_game_datetime(dt: datetime) -> str:
+    """Format for frontmatter storage (YYYY-MM-DD HH:MM)."""
+    return dt.strftime(_GAME_FMT)
+
+
+def format_game_timestamp(dt: datetime) -> str:
+    """Format for event log / ledger prefix: '09 Apr 2024 14:00'."""
+    return dt.strftime(_GAME_DISPLAY_FMT)
+
+
+def advance_game_datetime(dt: datetime, days: int = 0, hours: int = 0, minutes: int = 0) -> datetime:
+    """Apply a time delta to the in-game datetime."""
+    return dt + timedelta(days=days, hours=hours, minutes=minutes)
 
 ROOT = Path(__file__).parent.parent
 
@@ -28,6 +59,10 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
             continue
         k, _, v = line.partition(":")
         v = v.strip()
+        # Strip outer quotes added by dump_frontmatter for colon-containing values
+        if len(v) >= 2 and v[0] == '"' and v[-1] == '"':
+            kv[k.strip()] = v[1:-1].replace('\\"', '"')
+            continue
         try:
             kv[k.strip()] = int(v)
         except ValueError:
@@ -48,6 +83,10 @@ def dump_frontmatter(kv: dict) -> str:
     for k, v in kv.items():
         if isinstance(v, list):
             lines.append(f"{k}: [{', '.join(str(x) for x in v)}]")
+        elif isinstance(v, str) and ":" in v:
+            # Quote strings containing colons so parse_frontmatter round-trips cleanly
+            escaped = v.replace('"', '\\"')
+            lines.append(f'{k}: "{escaped}"')
         else:
             lines.append(f"{k}: {v}")
     lines.append("---")
@@ -57,17 +96,18 @@ def dump_frontmatter(kv: dict) -> str:
 # ── Character helpers ──────────────────────────────────────────────────────────
 
 def read_header_only(path: str) -> str:
-    """Frontmatter + biography, no Event Log — keeps navigator context small."""
+    """Frontmatter + Background + Memory, no Event Log — keeps navigator context small."""
     text = read(path)
     cutoff = text.find("# Event Log")
     return text[:cutoff].rstrip() if cutoff != -1 else text
 
 
-def ensure_character_exists(path: str) -> None:
+def ensure_character_exists(path: str, name: str | None = None) -> None:
     full = ROOT / path
     if full.exists():
         return
-    name = full.stem.replace("_", " ").title()
+    if name is None:
+        name = full.stem.replace("_", " ").title()
     full.parent.mkdir(parents=True, exist_ok=True)
     full.write_text(
         f"---\nname: {name}\ntrust: 50\n---\n"

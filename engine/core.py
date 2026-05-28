@@ -13,23 +13,288 @@ load_dotenv(ROOT / ".env")
 
 from openai import OpenAI
 from loader import (
-    read, read_header_only, parse_frontmatter,
+    read, read_header_only, parse_frontmatter, dump_frontmatter,
     ensure_character_exists, ensure_record_exists, read_record_header,
+    format_game_timestamp, parse_game_datetime,
 )
 from narrator import narrate
 from extractor import navigate, extract
 from writer import apply_delta
+import vectorstore as _vs
 
 DIALOGUE_LOG = ROOT / "dialogue_log.jsonl"
 LOG_KEEP = 20
 
+# Memory compression settings (research-validated: keep 5 recent, compress older)
+_COMPRESS_AFTER = 12   # trigger compression when Event Log exceeds this many bullets
+_COMPRESS_KEEP  = 5    # always keep this many recent events verbatim
+_MEMORY_MAX     = 8    # max bullets in # Memory before trimming oldest entries
 
-def _build_client(key_var: str, url_var: str) -> OpenAI:
+# Canonical COTE characters — hardcoded bios so free models can't hallucinate them.
+# Seeded at engine startup; bios survive full_reset.
+KNOWN_CHARS: dict[str, dict] = {
+    "horikita": {
+        "name": "Suzune Horikita",
+        "bio": (
+            "Class D student, daughter of the legendary ANHS student council president Manabu Horikita. "
+            "Highly intelligent but rigidly refuses cooperation, believing Class A must be reached through personal merit alone. "
+            "Cold and formal; her perfectionism masks a deep, unacknowledged loneliness. "
+            "Considers Ayanokoji an anomaly she cannot categorise and refuses to admit she relies on him."
+        ),
+    },
+    "kushida": {
+        "name": "Kikyo Kushida",
+        "bio": (
+            "Class D student with a flawless public persona — cheerful, kind, and adored by everyone. "
+            "Her true self is the precise opposite: calculating, manipulative, and driven by a pathological need to destroy Horikita. "
+            "She maintains friendships as social currency. Her dark side is her most jealously guarded secret. "
+            "Possesses exceptional social intelligence and can read any room instantly."
+        ),
+    },
+    "sudou": {
+        "name": "Ken Sudou",
+        "bio": (
+            "Class D student with elite athletic ability, particularly basketball. "
+            "Impulsive and hot-headed; his temper has already put him in serious disciplinary jeopardy. "
+            "Academically weak but fiercely loyal once trust is earned. "
+            "His raw physical potential is one of Class D's few genuine assets."
+        ),
+    },
+    "yamauchi": {
+        "name": "Haruki Yamauchi",
+        "bio": (
+            "Class D student, below average academically and easily led by social pressure. "
+            "Obsessed with status and popular girls, especially Kushida. "
+            "Prone to boasting and taking credit he hasn't earned. "
+            "One of the least strategically aware members of Class D; a liability in high-stakes situations."
+        ),
+    },
+    "ike": {
+        "name": "Kanji Ike",
+        "bio": (
+            "Class D student, close friends with Sudou and Yamauchi. "
+            "Academically weak and easily distracted, particularly by romantic interests. "
+            "Good-natured and straightforward; means well but contributes little to class strategy. "
+            "Has a notable crush on Kushida."
+        ),
+    },
+    "hirata": {
+        "name": "Yosuke Hirata",
+        "bio": (
+            "Class D student and informal class mediator, widely trusted and respected. "
+            "Handsome and genuinely kind; believes in fairness and group cohesion. "
+            "In a relationship with Karuizawa Kei, though the dynamic is more complicated than it appears. "
+            "His idealism is occasionally a strategic weakness."
+        ),
+    },
+    "karuizawa": {
+        "name": "Kei Karuizawa",
+        "bio": (
+            "Class D student, queen of the girls' social hierarchy and Hirata's girlfriend. "
+            "Her dominant social position conceals a history of severe bullying victimisation she is desperate to keep hidden. "
+            "That secret is a precise lever. Outwardly confident and image-obsessed; inwardly fragile. "
+            "Far more perceptive than she lets on."
+        ),
+    },
+    "koenji": {
+        "name": "Rokusuke Koenji",
+        "bio": (
+            "Class D student of extraordinary — possibly genius-level — ability across every domain. "
+            "Utterly narcissistic; participates only when it amuses him personally. "
+            "Cannot be leveraged, bribed, or manipulated by anyone. "
+            "An absolute wildcard whose true ceiling remains untested."
+        ),
+    },
+    "ryuen": {
+        "name": "Kakeru Ryuen",
+        "bio": (
+            "Class C leader, ruling his class through calculated intimidation and fear. "
+            "Highly intelligent and ruthless; treats every interaction as a power transaction. "
+            "Has correctly deduced that Class D harbours a hidden schemer and intends to expose them. "
+            "Respects only power and has contempt for sentiment."
+        ),
+    },
+    "ichinose": {
+        "name": "Honami Ichinose",
+        "bio": (
+            "Class B leader, widely regarded as the most naturally gifted people-reader in the first year. "
+            "Leads through genuine warmth and trust rather than fear or leverage. "
+            "Conceals a significant personal secret that could devastate her standing. "
+            "Authentically kind in a way that is almost unique at this school."
+        ),
+    },
+    "sakayanagi": {
+        "name": "Arisu Sakayanagi",
+        "bio": (
+            "Class A de facto leader, daughter of ANHS chairman Atsuomi Sakayanagi. "
+            "Physically frail due to a heart condition; intellectually, the most dangerous mind in the year. "
+            "Treats the school's social game as entertainment. Has taken a specific predatory interest in Ayanokoji. "
+            "Every move she makes is several steps ahead of what is visible."
+        ),
+    },
+    "chabashira": {
+        "name": "Sae Chabashira",
+        "bio": (
+            "Class D homeroom teacher and P.E. instructor. "
+            "Presents the class point system without sympathy or encouragement. "
+            "Her own history at ANHS as a student is entangled with Class D's fate in ways she hasn't disclosed. "
+            "Holds leverage over Ayanokoji and will use it."
+        ),
+    },
+}
+
+
+def _is_rate_limit(e: Exception) -> bool:
+    s = str(e).lower()
+    return "429" in s or "402" in s or "rate_limit" in s or "rate limit" in s or "credits" in s
+
+
+class _CompletionsProxy:
+    def __init__(self, owner: "FallbackClient") -> None:
+        self._owner = owner
+
+    def create(self, **kwargs):
+        return self._owner._create(**kwargs)
+
+
+class _ChatProxy:
+    def __init__(self, owner: "FallbackClient") -> None:
+        self.completions = _CompletionsProxy(owner)
+
+
+_FallbackEntry = tuple["OpenAI", str]
+
+
+class FallbackClient:
+    """Primary client with a multi-provider fallback chain.
+
+    On any rate-limit / credit error the next (client, model) in the chain is
+    tried. The winning entry sticks for the rest of the session.
+    """
+
+    def __init__(self, primary: OpenAI, chain: list[_FallbackEntry]) -> None:
+        self._primary = primary
+        self._chain = chain
+        self._chain_idx = -1   # -1 = primary; 0+ = index into chain
+        self.chat = _ChatProxy(self)
+
+    def _create(self, **kwargs):
+        if self._chain_idx >= 0:
+            client, model = self._chain[self._chain_idx]
+            kwargs["model"] = model
+            return client.chat.completions.create(**kwargs)
+
+        last_exc: Exception = RuntimeError("no providers available")
+        try:
+            return self._primary.chat.completions.create(**kwargs)
+        except Exception as e:
+            if not (_is_rate_limit(e) and self._chain):
+                raise
+            last_exc = e
+            print("  [rate limit on primary — trying fallback chain]", flush=True)
+
+        for idx, (client, model) in enumerate(self._chain):
+            try:
+                kwargs["model"] = model
+                result = client.chat.completions.create(**kwargs)
+                self._chain_idx = idx
+                print(f"  [fallback: now using {model}]", flush=True)
+                return result
+            except Exception as ex:
+                if _is_rate_limit(ex):
+                    last_exc = ex
+                    print(f"  [rate limit on {model} — trying next]", flush=True)
+                    continue
+                raise
+        raise last_exc
+
+
+def _build_fallback_chain() -> list[_FallbackEntry]:
+    """Build the ordered fallback chain from whatever keys are present in .env."""
+    chain: list[_FallbackEntry] = []
+
+    # ── OpenRouter (multi-model) ───────────────────────────────────────────
+    or_key = os.getenv("OPENROUTER_API_KEY")
+    if or_key:
+        or_client = OpenAI(api_key=or_key, base_url="https://openrouter.ai/api/v1")
+        env_models = os.getenv("OPENROUTER_MODELS", "")
+        or_models = [m.strip() for m in env_models.split(",") if m.strip()] or [
+            "openrouter/auto",
+        ]
+        for m in or_models:
+            chain.append((or_client, m))
+
+    # ── NVIDIA API (nvapi- key, free tier) ────────────────────────────────
+    nv_key = os.getenv("NVIDIA_API_KEY")
+    if nv_key:
+        nv_client = OpenAI(api_key=nv_key, base_url="https://integrate.api.nvidia.com/v1")
+        nv_models = os.getenv("NVIDIA_MODELS", "meta/llama-3.3-70b-instruct")
+        for m in [m.strip() for m in nv_models.split(",") if m.strip()]:
+            chain.append((nv_client, m))
+
+    # ── Google Gemini (free tier — generous last resort) ──────────────────
+    gemini_key = os.getenv("GEMINI_API_KEY")
+    if gemini_key:
+        gemini_client = OpenAI(
+            api_key=gemini_key,
+            base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        )
+        gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+        chain.append((gemini_client, gemini_model))
+
+    return chain
+
+
+def _build_client(key_var: str, url_var: str) -> FallbackClient:
     api_key = os.getenv(key_var) or os.getenv("NARRATOR_API_KEY")
     base_url = os.getenv(url_var) or os.getenv("NARRATOR_BASE_URL")
     if not api_key:
         raise RuntimeError(f"{key_var} not set in .env")
-    return OpenAI(api_key=api_key, base_url=base_url or None)
+    primary = OpenAI(api_key=api_key, base_url=base_url or None)
+    return FallbackClient(primary, _build_fallback_chain())
+
+
+def _build_char_key_table() -> str:
+    """Canonical surname-key → full name table for extractor/navigator prompts."""
+    lines = ["CANONICAL CHARACTER KEYS (use ONLY these stems for char_pres_add):"]
+    for stem, data in KNOWN_CHARS.items():
+        name = data["name"]
+        first = name.split()[0]
+        lines.append(f"  {stem} → {name}  (first name: {first})")
+    lines.append("  (For any character NOT in this list, use their real surname in lowercase.)")
+    return "\n".join(lines)
+
+
+CHAR_KEY_TABLE = _build_char_key_table()
+
+
+def _filter_absent_for_navigator(
+    user_input: str,
+    all_absent: dict[str, str],
+    semantic: dict[str, str],
+) -> dict[str, str]:
+    """Combine semantic results with explicit name mentions for the navigator.
+
+    The navigator needs absent headers for characters referenced by name in
+    the message; semantic search covers topic-based relevance. This union
+    keeps Pass 1 context bounded while ensuring named characters are never
+    silently dropped from routing.
+    """
+    words = {w.lower() for w in re.findall(r'\b\w+\b', user_input)}
+    result = dict(semantic)
+    for p, h in all_absent.items():
+        if p in result:
+            continue
+        if Path(p).stem.lower() in words:
+            result[p] = h
+            continue
+        for line in h.splitlines():
+            if line.strip().lower().startswith("name:"):
+                name_words = {w.lower() for w in line.split(":", 1)[1].split()}
+                if name_words & words:
+                    result[p] = h
+                break
+    return result
 
 
 _SPEAKER_RE = re.compile(r'\[SPEAKER:\s*([^\]]+)\]', re.IGNORECASE)
@@ -53,11 +318,42 @@ def parse_segments(narrative: str, default_speaker: str) -> list[dict]:
 
 
 def parse_char_pres(content: str) -> list[str]:
+    """Return file paths for physically present characters (## Present section, or all for legacy flat format)."""
+    if "## Present" in content:
+        paths, in_present = [], False
+        for line in content.splitlines():
+            stripped = line.strip()
+            if stripped == "## Present":
+                in_present = True
+                continue
+            if stripped.startswith("## ") and in_present:
+                break
+            if in_present and stripped.startswith("- ") and "(" in stripped and ")" in stripped:
+                paths.append(stripped[stripped.index("(") + 1: stripped.index(")")])
+        return paths
+    # Legacy flat format
     paths = []
     for line in content.splitlines():
         line = line.strip()
         if line.startswith("- ") and "(" in line and ")" in line:
             paths.append(line[line.index("(") + 1: line.index(")")])
+    return paths
+
+
+def parse_mentioned_chars(content: str) -> list[str]:
+    """Return file paths for mentioned (off-screen referenced) characters."""
+    if "## Mentioned" not in content:
+        return []
+    paths, in_mentioned = [], False
+    for line in content.splitlines():
+        stripped = line.strip()
+        if stripped == "## Mentioned":
+            in_mentioned = True
+            continue
+        if stripped.startswith("## ") and in_mentioned:
+            break
+        if in_mentioned and stripped.startswith("- ") and "(" in stripped and ")" in stripped:
+            paths.append(stripped[stripped.index("(") + 1: stripped.index(")")])
     return paths
 
 
@@ -91,7 +387,9 @@ class Engine:
         self.soul = read("SOUL.md")
         self.arc_index = read("arcs/arc_index.md")
         self.full_log: list[dict] = _load_log()
-        self.recent_turns: list[dict] = self.full_log[-4:]
+        self.recent_turns: list[dict] = [{"role": m["role"], "content": m["content"]} for m in self.full_log[-4:]]
+        self._seed_known_characters()
+        self._build_vector_index()
 
     @property
     def is_new_session(self) -> bool:
@@ -106,20 +404,36 @@ class Engine:
         scene = read("SCENE.md")
         char_pres_content = read("Char_Pres.md")
         char_paths = parse_char_pres(char_pres_content)
+        mentioned_paths = parse_mentioned_chars(char_pres_content)
 
         for p in char_paths:
             ensure_character_exists(p)
+        for p in mentioned_paths:
+            ensure_character_exists(p)
 
         present_set = set(char_paths)
+        mentioned_set = set(mentioned_paths)
         present_headers = {p: read_header_only(p) for p in char_paths}
+        mentioned_chars: dict[str, str] = {p: read_header_only(p) for p in mentioned_paths}
 
         absent_headers: dict[str, str] = {}
         for cf in sorted((ROOT / "characters").glob("*.md")):
             if cf.stem == "USER":
                 continue
             path_str = f"characters/{cf.name}"
-            if path_str not in present_set:
+            if path_str not in present_set and path_str not in mentioned_set:
                 absent_headers[path_str] = read_header_only(path_str)
+
+        # Semantic filtering: reduce absent_headers for both navigator and narrator.
+        # Navigator gets semantic results + any chars explicitly named in the message.
+        # Narrator gets semantic results only (already name-filtered in narrator.py).
+        all_absent_headers = absent_headers
+        semantic_absent = _vs.find_relevant_absent(
+            query=user_input,
+            absent_headers=absent_headers,
+            exclude_paths=present_set | mentioned_set,
+        )
+        navigator_absent = _filter_absent_for_navigator(user_input, all_absent_headers, semantic_absent)
 
         # Record headers for present characters (navigator uses these to decide
         # whether to load full record files when money/items are mentioned)
@@ -131,19 +445,23 @@ class Engine:
             except FileNotFoundError:
                 pass
 
+        total_tokens = {"in": 0, "out": 0}
+
         # ── Pass 1: Navigate ───────────────────────────────────────────────
         extra_paths: list[str] = []
         try:
-            extra_paths = navigate(
+            extra_paths, tok1 = navigate(
                 self.extractor_client, self.extractor_model,
                 scene=scene,
                 char_pres=char_pres_content,
                 arc_index=self.arc_index,
                 present_headers=present_headers,
-                absent_headers=absent_headers,
+                absent_headers=navigator_absent,
                 record_headers=record_headers,
                 user_message=user_input,
+                char_key_table=CHAR_KEY_TABLE,
             )
+            total_tokens["in"] += tok1["in"]; total_tokens["out"] += tok1["out"]
         except Exception as e:
             print(f"  [navigator: {e}]", flush=True)
 
@@ -157,15 +475,18 @@ class Engine:
         present_chars = {p: read(p) for p in char_paths}
 
         # ── Pass 2: Narrate ────────────────────────────────────────────────
-        narrative = narrate(
+        narrative, tok2 = narrate(
             self.narrator_client, self.narrator_model,
             soul=self.soul,
             scene=scene,
             present_chars=present_chars,
             extra_files=extra_files,
+            absent_headers=semantic_absent,   # semantically filtered absent chars
+            mentioned_chars=mentioned_chars,
             user_message=user_input,
             recent_turns=self.recent_turns,
         )
+        total_tokens["in"] += tok2["in"]; total_tokens["out"] += tok2["out"]
 
         # Derive speaker before persisting so it lands in the log
         speaker = "Narrator"
@@ -177,32 +498,49 @@ class Engine:
                 speaker = Path(char_paths[0]).stem.replace("_", " ").title()
 
         # Update in-memory log and persist (speaker stored for history replay)
+        # _tokens/_file_changes patched in after Pass 3
         self.full_log.append({"role": "user", "content": user_input})
-        self.full_log.append({"role": "assistant", "content": narrative, "speaker": speaker})
+        self.full_log.append({"role": "assistant", "content": narrative, "speaker": speaker,
+                               "_tokens": total_tokens, "_file_changes": []})
         if len(self.full_log) > LOG_KEEP:
             self.full_log = self.full_log[-LOG_KEEP:]
         self.recent_turns = [{"role": m["role"], "content": m["content"]} for m in self.full_log[-4:]]
-        _save_log(self.full_log)
 
         # ── Pass 3: Extract & write ────────────────────────────────────────
         delta: dict = {}
+        file_changes: list[str] = []
         try:
-            delta = extract(
+            delta, tok3 = extract(
                 self.extractor_client, self.extractor_model,
                 narrative=narrative,
                 scene=scene,
                 char_pres=char_pres_content,
+                char_key_table=CHAR_KEY_TABLE,
             )
+            total_tokens["in"] += tok3["in"]; total_tokens["out"] += tok3["out"]
             if delta:
-                apply_delta(delta)
+                pre_delta_paths = set(parse_char_pres(char_pres_content))
+                file_changes = apply_delta(delta)
                 for p in parse_char_pres(read("Char_Pres.md")):
                     ensure_character_exists(p)
-                    self._enrich_new_character(p)
+                    if p not in pre_delta_paths:
+                        self._enrich_new_character(p)
+                # Memory compression + vector index refresh for changed char files
+                for f in file_changes:
+                    if f.startswith("characters/") and f.endswith(".md"):
+                        key = Path(f).stem
+                        self._maybe_compress_event_log(key)
+                        _vs.index_character(f, read_header_only(f))
         except Exception as e:
             print(f"  [extractor: {e}]", flush=True)
 
+        # Patch final token totals and file changes into the log entry, then re-save
+        self.full_log[-1]["_tokens"] = total_tokens
+        self.full_log[-1]["_file_changes"] = file_changes
+        _save_log(self.full_log)
+
         segments = parse_segments(narrative, speaker)
-        return segments, delta
+        return segments, delta, file_changes, total_tokens
 
     def get_state(self) -> dict:
         """Merged stats per character key (trust + cash unified), plus scene."""
@@ -249,7 +587,9 @@ class Engine:
             elif msg["role"] == "assistant":
                 default_speaker = msg.get("speaker", "Narrator")
                 segs = parse_segments(msg["content"], default_speaker)
-                out.append({"type": "char", "segments": segs})
+                out.append({"type": "char", "segments": segs,
+                            "tokens": msg.get("_tokens"),
+                            "file_changes": msg.get("_file_changes")})
         return out
 
     def _enrich_new_character(self, path: str) -> None:
@@ -279,18 +619,177 @@ class Engine:
             )
             bio = response.choices[0].message.content.strip()
             if bio and bio != "UNKNOWN":
-                from loader import dump_frontmatter
                 full_path.write_text(
-                    dump_frontmatter(kv) + "\n\n# Background\n" + bio + "\n",
+                    dump_frontmatter(kv) + "\n\n# Background\n" + bio + "\n\n# Event Log\n",
                     encoding="utf-8",
                 )
                 print(f"  [bio: enriched {name}]", flush=True)
         except Exception as e:
             print(f"  [bio generator: {e}]", flush=True)
 
+    def _strip_bio_sections(self, body: str) -> str:
+        """Remove # Background and # Biography sections from body text."""
+        for section in ("Background", "Biography"):
+            lines = body.splitlines()
+            out, in_sec = [], False
+            for line in lines:
+                if line.strip() == f"# {section}":
+                    in_sec = True
+                elif in_sec and re.match(r'^# [^#]', line):
+                    in_sec = False
+                if not in_sec:
+                    out.append(line)
+            body = "\n".join(out)
+        return body
+
+    def _seed_known_characters(self) -> None:
+        """Ensure all KNOWN_CHARS have correct names and canonical bios.
+
+        Only writes to disk when something is actually missing or wrong — so
+        manual bio edits and uvicorn --reload restarts don't clobber the files.
+        """
+        for stem, data in KNOWN_CHARS.items():
+            path = ROOT / "characters" / f"{stem}.md"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            name = data["name"]
+            bio = data["bio"]
+            if path.exists():
+                kv, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+                name_ok = kv.get("name") == name
+                has_bio = "# Background" in body and "No information recorded yet" not in body
+                if name_ok and has_bio:
+                    continue  # nothing to do — don't touch the file
+                kv["name"] = name
+                if not has_bio:
+                    body = self._strip_bio_sections(body).strip()
+                    path.write_text(
+                        dump_frontmatter(kv) + f"\n\n# Background\n{bio}\n\n" + body + "\n",
+                        encoding="utf-8",
+                    )
+                else:
+                    # Name was wrong but bio is fine — minimal write
+                    path.write_text(
+                        dump_frontmatter(kv) + "\n\n" + body.strip() + "\n",
+                        encoding="utf-8",
+                    )
+            else:
+                path.write_text(
+                    f"---\nname: {name}\ntrust: 50\n---\n\n"
+                    f"# Background\n{bio}\n\n"
+                    "# Event Log\n",
+                    encoding="utf-8",
+                )
+
+    def _build_vector_index(self) -> None:
+        """Index all character headers into the vector store for semantic retrieval."""
+        for cf in (ROOT / "characters").glob("*.md"):
+            if cf.stem == "USER":
+                continue
+            path_str = f"characters/{cf.name}"
+            try:
+                _vs.index_character(path_str, read_header_only(path_str))
+            except Exception:
+                pass
+
+    def _maybe_compress_event_log(self, char_key: str) -> None:
+        """Compress the oldest Event Log entries into a Memory section when threshold exceeded.
+
+        Three-tier memory model (research-validated):
+          # Background  — canonical bio, never changes
+          # Memory      — compressed summaries with timestamps
+          # Event Log   — last _COMPRESS_KEEP verbatim entries
+        """
+        path = ROOT / "characters" / f"{char_key}.md"
+        if not path.exists():
+            return
+        kv, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+
+        # Locate Event Log entries
+        el_marker = "# Event Log"
+        if el_marker not in body:
+            return
+        el_start = body.index(el_marker) + len(el_marker)
+        next_sec = re.search(r'\n(?=# [^#])', body[el_start:])
+        el_end = (el_start + next_sec.start()) if next_sec else len(body)
+        el_section = body[el_start:el_end]
+        events = [l.strip() for l in el_section.splitlines() if l.strip().startswith("- ")]
+
+        if len(events) <= _COMPRESS_AFTER:
+            return  # not enough events to compress
+
+        to_compress = events[:-_COMPRESS_KEEP]
+        recent = events[-_COMPRESS_KEEP:]
+        name = kv.get("name", char_key)
+
+        try:
+            response = self.extractor_client.chat.completions.create(
+                model=self.extractor_model,
+                max_tokens=120,
+                messages=[
+                    {"role": "system", "content": (
+                        "You compress character event log entries for a roleplay engine. "
+                        "Summarize the given events into ONE tight sentence: key relationship changes "
+                        "and decisions only. Present tense. Under 20 words. No filler."
+                    )},
+                    {"role": "user", "content": f"Character: {name}\nEvents:\n" + "\n".join(to_compress)},
+                ],
+            )
+            summary = response.choices[0].message.content.strip()
+            if not summary:
+                return
+        except Exception as e:
+            print(f"  [memory compressor: {e}]", flush=True)
+            return
+
+        # Get current game timestamp for the compression entry
+        try:
+            scene_kv, _ = parse_frontmatter(read("SCENE.md"))
+            game_dt = parse_game_datetime(scene_kv.get("game_datetime"))
+            ts = format_game_timestamp(game_dt)
+        except Exception:
+            ts = None
+
+        compressed_entry = f"[{ts}] [compressed {len(to_compress)} events] {summary}" if ts else f"[compressed {len(to_compress)} events] {summary}"
+
+        # Rebuild body: replace Event Log section with only recent events
+        new_el_content = "\n".join(f"  {e}" if not e.startswith("- ") else e for e in recent)
+        new_body = body[:el_start].rstrip() + "\n" + new_el_content + body[el_end:]
+
+        # Append compressed summary to # Memory section (create if missing)
+        if "# Memory" not in new_body:
+            # Insert Memory section right before Event Log
+            new_body = new_body.replace(el_marker, f"# Memory\n- {compressed_entry}\n\n{el_marker}")
+        else:
+            mem_start = new_body.index("# Memory") + len("# Memory")
+            next_ms = re.search(r'\n(?=# [^#])', new_body[mem_start:])
+            if next_ms:
+                insert_at = mem_start + next_ms.start()
+                new_body = new_body[:insert_at].rstrip() + f"\n- {compressed_entry}" + new_body[insert_at:]
+            else:
+                new_body = new_body.rstrip() + f"\n- {compressed_entry}"
+
+        # Second-tier: trim # Memory to _MEMORY_MAX most recent entries
+        if "# Memory" in new_body:
+            m_start = new_body.index("# Memory") + len("# Memory")
+            next_ms2 = re.search(r'\n(?=# [^#])', new_body[m_start:])
+            m_end = (m_start + next_ms2.start()) if next_ms2 else len(new_body)
+            mem_entries = [l.strip() for l in new_body[m_start:m_end].splitlines() if l.strip().startswith("- ")]
+            if len(mem_entries) > _MEMORY_MAX:
+                keep = mem_entries[-_MEMORY_MAX:]
+                new_body = new_body[:m_start] + "\n" + "\n".join(keep) + new_body[m_end:]
+
+        path.write_text(dump_frontmatter(kv) + "\n\n" + new_body.strip() + "\n", encoding="utf-8")
+        print(f"  [memory: compressed {len(to_compress)} events for {name} → 1 summary]", flush=True)
+
     def full_reset(self) -> None:
-        """Reset everything to day-1 state."""
-        from loader import dump_frontmatter
+        """Reset to day-1 state. Preserves character bios; wipes history, trust, and transactions."""
+
+        # Reload static files so arc/soul changes made before reset take effect
+        self.soul = read("SOUL.md")
+        try:
+            self.arc_index = read("arcs/arc_index.md")
+        except FileNotFoundError:
+            self.arc_index = ""
 
         # Clear dialogue log
         if DIALOGUE_LOG.exists():
@@ -303,43 +802,56 @@ class Engine:
         kv, body = parse_frontmatter(scene_path.read_text(encoding="utf-8"))
         kv["location"] = "First-year corridor, near Class D entrance"
         kv["time"] = "Afternoon, Day 3 of semester"
+        kv["game_datetime"] = "2024-04-09 14:00"
         kv["active_flags"] = []
         scene_path.write_text(dump_frontmatter(kv) + "\n\n" + body.strip() + "\n", encoding="utf-8")
 
-        # Reset Char_Pres.md to just horikita
+        # Reset Char_Pres.md to two-section format with just horikita
         (ROOT / "Char_Pres.md").write_text(
-            "# Characters Present in Active Scene\n\n- horikita (characters/horikita.md)\n",
+            "# Characters Present in Active Scene\n\n"
+            "## Present\n- horikita (characters/horikita.md)\n\n"
+            "## Mentioned\n",
             encoding="utf-8",
         )
 
-        # Reset horikita: trust → 50, strip Event Log section
-        hpath = ROOT / "characters" / "horikita.md"
-        if hpath.exists():
-            kv, body = parse_frontmatter(hpath.read_text(encoding="utf-8"))
-            kv["trust"] = 50
-            lines = body.splitlines()
-            out_lines, in_events = [], False
-            for line in lines:
-                if line.strip() == "# Event Log":
-                    in_events = True
-                elif in_events and line.startswith("# "):
-                    in_events = False
-                if not in_events:
-                    out_lines.append(line)
-            hpath.write_text(dump_frontmatter(kv) + "\n\n" + "\n".join(out_lines).strip() + "\n", encoding="utf-8")
-
-        # Delete extra character files (keep horikita, USER)
+        # Reset ALL character files: trust → 50, strip Event Log + Memory; keep # Background
         for cf in (ROOT / "characters").glob("*.md"):
-            if cf.stem not in {"horikita", "USER"}:
-                cf.unlink()
+            if cf.stem == "USER":
+                continue
+            try:
+                kv, body = parse_frontmatter(cf.read_text(encoding="utf-8"))
+                kv["trust"] = 50
+                # Strip Event Log and Memory sections
+                lines = body.splitlines()
+                out, skip = [], False
+                for line in lines:
+                    stripped = line.strip()
+                    if stripped in ("# Event Log", "# Memory"):
+                        skip = True
+                    elif skip and line.startswith("# "):
+                        skip = False
+                    if not skip:
+                        out.append(line)
+                cf.write_text(dump_frontmatter(kv) + "\n\n" + "\n".join(out).strip() + "\n", encoding="utf-8")
+            except Exception:
+                pass
 
-        # Reset records: ayanokoji + horikita → cash 100000, clear body; delete others
+        # Reset records: keep known keys at ¥100 000 with empty body; delete garbage
+        known_record_keys = set(KNOWN_CHARS.keys()) | {"ayanokoji"}
         rec_dir = ROOT / "records" / "bank"
         if rec_dir.exists():
             for rf in rec_dir.glob("*.md"):
-                if rf.stem in {"ayanokoji", "horikita"}:
-                    kv, _ = parse_frontmatter(rf.read_text(encoding="utf-8"))
-                    kv["cash"] = 100000
-                    rf.write_text(dump_frontmatter(kv) + "\n\n", encoding="utf-8")
+                if rf.stem in known_record_keys:
+                    try:
+                        kv, _ = parse_frontmatter(rf.read_text(encoding="utf-8"))
+                        kv["cash"] = 100000
+                        rf.write_text(dump_frontmatter(kv) + "\n\n", encoding="utf-8")
+                    except Exception:
+                        pass
                 else:
                     rf.unlink()
+
+        # Re-seed canonical bios so corrupt backgrounds don't survive a reset
+        self._seed_known_characters()
+        # Rebuild vector index so absent-char retrieval reflects reset state
+        self._build_vector_index()

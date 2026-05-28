@@ -136,6 +136,7 @@ body {
   margin-right: 16px;
   border-right: 1px solid var(--border-soft);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .stat-group:last-child { border-right: none; }
 .stat-name {
@@ -167,6 +168,14 @@ body {
   font-style: italic;
   white-space: nowrap;
   padding-left: 16px;
+}
+.scene-time {
+  font-size: 11px;
+  color: var(--gold-dim);
+  font-weight: 500;
+  white-space: nowrap;
+  padding-left: 10px;
+  letter-spacing: .03em;
 }
 
 /* ── Chat area ───────────────────────────────────────────────────────────── */
@@ -387,6 +396,36 @@ textarea:disabled { opacity: .5; cursor: not-allowed; }
 /* ── Scrollbar anchor ────────────────────────────────────────────────────── */
 .scroll-anchor { height: 1px; }
 
+/* ── Delta notice ────────────────────────────────────────────────────────── */
+.delta-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px 2px;
+  max-width: min(88%, 640px);
+  width: 100%;
+  align-self: flex-start;
+}
+.dp {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: .03em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dp-trust-up { color: var(--trust-hi); background: rgba(61,220,132,.1); border: 1px solid rgba(61,220,132,.2); }
+.dp-trust-dn { color: var(--trust-lo); background: rgba(224,82,82,.08); border: 1px solid rgba(224,82,82,.18); }
+.dp-cash     { color: #e8c06a; background: rgba(232,192,106,.08); border: 1px solid rgba(232,192,106,.18); }
+.dp-enter    { color: #5dade2; background: rgba(93,173,226,.08); border: 1px solid rgba(93,173,226,.18); }
+.dp-exit     { color: var(--text-dim); background: rgba(90,106,133,.08); border: 1px solid rgba(90,106,133,.18); }
+.dp-mention  { color: #a98fd6; background: rgba(169,143,214,.08); border: 1px solid rgba(169,143,214,.18); }
+.dp-event    { color: var(--text-dim); background: rgba(28,45,68,.5); border: 1px solid var(--border-soft); font-style: italic; }
+.dp-file     { color: #6eb8a0; background: rgba(110,184,160,.07); border: 1px solid rgba(110,184,160,.18); }
+.dp-tokens   { color: var(--text-dim); background: transparent; border: 1px solid var(--border-soft); margin-left: auto; }
+.dp-time     { color: #7ec8c8; background: rgba(126,200,200,.08); border: 1px solid rgba(126,200,200,.18); }
+
 /* ── Confirmation modal ──────────────────────────────────────────────────── */
 .modal-backdrop {
   position: fixed; inset: 0;
@@ -489,6 +528,19 @@ function NarrativeBlock({ text }) {
 function isQuote(s) { QUOTE_RE.lastIndex = 0; return QUOTE_RE.test(s); }
 
 /* ── Status bar ─────────────────────────────────────────────────────────── */
+function formatGameDatetime(dt_str) {
+  if (!dt_str) return null;
+  const parts = String(dt_str).split(' ');
+  if (parts.length < 2) return dt_str;
+  const [datePart, timePart] = parts;
+  const [y, m, d] = datePart.split('-').map(Number);
+  if (!y || !m || !d) return dt_str;
+  const gameDate = new Date(y, m - 1, d);
+  const baseDate = new Date(2024, 3, 7); // April 7 2024 = Day 1
+  const dayNum = Math.floor((gameDate - baseDate) / 86400000) + 1;
+  return `Day ${dayNum} · ${timePart}`;
+}
+
 function StatusBar({ stats, scene }) {
   if (!stats) return <div className="status" />;
 
@@ -510,6 +562,8 @@ function StatusBar({ stats, scene }) {
       ))}
       {scene?.location &&
         <span className="scene-loc">📍 {scene.location}</span>}
+      {scene?.game_datetime &&
+        <span className="scene-time">⏱ {formatGameDatetime(scene.game_datetime)}</span>}
     </div>
   );
 }
@@ -552,7 +606,73 @@ function TypingIndicator() {
   );
 }
 
-/* ── Confirmation modal ─────────────────────────────────────────────────── */
+/* ── Delta notice ────────────────────────────────────────────────────────── */
+function DeltaNotice({ delta, fileChanges, tokens }) {
+  const pills = [];
+
+  // Trust / event pills from delta
+  for (const [key, cd] of Object.entries((delta || {}).characters || {})) {
+    const td = cd.trust_delta || 0;
+    if (td !== 0) {
+      const cls = td > 0 ? 'dp-trust-up' : 'dp-trust-dn';
+      pills.push(<span key={`t-${key}`} className={`dp ${cls}`}>♥ {key} {td > 0 ? '+' : ''}{td}</span>);
+    }
+    if (cd.new_standalone_event) {
+      pills.push(<span key={`e-${key}`} className="dp dp-event">{key}: {cd.new_standalone_event}</span>);
+    }
+  }
+  for (const [key, rd] of Object.entries((delta || {}).records || {})) {
+    const cd = rd.cash_delta || 0;
+    if (cd !== 0) {
+      pills.push(<span key={`c-${key}`} className="dp dp-cash">¥ {key} {cd > 0 ? '+' : ''}{cd.toLocaleString()}</span>);
+    }
+  }
+  for (const name of ((delta || {}).char_pres_add || [])) {
+    const key = name.split('(')[0].trim();
+    pills.push(<span key={`add-${key}`} className="dp dp-enter">→ {key} joined</span>);
+  }
+  for (const key of ((delta || {}).char_pres_remove || [])) {
+    pills.push(<span key={`rm-${key}`} className="dp dp-exit">← {key} left</span>);
+  }
+  for (const name of ((delta || {}).char_mentioned_add || [])) {
+    const key = name.split('(')[0].trim();
+    pills.push(<span key={`m-${key}`} className="dp dp-mention">◦ {key}</span>);
+  }
+
+  // Time advance pill
+  const ta = (delta || {}).scene?.time_advance;
+  if (ta) {
+    const parts = [];
+    if (ta.days)    parts.push(`${ta.days}d`);
+    if (ta.hours)   parts.push(`${ta.hours}h`);
+    if (ta.minutes) parts.push(`${ta.minutes}m`);
+    if (parts.length > 0) {
+      pills.push(<span key="time" className="dp dp-time">+{parts.join(' ')}</span>);
+    }
+  }
+
+  // File-change pills (authoritative — from actual disk writes)
+  for (const f of (fileChanges || [])) {
+    const label = f.replace('characters/', '').replace('records/bank/', '').replace('.md', '');
+    if (!['SCENE', 'Char_Pres', 'Imp_dates'].includes(label)) {
+      pills.push(<span key={`f-${f}`} className="dp dp-file">✎ {label}</span>);
+    }
+  }
+
+  if (pills.length === 0 && !tokens) return null;
+  return (
+    <div className="delta-notice">
+      {pills}
+      {tokens && (
+        <span className="dp dp-tokens" style={{marginLeft: 'auto'}}>
+          ↑{tokens.in.toLocaleString()} ↓{tokens.out.toLocaleString()} tok
+        </span>
+      )}
+    </div>
+  );
+}
+
+/* ── Confirmation modal ──────────────────────────────────────────────────── */
 function ConfirmModal({ title, body, confirmLabel, onConfirm, onCancel }) {
   // Close on Escape
   useEffect(() => {
@@ -616,7 +736,11 @@ function App() {
       if (info.is_new) {
         setWelcome(sw.text || '');
       } else {
-        const prior = hist.map((m, i) => ({ ...m, id: `h${i}` }));
+        const prior = hist.map((m, i) => ({
+          ...m, id: `h${i}`,
+          // map snake_case API fields to camelCase used by DeltaNotice
+          fileChanges: m.file_changes,
+        }));
         if (prior.length > 0) {
           setMessages([
             { id: 'resume', type: 'system',
@@ -657,6 +781,9 @@ function App() {
         id: id + 1,
         type: 'char',
         segments: data.segments,
+        delta: data.delta,
+        fileChanges: data.file_changes,
+        tokens: data.tokens,
       }]);
       await refreshState();
     } catch (e) {
@@ -735,10 +862,14 @@ function App() {
         {messages.map(m => {
           if (m.type === 'player')  return <PlayerMsg key={m.id} text={m.text} />;
           if (m.type === 'char') {
-            // segments is always an array; render one card per speaker
-            return (m.segments || []).map((seg, si) => (
-              <CharMsg key={`${m.id}-${si}`} speaker={seg.speaker} text={seg.text} />
-            ));
+            return (
+              <Fragment key={m.id}>
+                {(m.segments || []).map((seg, si) => (
+                  <CharMsg key={`${m.id}-${si}`} speaker={seg.speaker} text={seg.text} />
+                ))}
+                {(m.delta || m.tokens) && <DeltaNotice delta={m.delta} fileChanges={m.fileChanges} tokens={m.tokens} />}
+              </Fragment>
+            );
           }
           if (m.type === 'system')  return <div key={m.id} className="msg-system">{m.text}</div>;
           if (m.type === 'error')   return <div key={m.id} className="msg-error">⚠ {m.text}</div>;

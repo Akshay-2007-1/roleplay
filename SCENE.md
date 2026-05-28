@@ -1,7 +1,8 @@
 ---
-location: First-year lounge, near vending machines
+location: First-year corridor, near Class D entrance
 time: Afternoon, Day 3 of semester
-active_flags: [exam, class_d_social_tension, horikita_speaking]
+game_datetime: "2024-04-09 14:00"
+active_flags: []
 ---
 
 # Context
