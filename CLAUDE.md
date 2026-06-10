@@ -32,7 +32,7 @@ All providers speak the OpenAI REST format. Swap `NARRATOR_BASE_URL` + `NARRATOR
 | 2 — Narrate | Narrator model (quality) | SOUL + SCENE + full present chars + navigator-selected extras + **selective** Character Registry (absent headers for mentioned chars only) + last 2 turns | Narrative string |
 | 3 — Extract | Extractor model (cheap) | Narrative + SCENE + Char_Pres + `CHAR_KEY_TABLE` | JSON state delta |
 
-`engine/core.py:Engine.run_turn()` owns the 3-pass loop; `writer.py` applies the delta to disk. LLMs never write files directly.
+`engine/core.py:Engine.run_turn()` owns the 3-pass loop; `writer.py` applies the delta to disk. LLMs never write files directly. `run_turn()` returns a 4-tuple `(segments, delta, file_changes, tokens)` and runs under `self._turn_lock` so a double-send can't race on `full_log`/file writes.
 
 **Note:** When a brand-new character enters the scene for the first time, a **4th LLM call** fires after Pass 3 — `_enrich_new_character()` calls the extractor model to generate a canonical COTE biography and writes it into the new character file. Turns with a first-time character arrival therefore cost 4 API calls, not 3.
 
@@ -93,7 +93,23 @@ Character files use a **three-tier hierarchy** to keep prompts O(constant) regar
 - `parse_segments()` lives in `engine/core.py` (not extractor or narrator).
 
 ## Multi-Character Segments
-`run_turn()` returns `(segments, delta)` where `segments` is a list of `{speaker, text}` dicts split on `[SPEAKER: Name]` blocks. Single-character turns produce one segment with no tags. The frontend and CLI both iterate segments.
+`run_turn()` returns `(segments, delta, file_changes, tokens)` where `segments` is a list of `{speaker, text}` dicts split on `[SPEAKER: Name]` blocks. Single-character turns produce one segment with no tags. The frontend and CLI both iterate segments.
+
+## Cost Meter
+- `run_turn()` tracks tokens **per role**: narrator (Pass 2) vs extractor (Pass 1 + Pass 3 + bio-enrichment + memory-compression, folded in via `_track_extra`).
+- `tokens` dict shape: `{in, out, narrator:{in,out}, extractor:{in,out}, cost_usd, session:{in,out,cost_usd,turns}}`.
+- `_cost_usd()` uses per-MTok prices from `NARRATOR_PRICE_IN/OUT` + `EXTRACTOR_PRICE_IN/OUT` (defaults ≈ Sonnet/Haiku). Estimate only — provider invoice is authoritative.
+- Cumulative `session_tokens` / `session_cost` / `session_turns` live on the Engine; exposed via `GET /cost` and the `session` key of `GET /state`; zeroed by `reset_session_meter()` (called from both reset endpoints). The frontend shows a live session cost meter + per-turn token/$ pill.
+
+## Prompt Caching (cost)
+- The narrator system prompt is split into a **stable prefix** (SOUL + immutable character canon) followed by **volatile context** (scene, live char state, recent turns, player input) which now lives in the user turn — so the prefix is byte-identical every turn and gets served from cache on supporting backends (aicredits/Anthropic automatic prefix caching at ~0.1×).
+- `CACHE_CANON_IN_SYSTEM=true` (default) folds all `KNOWN_CHARS` canon bios into that prefix, pushing it past the 1024-token cache threshold AND grounding the narrator against hallucination. Set `false` on a no-cache backend (e.g. free Groq) to save the flat per-turn tokens.
+- `ENABLE_PROMPT_CACHE=true` (default false) adds explicit `cache_control: {type: ephemeral}` breakpoints for native Anthropic-style APIs. Plain OpenAI-compatible endpoints get automatic caching from the stable prefix regardless.
+
+## Robustness Guards (don't-fail / don't-waste invariants)
+- **Network**: all OpenAI clients built via `_mk_openai()` with `REQUEST_TIMEOUT` (default 90 s) + `REQUEST_MAX_RETRIES`. `_is_retriable()` fails a hung/rate-limited/overloaded call over to the next provider in the chain instead of stalling the turn.
+- **Navigator path guard**: `_safe_extra_paths()` only admits existing `.md` files under `characters/`/`records/`/`arcs/`, strips `..`/absolute paths, dedupes, and caps at `MAX_EXTRA_FILES` (default 8) — a misbehaving cheap model cannot bloat the paid narrator prompt or read stray files (`.env`, `SOUL.md`).
+- **writer None-safety**: cheap extractors emit explicit JSON `null` for "unchanged" optional fields. `writer._s()` / `_int()` coerce any None/float/`"+5"`-string safely so `apply_delta` never crashes mid-write and half-applies a delta. `_clean_scene_field()` rejects over-long/meta-commentary location strings (max 100 chars) so junk never lands in `SCENE.md`.
 
 ## Pass 3 Delta Schema
 ```json
@@ -156,10 +172,12 @@ Character files use a **three-tier hierarchy** to keep prompts O(constant) regar
 
 ## API Endpoints (web server)
 ```
-POST /chat               — run one turn {message: str} → {segments: [{speaker, text}], delta}
+POST /chat               — run one turn {message: str} → {segments: [{speaker, text}], delta, file_changes, tokens}
+                           tokens carries the per-role breakdown + cost_usd + session meter (see Cost Meter)
                            Note: turns with a first-time character may fire 4 LLM calls (Pass 1+2+3 + bio enrichment)
-GET  /state              — current scene + character stats (trust + cash merged per key);
+GET  /state              — current scene + character stats (trust + cash merged per key) + session meter;
                            always includes ayanokoji cash even though he is never in Char_Pres.md
+GET  /cost               — cumulative session token + estimated-cost meter {in, out, cost_usd, turns}
 GET  /session-info       — {is_new, exchange_count}
 POST /session/reset      — deletes dialogue_log.jsonl AND wipes engine.full_log + engine.recent_turns in memory
 POST /session/full-reset — resets mutable state to day-1 (trust, event logs, cash, scene, Char_Pres, dialogue log);

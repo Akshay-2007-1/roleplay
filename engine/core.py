@@ -3,6 +3,7 @@ import os
 import re
 import json
 import sys
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -144,9 +145,26 @@ KNOWN_CHARS: dict[str, dict] = {
 }
 
 
-def _is_rate_limit(e: Exception) -> bool:
+# Per-request network limits. A hung connection must not stall a whole turn —
+# fail fast, then let the fallback chain try the next provider.
+_REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "90"))   # seconds
+_MAX_RETRIES = int(os.getenv("REQUEST_MAX_RETRIES", "2"))
+
+
+def _is_retriable(e: Exception) -> bool:
+    """True for errors worth failing over to the next provider in the chain.
+
+    Covers rate-limit / out-of-credit responses AND transient network faults
+    (timeouts, connection resets) so a flaky primary doesn't kill the turn.
+    """
     s = str(e).lower()
-    return "429" in s or "402" in s or "rate_limit" in s or "rate limit" in s or "credits" in s
+    cls = type(e).__name__.lower()
+    return (
+        "429" in s or "402" in s or "rate_limit" in s or "rate limit" in s
+        or "credits" in s or "overloaded" in s or "503" in s or "502" in s
+        or "timeout" in s or "timed out" in cls or "timeout" in cls
+        or "connection" in cls or "apiconnection" in cls
+    )
 
 
 class _CompletionsProxy:
@@ -188,10 +206,10 @@ class FallbackClient:
         try:
             return self._primary.chat.completions.create(**kwargs)
         except Exception as e:
-            if not (_is_rate_limit(e) and self._chain):
+            if not (_is_retriable(e) and self._chain):
                 raise
             last_exc = e
-            print("  [rate limit on primary — trying fallback chain]", flush=True)
+            print(f"  [primary failed ({type(e).__name__}) — trying fallback chain]", flush=True)
 
         for idx, (client, model) in enumerate(self._chain):
             try:
@@ -201,12 +219,22 @@ class FallbackClient:
                 print(f"  [fallback: now using {model}]", flush=True)
                 return result
             except Exception as ex:
-                if _is_rate_limit(ex):
+                if _is_retriable(ex):
                     last_exc = ex
-                    print(f"  [rate limit on {model} — trying next]", flush=True)
+                    print(f"  [{model} failed ({type(ex).__name__}) — trying next]", flush=True)
                     continue
                 raise
         raise last_exc
+
+
+def _mk_openai(api_key: str, base_url: str | None) -> OpenAI:
+    """Construct an OpenAI client with a bounded timeout + retry budget."""
+    return OpenAI(
+        api_key=api_key,
+        base_url=base_url or None,
+        timeout=_REQUEST_TIMEOUT,
+        max_retries=_MAX_RETRIES,
+    )
 
 
 def _build_fallback_chain() -> list[_FallbackEntry]:
@@ -216,7 +244,7 @@ def _build_fallback_chain() -> list[_FallbackEntry]:
     # ── OpenRouter (multi-model) ───────────────────────────────────────────
     or_key = os.getenv("OPENROUTER_API_KEY")
     if or_key:
-        or_client = OpenAI(api_key=or_key, base_url="https://openrouter.ai/api/v1")
+        or_client = _mk_openai(or_key, "https://openrouter.ai/api/v1")
         env_models = os.getenv("OPENROUTER_MODELS", "")
         or_models = [m.strip() for m in env_models.split(",") if m.strip()] or [
             "openrouter/auto",
@@ -227,7 +255,7 @@ def _build_fallback_chain() -> list[_FallbackEntry]:
     # ── NVIDIA API (nvapi- key, free tier) ────────────────────────────────
     nv_key = os.getenv("NVIDIA_API_KEY")
     if nv_key:
-        nv_client = OpenAI(api_key=nv_key, base_url="https://integrate.api.nvidia.com/v1")
+        nv_client = _mk_openai(nv_key, "https://integrate.api.nvidia.com/v1")
         nv_models = os.getenv("NVIDIA_MODELS", "meta/llama-3.3-70b-instruct")
         for m in [m.strip() for m in nv_models.split(",") if m.strip()]:
             chain.append((nv_client, m))
@@ -235,9 +263,9 @@ def _build_fallback_chain() -> list[_FallbackEntry]:
     # ── Google Gemini (free tier — generous last resort) ──────────────────
     gemini_key = os.getenv("GEMINI_API_KEY")
     if gemini_key:
-        gemini_client = OpenAI(
-            api_key=gemini_key,
-            base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        gemini_client = _mk_openai(
+            gemini_key,
+            "https://generativelanguage.googleapis.com/v1beta/openai/",
         )
         gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
         chain.append((gemini_client, gemini_model))
@@ -250,7 +278,7 @@ def _build_client(key_var: str, url_var: str) -> FallbackClient:
     base_url = os.getenv(url_var) or os.getenv("NARRATOR_BASE_URL")
     if not api_key:
         raise RuntimeError(f"{key_var} not set in .env")
-    primary = OpenAI(api_key=api_key, base_url=base_url or None)
+    primary = _mk_openai(api_key, base_url)
     return FallbackClient(primary, _build_fallback_chain())
 
 
@@ -266,6 +294,40 @@ def _build_char_key_table() -> str:
 
 
 CHAR_KEY_TABLE = _build_char_key_table()
+
+
+def _build_canon_block() -> str:
+    """Immutable canonical bios for all known characters — stable narrator prefix."""
+    return "\n\n".join(f"### {d['name']}\n{d['bio']}" for d in KNOWN_CHARS.values())
+
+
+# ── Cost meter ────────────────────────────────────────────────────────────────
+# Per-million-token USD prices, overridable per role via .env. Defaults track the
+# feasability-report figures (narrator≈Sonnet-class, extractor≈Haiku-class). These
+# are ESTIMATES for the on-screen meter only — your provider invoice is authoritative.
+def _price(var: str, default: float) -> float:
+    try:
+        return float(os.getenv(var, default))
+    except (TypeError, ValueError):
+        return default
+
+
+_PRICES = {
+    "narrator": {
+        "in":  _price("NARRATOR_PRICE_IN", 3.0),
+        "out": _price("NARRATOR_PRICE_OUT", 15.0),
+    },
+    "extractor": {
+        "in":  _price("EXTRACTOR_PRICE_IN", 1.0),
+        "out": _price("EXTRACTOR_PRICE_OUT", 5.0),
+    },
+}
+
+
+def _cost_usd(tokens: dict, role: str) -> float:
+    """Estimated USD cost of one pass given its token usage and role pricing."""
+    p = _PRICES.get(role, _PRICES["extractor"])
+    return (tokens.get("in", 0) * p["in"] + tokens.get("out", 0) * p["out"]) / 1_000_000
 
 
 def _filter_absent_for_navigator(
@@ -295,6 +357,77 @@ def _filter_absent_for_navigator(
                     result[p] = h
                 break
     return result
+
+
+# Navigator may only pull world files from these directories. Anything else
+# (SOUL.md, .env, ../ escapes, absolute paths) is dropped before it can be read
+# into the narrator prompt.
+_ALLOWED_EXTRA_DIRS = ("characters/", "records/", "arcs/")
+_MAX_EXTRA_FILES = int(os.getenv("MAX_EXTRA_FILES", "8"))
+
+
+def _safe_extra_paths(paths, exclude: set[str]) -> list[str]:
+    """Filter navigator-returned paths to safe, existing, deduped world files."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for raw in paths or []:
+        if not isinstance(raw, str):
+            continue
+        p = raw.strip().lstrip("/")
+        if not p or p in seen or p in exclude:
+            continue
+        if ".." in p or "\\" in p or not p.endswith(".md"):
+            continue
+        if not p.startswith(_ALLOWED_EXTRA_DIRS):
+            continue
+        if not (ROOT / p).is_file():
+            continue
+        seen.add(p)
+        out.append(p)
+        if len(out) >= _MAX_EXTRA_FILES:
+            break
+    return out
+
+
+# First-name ↔ surname-stem maps derived from canonical roster — lets the arrival
+# guard match a character whether the narrative names them by first or last name.
+_FIRST_TO_STEM = {d["name"].split()[0].lower(): stem for stem, d in KNOWN_CHARS.items()}
+_STEM_TO_FIRST = {stem: d["name"].split()[0].lower() for stem, d in KNOWN_CHARS.items()}
+
+
+def _verify_arrivals_in_narrative(delta: dict, narrative: str) -> dict:
+    """Drop char_pres_add / char_mentioned_add entries the narrative never names.
+
+    The extractor (esp. cheap models) hallucinates characters "entering" the scene
+    who were never written in. A character cannot physically arrive — or be
+    substantively discussed — if the narrator's text doesn't mention them. We gate
+    both lists on the character's stem OR canonical first name appearing as a word
+    in the narrative, so phantoms never reach Char_Pres.md.
+    """
+    words = {w.lower() for w in re.findall(r'\b\w+\b', narrative or "")}
+
+    def _named(entry: str) -> bool:
+        key = entry.split("(")[0].strip().lower().replace(" ", "_")
+        stem = key if key in KNOWN_CHARS else _FIRST_TO_STEM.get(key, key)
+        tokens = {key, stem}
+        if stem in _STEM_TO_FIRST:
+            tokens.add(_STEM_TO_FIRST[stem])
+        return bool(tokens & words)
+
+    for field in ("char_pres_add", "char_mentioned_add"):
+        raw = delta.get(field)
+        if not isinstance(raw, list):
+            continue
+        kept, dropped = [], []
+        for e in raw:
+            if isinstance(e, str) and _named(e):
+                kept.append(e)
+            elif isinstance(e, str):
+                dropped.append(e)
+        if dropped:
+            print(f"  [arrival guard: dropped phantom {field} {dropped}]", flush=True)
+        delta[field] = kept
+    return delta
 
 
 _SPEAKER_RE = re.compile(r'\[SPEAKER:\s*([^\]]+)\]', re.IGNORECASE)
@@ -386,10 +519,38 @@ class Engine:
         self.extractor_model = os.getenv("EXTRACTOR_MODEL") or self.narrator_model
         self.soul = read("SOUL.md")
         self.arc_index = read("arcs/arc_index.md")
+        # Immutable canon block folded into the narrator's stable (cacheable) prefix.
+        # Default on: it grounds the narrator against hallucination and pushes the
+        # stable prefix past the provider's cache threshold. Set CACHE_CANON_IN_SYSTEM=
+        # false to drop it (e.g. on a backend with no prompt caching, to save tokens).
+        self.canon_block = (
+            _build_canon_block()
+            if os.getenv("CACHE_CANON_IN_SYSTEM", "true").lower() in ("1", "true", "yes")
+            else ""
+        )
+        # Explicit cache_control breakpoints. Off by default (automatic prefix caching
+        # already works on supporting backends); enable for native Anthropic-style APIs.
+        self.cache_enabled = os.getenv("ENABLE_PROMPT_CACHE", "false").lower() in ("1", "true", "yes")
         self.full_log: list[dict] = _load_log()
         self.recent_turns: list[dict] = [{"role": m["role"], "content": m["content"]} for m in self.full_log[-4:]]
+        # Serialize turns so a double-send can't race on full_log / file writes.
+        self._turn_lock = threading.Lock()
+        # Cumulative session meter (resets on process restart; reset endpoints zero it).
+        self.session_tokens: dict = {"in": 0, "out": 0}
+        self.session_cost: float = 0.0
+        self.session_turns: int = 0
+        # Extra extractor-side tokens spent inside a turn (bio enrichment, memory
+        # compression). Reset at the start of each turn, folded into the meter.
+        self._extra_tokens: dict = {"in": 0, "out": 0}
         self._seed_known_characters()
         self._build_vector_index()
+
+    def _track_extra(self, response) -> None:
+        """Accumulate token usage from an auxiliary extractor call into this turn."""
+        usage = getattr(response, "usage", None)
+        if usage:
+            self._extra_tokens["in"] += getattr(usage, "prompt_tokens", 0) or 0
+            self._extra_tokens["out"] += getattr(usage, "completion_tokens", 0) or 0
 
     @property
     def is_new_session(self) -> bool:
@@ -399,8 +560,14 @@ class Engine:
     def exchange_count(self) -> int:
         return len(self.full_log) // 2
 
-    def run_turn(self, user_input: str) -> tuple[list[dict], dict]:
-        """Run 3 passes. Returns (segments, delta)."""
+    def run_turn(self, user_input: str):
+        """Run one turn under the turn lock. Returns (segments, delta, file_changes, tokens)."""
+        with self._turn_lock:
+            self._extra_tokens = {"in": 0, "out": 0}
+            return self._run_turn(user_input)
+
+    def _run_turn(self, user_input: str):
+        """Run 3 passes. Returns (segments, delta, file_changes, tokens)."""
         scene = read("SCENE.md")
         char_pres_content = read("Char_Pres.md")
         char_paths = parse_char_pres(char_pres_content)
@@ -445,7 +612,8 @@ class Engine:
             except FileNotFoundError:
                 pass
 
-        total_tokens = {"in": 0, "out": 0}
+        nar_tokens = {"in": 0, "out": 0}
+        ext_tokens = {"in": 0, "out": 0}
 
         # ── Pass 1: Navigate ───────────────────────────────────────────────
         extra_paths: list[str] = []
@@ -461,15 +629,18 @@ class Engine:
                 user_message=user_input,
                 char_key_table=CHAR_KEY_TABLE,
             )
-            total_tokens["in"] += tok1["in"]; total_tokens["out"] += tok1["out"]
+            ext_tokens["in"] += tok1["in"]; ext_tokens["out"] += tok1["out"]
         except Exception as e:
             print(f"  [navigator: {e}]", flush=True)
 
+        # Sanitize navigator output before it reaches the (paid) narrator prompt:
+        # only existing world files, no path traversal, deduped, hard-capped. A
+        # misbehaving cheap model cannot bloat the narrator call or read stray files.
         extra_files: dict[str, str] = {}
-        for p in extra_paths:
+        for p in _safe_extra_paths(extra_paths, exclude=present_set):
             try:
                 extra_files[p] = read(p)
-            except FileNotFoundError:
+            except (FileNotFoundError, OSError):
                 pass
 
         present_chars = {p: read(p) for p in char_paths}
@@ -485,8 +656,10 @@ class Engine:
             mentioned_chars=mentioned_chars,
             user_message=user_input,
             recent_turns=self.recent_turns,
+            canon=self.canon_block,
+            cache=self.cache_enabled,
         )
-        total_tokens["in"] += tok2["in"]; total_tokens["out"] += tok2["out"]
+        nar_tokens["in"] += tok2["in"]; nar_tokens["out"] += tok2["out"]
 
         # Derive speaker before persisting so it lands in the log
         speaker = "Narrator"
@@ -501,7 +674,7 @@ class Engine:
         # _tokens/_file_changes patched in after Pass 3
         self.full_log.append({"role": "user", "content": user_input})
         self.full_log.append({"role": "assistant", "content": narrative, "speaker": speaker,
-                               "_tokens": total_tokens, "_file_changes": []})
+                               "_tokens": {}, "_file_changes": []})
         if len(self.full_log) > LOG_KEEP:
             self.full_log = self.full_log[-LOG_KEEP:]
         self.recent_turns = [{"role": m["role"], "content": m["content"]} for m in self.full_log[-4:]]
@@ -517,8 +690,10 @@ class Engine:
                 char_pres=char_pres_content,
                 char_key_table=CHAR_KEY_TABLE,
             )
-            total_tokens["in"] += tok3["in"]; total_tokens["out"] += tok3["out"]
+            ext_tokens["in"] += tok3["in"]; ext_tokens["out"] += tok3["out"]
             if delta:
+                # Strip hallucinated arrivals/mentions the narrative never names.
+                delta = _verify_arrivals_in_narrative(delta, narrative)
                 pre_delta_paths = set(parse_char_pres(char_pres_content))
                 file_changes = apply_delta(delta)
                 for p in parse_char_pres(read("Char_Pres.md")):
@@ -534,13 +709,44 @@ class Engine:
         except Exception as e:
             print(f"  [extractor: {e}]", flush=True)
 
+        # Fold auxiliary extractor calls (bio enrichment, memory compression) into
+        # the cheap-model tally so the meter reflects every token the turn spent.
+        ext_tokens["in"] += self._extra_tokens["in"]
+        ext_tokens["out"] += self._extra_tokens["out"]
+
+        # Build the turn meter: per-role breakdown + combined totals + USD estimate.
+        turn_cost = _cost_usd(nar_tokens, "narrator") + _cost_usd(ext_tokens, "extractor")
+        tokens = {
+            "in":  nar_tokens["in"] + ext_tokens["in"],
+            "out": nar_tokens["out"] + ext_tokens["out"],
+            "narrator":  nar_tokens,
+            "extractor": ext_tokens,
+            "cost_usd": round(turn_cost, 6),
+        }
+
+        # Accumulate the session meter.
+        self.session_tokens["in"]  += tokens["in"]
+        self.session_tokens["out"] += tokens["out"]
+        self.session_cost += turn_cost
+        self.session_turns += 1
+        tokens["session"] = self._session_meter()
+
         # Patch final token totals and file changes into the log entry, then re-save
-        self.full_log[-1]["_tokens"] = total_tokens
+        self.full_log[-1]["_tokens"] = tokens
         self.full_log[-1]["_file_changes"] = file_changes
         _save_log(self.full_log)
 
         segments = parse_segments(narrative, speaker)
-        return segments, delta, file_changes, total_tokens
+        return segments, delta, file_changes, tokens
+
+    def _session_meter(self) -> dict:
+        """Snapshot of cumulative session token + cost totals."""
+        return {
+            "in":   self.session_tokens["in"],
+            "out":  self.session_tokens["out"],
+            "cost_usd": round(self.session_cost, 6),
+            "turns": self.session_turns,
+        }
 
     def get_state(self) -> dict:
         """Merged stats per character key (trust + cash unified), plus scene."""
@@ -576,7 +782,13 @@ class Engine:
                     pass
 
         scene_kv, _ = parse_frontmatter(read("SCENE.md"))
-        return {"scene": scene_kv, "stats": stats}
+        return {"scene": scene_kv, "stats": stats, "session": self._session_meter()}
+
+    def reset_session_meter(self) -> None:
+        """Zero the cumulative token/cost meter (called by reset endpoints)."""
+        self.session_tokens = {"in": 0, "out": 0}
+        self.session_cost = 0.0
+        self.session_turns = 0
 
     def get_history(self) -> list[dict]:
         """Return full_log as frontend-ready message list with segments."""
@@ -617,6 +829,7 @@ class Engine:
                     {"role": "user", "content": f"Character profile for: {name}"},
                 ],
             )
+            self._track_extra(response)
             bio = response.choices[0].message.content.strip()
             if bio and bio != "UNKNOWN":
                 full_path.write_text(
@@ -734,6 +947,7 @@ class Engine:
                     {"role": "user", "content": f"Character: {name}\nEvents:\n" + "\n".join(to_compress)},
                 ],
             )
+            self._track_extra(response)
             summary = response.choices[0].message.content.strip()
             if not summary:
                 return
@@ -796,6 +1010,7 @@ class Engine:
             DIALOGUE_LOG.unlink()
         self.full_log = []
         self.recent_turns = []
+        self.reset_session_meter()
 
         # Reset SCENE.md frontmatter, keep narrative body
         scene_path = ROOT / "SCENE.md"

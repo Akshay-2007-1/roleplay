@@ -63,6 +63,12 @@ async def state():
     return engine.get_state()
 
 
+@app.get("/cost")
+async def cost():
+    """Cumulative session token + estimated-cost meter."""
+    return engine._session_meter()
+
+
 @app.get("/session-info")
 async def session_info():
     return {
@@ -78,6 +84,7 @@ async def reset_session():
         DIALOGUE_LOG.unlink()
     engine.full_log = []
     engine.recent_turns = []
+    engine.reset_session_meter()
     return {"ok": True}
 
 

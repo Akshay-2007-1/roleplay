@@ -108,7 +108,9 @@ def navigate(
     )
     usage = response.usage
     tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
-    return json.loads(_clean_json(response.choices[0].message.content)), tokens
+    parsed = json.loads(_clean_json(response.choices[0].message.content))
+    # Navigator must yield a list of paths. A stray object/string → no extra files.
+    return (parsed if isinstance(parsed, list) else []), tokens
 
 
 def extract(
@@ -164,11 +166,10 @@ def extract(
         "  Brief chat=15min. Study session=60-90min. Sleep=7-8h. Explicit skip must match exactly.\n"
         "  'Next morning' when current time>20:00: calculate hours to reach 08:00 next day.\n"
         "  Always output all three keys. OMIT time_advance if you cannot determine it.\n"
-        "- scene.location: YOU MUST update this whenever characters move to a different place. "
-        "Compare the narrative carefully against the current location in SCENE.md — if ANY "
-        "movement occurred (e.g. 'went to the rooftop', 'stepped into the hallway', "
-        "'arrived at the cafeteria'), update location to the new specific place. Never leave "
-        "it unchanged if the narrative describes a scene transition.\n"
+        "- scene.location: a SHORT place name ONLY (e.g. 'Rooftop', 'Library', 'Class D room'). "
+        "Max ~6 words. NO commentary, parentheses, hedging, or explanations. Update it only if "
+        "the narrative clearly moved the characters somewhere new; otherwise OMIT this field "
+        "entirely (do not restate the current location, do not guess).\n"
         "- active_flags replaces the entire array when provided.\n"
         "- char_pres_add: ONLY use this when a BRAND NEW character (not in Char_Pres.md) "
         "physically enters the scene with spoken dialogue or a physical action. "
@@ -204,4 +205,6 @@ def extract(
     )
     usage = response.usage
     tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
-    return json.loads(_clean_json(response.choices[0].message.content)), tokens
+    parsed = json.loads(_clean_json(response.choices[0].message.content))
+    # Delta must be an object. A list/scalar from a cheap model → empty delta (no-op).
+    return (parsed if isinstance(parsed, dict) else {}), tokens

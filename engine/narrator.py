@@ -1,7 +1,29 @@
-"""Pass 2 — Narrative generation via any OpenAI-compatible endpoint."""
+"""Pass 2 — Narrative generation via any OpenAI-compatible endpoint.
+
+Prompt layout is tuned for automatic prompt caching (e.g. aicredits / Anthropic):
+the SYSTEM message is a byte-stable prefix (SOUL + immutable character canon) that
+repeats unchanged every turn, so the provider can serve it from cache at ~0.1x.
+All volatile context (scene, live character state, recent turns, the player's input)
+lives AFTER that prefix and never pollutes the cacheable portion.
+"""
 import re
 from pathlib import Path
 from openai import OpenAI
+
+
+def _system_message(stable_text: str, cache: bool) -> dict:
+    """System message. With cache=True, tag the stable block with an explicit
+    ephemeral cache_control breakpoint for providers that honour it; otherwise a
+    plain string (automatic prefix caching still applies on supporting backends)."""
+    if cache:
+        return {
+            "role": "system",
+            "content": [
+                {"type": "text", "text": stable_text,
+                 "cache_control": {"type": "ephemeral"}},
+            ],
+        }
+    return {"role": "system", "content": stable_text}
 
 
 def narrate(
@@ -15,29 +37,41 @@ def narrate(
     mentioned_chars: dict[str, str],
     user_message: str,
     recent_turns: list[dict],
-) -> str:
-    parts = [f"# SOUL\n{soul}", f"# CURRENT SCENE\n{scene}"]
+    canon: str = "",
+    cache: bool = False,
+    max_tokens: int = 1536,
+) -> tuple[str, dict]:
+    # ── Stable prefix (cache target) — identical every turn ───────────────────
+    stable_parts = [f"# SOUL\n{soul}"]
+    if canon:
+        stable_parts.append(
+            "# CHARACTER CANON (immutable reference — never contradict these facts)\n"
+            + canon
+        )
+    stable_system = "\n\n".join(stable_parts)
+
+    # ── Volatile context — placed in the live user turn, never cached ─────────
+    ctx = [f"# CURRENT SCENE\n{scene}"]
 
     if present_chars:
-        chars_block = "\n\n---\n\n".join(
-            f"## {p}\n{c}" for p, c in present_chars.items()
-        )
-        parts.append(f"# PRESENT CHARACTERS\n{chars_block}")
+        chars_block = "\n\n---\n\n".join(f"## {p}\n{c}" for p, c in present_chars.items())
+        ctx.append(f"# PRESENT CHARACTERS\n{chars_block}")
 
     if mentioned_chars:
         mc_block = "\n\n---\n\n".join(
             f"## {p} [MENTIONED]\n{h}" for p, h in mentioned_chars.items()
         )
-        parts.append(f"# MENTIONED CHARACTERS (referenced in dialogue, not physically present)\n{mc_block}")
+        ctx.append(
+            "# MENTIONED CHARACTERS (referenced in dialogue, not physically present)\n"
+            + mc_block
+        )
 
     if extra_files:
-        extra_block = "\n\n---\n\n".join(
-            f"## {p}\n{c}" for p, c in extra_files.items()
-        )
-        parts.append(f"# REFERENCE FILES\n{extra_block}")
+        extra_block = "\n\n---\n\n".join(f"## {p}\n{c}" for p, c in extra_files.items())
+        ctx.append(f"# REFERENCE FILES\n{extra_block}")
 
-    # Include absent character headers for characters referenced in this turn.
-    # Skips mentioned_chars (already in their own block above) and present_chars.
+    # Off-screen registry: only characters referenced by name in this turn or the
+    # last 2 turns. Keeps the narrator grounded without a flat per-turn token tax.
     mentioned_words = {w.lower() for w in re.findall(r'\b\w+\b', user_message)}
     for turn in recent_turns:
         mentioned_words.update(w.lower() for w in re.findall(r'\b\w+\b', turn.get("content", "")))
@@ -61,17 +95,18 @@ def narrate(
         reg_block = "\n\n---\n\n".join(
             f"## {p} [OFF-SCREEN]\n{h}" for p, h in registry.items()
         )
-        parts.append(f"# CHARACTER REGISTRY (off-screen — background only)\n{reg_block}")
+        ctx.append(f"# CHARACTER REGISTRY (off-screen — background only)\n{reg_block}")
 
-    system_prompt = "\n\n".join(parts)
+    context_block = "\n\n".join(ctx)
+    live_user = f"{context_block}\n\n# PLAYER INPUT (Ayanokoji)\n{user_message}"
 
-    messages = [{"role": "system", "content": system_prompt}]
+    messages = [_system_message(stable_system, cache)]
     messages += list(recent_turns)
-    messages.append({"role": "user", "content": user_message})
+    messages.append({"role": "user", "content": live_user})
 
     response = client.chat.completions.create(
         model=model,
-        max_tokens=1536,
+        max_tokens=max_tokens,
         messages=messages,
     )
     usage = response.usage

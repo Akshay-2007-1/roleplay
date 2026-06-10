@@ -47,10 +47,16 @@ def main() -> None:
             continue
 
         try:
-            segments, delta = engine.run_turn(user_input)
+            segments, delta, file_changes, tokens = engine.run_turn(user_input)
             _sep()
             for seg in segments:
                 print(f"[ {seg['speaker']} ]\n\n{seg['text']}\n")
+            sess = tokens.get("session", {})
+            print(
+                f"[turn: ↑{tokens.get('in', 0)} ↓{tokens.get('out', 0)} tok "
+                f"~${tokens.get('cost_usd', 0):.4f}  ·  "
+                f"session: {sess.get('turns', 0)} turns ~${sess.get('cost_usd', 0):.4f}]"
+            )
             _sep()
         except Exception as e:
             print(f"\n[Error: {e}]")

@@ -8,6 +8,36 @@ from loader import (
 
 ROOT = Path(__file__).parent.parent
 
+# Cheap extractor models routinely emit explicit JSON null for "unchanged"
+# optional fields. `.get(key, "")` returns that None (the key exists), so a bare
+# `.strip()` would crash apply_delta mid-write and half-apply the delta. _s()
+# coerces any None/number/garbage into a clean string so every field is safe.
+def _s(v) -> str:
+    return str(v).strip() if v is not None else ""
+
+
+def _int(v, default: int = 0) -> int:
+    """Coerce a model-supplied number (int/float/str like '+5') to int; never raise."""
+    if v is None:
+        return default
+    try:
+        return int(float(str(v).strip().lstrip("+")))
+    except (TypeError, ValueError):
+        return default
+
+
+# A real scene location is a short place name. Reject the verbose meta-commentary
+# cheap models sometimes emit ("The room where you are meeting (not explicitly...)")
+# so it never lands in SCENE.md / the UI status bar.
+_MAX_SCENE_FIELD = 100
+
+
+def _clean_scene_field(v) -> str | None:
+    s = _s(v)
+    if not s or len(s) > _MAX_SCENE_FIELD:
+        return None
+    return s
+
 
 def _read(p: Path) -> str:
     return p.read_text(encoding="utf-8")
@@ -107,10 +137,14 @@ def apply_delta(delta: dict) -> list[str]:
         path = ROOT / "SCENE.md"
         kv, body = parse_frontmatter(_read(path))
         if "location" in scene_delta:
-            kv["location"] = scene_delta["location"]
+            loc = _clean_scene_field(scene_delta["location"])
+            if loc:
+                kv["location"] = loc
         if "time" in scene_delta:
-            kv["time"] = scene_delta["time"]
-        if "active_flags" in scene_delta:
+            tm = _clean_scene_field(scene_delta["time"])
+            if tm:
+                kv["time"] = tm
+        if "active_flags" in scene_delta and isinstance(scene_delta["active_flags"], list):
             kv["active_flags"] = scene_delta["active_flags"]
         if time_advanced:
             base = game_dt or parse_game_datetime(kv.get("game_datetime"))
@@ -131,13 +165,13 @@ def apply_delta(delta: dict) -> list[str]:
             continue
         kv, body = parse_frontmatter(_read(path))
 
-        td = char_delta.get("trust_delta", 0)
+        td = _int(char_delta.get("trust_delta"))
         # Only apply trust changes for characters physically present in the scene
         if td and char_key in present_char_keys:
-            td = max(-8, min(8, int(td)))
-            kv["trust"] = max(0, min(100, int(kv.get("trust", 50)) + td))
+            td = max(-8, min(8, td))
+            kv["trust"] = max(0, min(100, _int(kv.get("trust"), 50) + td))
 
-        event = char_delta.get("new_standalone_event", "").strip()
+        event = _s(char_delta.get("new_standalone_event"))
         if event:
             imp = char_delta.get("event_importance", 3)
             try:
@@ -159,9 +193,9 @@ def apply_delta(delta: dict) -> list[str]:
         changed.append("Imp_dates.md")
 
     # ── Char_Pres.md — add/remove/mentioned characters ─────────────────────────
-    adds_raw = [s.strip() for s in (delta.get("char_pres_add") or []) if s.strip()]
-    removes = [s.strip().lower() for s in (delta.get("char_pres_remove") or []) if s.strip()]
-    mentioned_adds_raw = [s.strip() for s in (delta.get("char_mentioned_add") or []) if s.strip()]
+    adds_raw = [_s(s) for s in (delta.get("char_pres_add") or []) if _s(s)]
+    removes = [_s(s).lower() for s in (delta.get("char_pres_remove") or []) if _s(s)]
+    mentioned_adds_raw = [_s(s) for s in (delta.get("char_mentioned_add") or []) if _s(s)]
 
     _ALIASES = {
         "suzune": "horikita", "kikyo": "kushida", "ken": "sudou",
@@ -238,20 +272,20 @@ def apply_delta(delta: dict) -> list[str]:
         path = ROOT / rec_path
         kv, body = parse_frontmatter(_read(path))
 
-        cd = rec_delta.get("cash_delta", 0)
+        cd = _int(rec_delta.get("cash_delta"))
         if cd:
-            kv["cash"] = int(kv.get("cash", 100000)) + cd
+            kv["cash"] = _int(kv.get("cash"), 100000) + cd
 
-        if le := rec_delta.get("ledger_entry", "").strip():
+        if le := _s(rec_delta.get("ledger_entry")):
             # Prepend timestamp if not already timestamped
             if ts and not le.startswith("["):
                 le = f"[{ts}] {le}"
             body = _append_to_section(body, "Ledger", le)
 
-        if ia := rec_delta.get("inventory_add", "").strip():
+        if ia := _s(rec_delta.get("inventory_add")):
             body = _append_to_section(body, "Inventory", ia)
 
-        if ir := rec_delta.get("inventory_remove", "").strip():
+        if ir := _s(rec_delta.get("inventory_remove")):
             ir_lower = ir.lower()
             body = "\n".join(
                 l for l in body.splitlines()
