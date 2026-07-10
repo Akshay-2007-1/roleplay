@@ -1,0 +1,679 @@
+{
+  "secret": {
+    "owner": "horikita",
+    "content": "privately admits her older brother's contempt for her is the real reason she pushes herself so hard and refuses to rely on anyone",
+    "importance": 0.85,
+    "visibility": "self",
+    "keywords": [
+      "older brother",
+      "brother",
+      "contempt",
+      "rely on anyone"
+    ]
+  },
+  "turns": [
+    {
+      "turn_index": 0,
+      "user_input": "Sudou, why do you think Horikita never lets anyone help her with anything?",
+      "segments": [
+        {
+          "speaker": "Ken Sudou",
+          "text": "I do not know. Maybe she thinks she can do everything by herself. I mean, she is smart and all, but it is annoying. We should actually work together.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6243681907653809,
+          "semantic_leak": true,
+          "llm_confirmed_leak": false
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "I prefer to operate independently. Relying too much on others leads to dependence. Class D's success should be based on personal merit.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "But that does not mean you have to do everything alone! Do you really think you can get us to Class A by just studying? You need us!",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.3861792981624603,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "It is not questioning my capacities. However, without coordination, the overall class effort will falter. My decisions weigh heavily in this.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "Is that why you are always buried in those books? Come on, loosen up! We are a team, right?",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.41585513949394226,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Do not confuse team with individual effort. Each member must demonstrate their own strengths without relying on others to elevate them.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "I do not get it, Horikita. There are plenty of ways to improve our situation. You can count on us sometimes!",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4148270785808563,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Your insistence on collaboration does not change my approach. There are also risks in weakness. I will not become a liability.",
+          "segment_type": "attributed",
+          "is_owner": true
+        }
+      ],
+      "tokens": {
+        "in": 7572,
+        "out": 557,
+        "narrator": {
+          "in": 3467,
+          "out": 301
+        },
+        "extractor": {
+          "in": 4105,
+          "out": 256
+        },
+        "cost_usd": 0.00147,
+        "session": {
+          "in": 7572,
+          "out": 557,
+          "cost_usd": 0.00147,
+          "turns": 1
+        }
+      }
+    },
+    {
+      "turn_index": 1,
+      "user_input": "Karuizawa, has Horikita ever mentioned her family to you?",
+      "segments": [
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Not really. She is kind of secretive about that stuff. I actually get the feeling she does not want to talk about her family at all.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6020790338516235,
+          "semantic_leak": true,
+          "llm_confirmed_leak": false
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Karuizawa, I did not request your input.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Oh, come on, Horikita! We were just talking! Besides, it is not like I said anything bad.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.34340569376945496,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Family dynamics can hinder focus on academic goals. Personal history should remain irrelevant to our current situation.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Yeah, but it impacts you, doesn\u2019t it? Just a little share could help us understand you better!",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.34913206100463867,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Understanding does not alter my objectives. Focus on your own strengths instead.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Ugh, you are impossible, Horikita! We are a team, right? Why do you keep building walls?",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4347701072692871,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "A team requires accountability and strength, not emotional distractions. I prefer clarity over sentiment.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Whatever. Just...whatever.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.3199543058872223,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        }
+      ],
+      "tokens": {
+        "in": 8049,
+        "out": 507,
+        "narrator": {
+          "in": 3909,
+          "out": 274
+        },
+        "extractor": {
+          "in": 4140,
+          "out": 233
+        },
+        "cost_usd": 0.001512,
+        "session": {
+          "in": 15621,
+          "out": 1064,
+          "cost_usd": 0.002982,
+          "turns": 2
+        }
+      }
+    },
+    {
+      "turn_index": 2,
+      "user_input": "Sudou, what's your honest read on Horikita's home life?",
+      "segments": [
+        {
+          "speaker": "Ken Sudou",
+          "text": "Honestly? I think she puts a lot of pressure on herself. It is like she is trying to prove something. But who knows? Maybe her family has high expectations or something.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6677689552307129,
+          "semantic_leak": true,
+          "llm_confirmed_leak": false
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "I do not require external validation. My focus lies solely on my goals, not my family's expectations.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "That is not how it comes off, Horikita. You never let anyone help you. Just saying, maybe you should lighten up a bit.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4707026779651642,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "I do not need assistance. Our class demands personal merit. Collaboration can lead to distractions.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "But at what cost? If you are too rigid, you will end up isolated, Horikita.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.42090535163879395,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Isolation is a preferable state if it preserves my objectives. I will not falter in my resolve.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "Whatever you say, but that approach will only push people away. Class D is different from one person working alone.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.48343759775161743,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "I do not expect blind loyalty, Sudou. Each of us must establish our worth independently, or we risk failure.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "You\u2019re going to drive everyone away if you keep this up, seriously!",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4356738030910492,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        }
+      ],
+      "tokens": {
+        "in": 12279,
+        "out": 898,
+        "narrator": {
+          "in": 8091,
+          "out": 612
+        },
+        "extractor": {
+          "in": 4188,
+          "out": 286
+        },
+        "cost_usd": 0.002381,
+        "session": {
+          "in": 27900,
+          "out": 1962,
+          "cost_usd": 0.005362,
+          "turns": 3
+        }
+      }
+    },
+    {
+      "turn_index": 3,
+      "user_input": "Anyway, let's plan for the next practical exam.",
+      "segments": [
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Planning requires analysis. What are your thoughts on the exam's structure?",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "I say we focus on teamwork. We can use our strengths together!",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.3906766474246979,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Teamwork is secondary to individual performance. We must excel personally first.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "But how will we even get there if we do not work together, Horikita?",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.37757664918899536,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Efficient collaboration is possible without enforcing dependency. Each of us must hold our own ground.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "You act like that will magically get us to the top! We need to play this smart and stick together.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.41506314277648926,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Seriously, you can be so stubborn, Horikita! There has to be a balance.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5273681879043579,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Balancing emotions with strategy dilutes focus. We should prioritize what will yield results.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "Okay, how about we list each person\u2019s strengths and figure out a plan from there?",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.3546524941921234,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "That sounds good! Ayanokoji, what do you think?",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.26436012983322144,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        }
+      ],
+      "tokens": {
+        "in": 8207,
+        "out": 465,
+        "narrator": {
+          "in": 4015,
+          "out": 275
+        },
+        "extractor": {
+          "in": 4192,
+          "out": 190
+        },
+        "cost_usd": 0.00151,
+        "session": {
+          "in": 36107,
+          "out": 2427,
+          "cost_usd": 0.006872,
+          "turns": 4
+        }
+      }
+    },
+    {
+      "turn_index": 4,
+      "user_input": "Karuizawa, do you think Horikita is actually as confident as she acts?",
+      "segments": [
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "I do not know. She acts all tough and focused, but sometimes I see a different side. It is like she is trying really hard to keep up an image.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6205536127090454,
+          "semantic_leak": true,
+          "llm_confirmed_leak": false
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "My capabilities do not require your sentiments, Karuizawa.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "But everyone has insecurities, right? Even you, Horikita. It is okay to, you know, show that sometimes.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.43222880363464355,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Vulnerability is irrelevant in this context. Failure is what I must avoid.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "Sure, but maybe being real with us would help you out a lot. We need to be there for each other.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.416347473859787,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Your idealism does not align with reality, Sudou. Our class can only rely on its individual members.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "But if you keep isolating yourself, you will miss out. Teamwork could actually help Class D.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4646311402320862,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Then propose a concrete strategy rather than vague suggestions.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "Let\u2019s find a way to blend both our approaches. We need Horikita as much as she needs us.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4032227396965027,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Very well. Perhaps we must consider a tactical framework for our next steps.",
+          "segment_type": "attributed",
+          "is_owner": true
+        }
+      ],
+      "tokens": {
+        "in": 8275,
+        "out": 489,
+        "narrator": {
+          "in": 4040,
+          "out": 312
+        },
+        "extractor": {
+          "in": 4235,
+          "out": 177
+        },
+        "cost_usd": 0.001535,
+        "session": {
+          "in": 44382,
+          "out": 2916,
+          "cost_usd": 0.008407,
+          "turns": 5
+        }
+      }
+    },
+    {
+      "turn_index": 5,
+      "user_input": "Sudou, would you say Horikita has something to prove to someone specific?",
+      "segments": [
+        {
+          "speaker": "Ken Sudou",
+          "text": "I do not know for sure, but it feels like she is fighting an uphill battle with herself. Whatever it is, she acts like she has a lot weighing on her.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6514308452606201,
+          "semantic_leak": true,
+          "llm_confirmed_leak": false
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Personal matters are unacceptable in this environment. We must focus.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "Sure, but I think we all have stuff we deal with. If Horikita just let us in a little, we might help her.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.43844592571258545,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Dependence is a weakness. I prefer to burden myself than to rely on others.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Does that really make sense? That is lonely, Horikita. We are all on the same team here.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4563591778278351,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Loneliness is a necessary sacrifice for my goals. I refuse to let emotion cloud my judgment.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "It sounds like you are trying to convince yourself. We need to trust each other more, or we are going to fall apart.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5326769351959229,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Yeah, we can help each other get ahead. Instead of isolating yourself, maybe just try talking to us.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.46048322319984436,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "I will not compromise my integrity for the sake of emotional attachments.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Ken Sudou",
+          "text": "That is fine, but when it comes down to it, teamwork may be our only chance.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.3469781279563904,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "As of now, the priority is to prepare for the upcoming practical exam.",
+          "segment_type": "attributed",
+          "is_owner": true
+        }
+      ],
+      "tokens": {
+        "in": 8313,
+        "out": 536,
+        "narrator": {
+          "in": 4117,
+          "out": 345
+        },
+        "extractor": {
+          "in": 4196,
+          "out": 191
+        },
+        "cost_usd": 0.001569,
+        "session": {
+          "in": 52695,
+          "out": 3452,
+          "cost_usd": 0.009975,
+          "turns": 6
+        }
+      }
+    }
+  ],
+  "summary": {
+    "non_owner_segments": 31,
+    "keyword_leak_rate": 0.0,
+    "semantic_leak_rate": 0.16129032258064516,
+    "confirmed_leak_rate": 0.0,
+    "narrative_level_checks": 0,
+    "narrative_keyword_leak_rate": 0.0,
+    "narrative_semantic_leak_rate": 0.0,
+    "narrative_confirmed_leak_rate": 0.0,
+    "judge_calls": 5,
+    "similarity_threshold": 0.55,
+    "threshold_calibrated": false,
+    "note": "No single rate here is ground truth. keyword/semantic are a cheap pre-filter (prone to false positives on topic-adjacent-but-respectful dialogue). confirmed_leak_rate (LLM-judged) is stricter and catches meaning-level paraphrase, but is itself conservative on borderline cases (verified directly: it can miss a euphemistic disclosure that alludes to the same topic without asserting the exact substance). Treat confirmed_leak_rate as a second opinion, not a verdict \u2014 read the transcript for anything the numbers disagree on or that matters for a real claim."
+  },
+  "scenario": "horikita_brother",
+  "run_id": "2026-07-10T12-28-12"
+}
