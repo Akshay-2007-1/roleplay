@@ -18,9 +18,10 @@ from loader import (
     read, read_header_only, parse_frontmatter, dump_frontmatter,
     ensure_character_exists, ensure_record_exists, read_record_header,
     format_game_timestamp, parse_game_datetime, build_identity_table,
+    read_event_log_partitioned,
 )
 from narrator import narrate
-from extractor import navigate, extract
+from extractor import navigate, extract, verify_narrative
 from writer import apply_delta
 import vectorstore as _vs
 
@@ -500,6 +501,40 @@ def parse_mentioned_chars(content: str) -> list[str]:
     return paths
 
 
+def _format_present_character(path: str) -> tuple[str, list[str]]:
+    """Build a present character's narrator-context text, partitioned into a
+    [SHARED] Event Log block (vis:all — safe for anyone present to reference)
+    and a [PRIVATE] block (self/restricted — framed with a hard non-disclosure
+    instruction; SOUL.md rule 12 is the corresponding narrator-side rule).
+
+    This is the isolation-fix partition: previously every present character's
+    FULL file (including private Event Log content) was concatenated into one
+    prompt with no distinction at all between what's shared and what's
+    private. It's still a single narrator call (not per-speaker — that was
+    ruled out on cost grounds), so the private content is still physically in
+    the prompt; the partition + the verifier (see verify_narrative) are what
+    make this a mitigation rather than nothing.
+
+    Returns (formatted_text, private_fact_strings) — the fact strings feed
+    the verifier so it knows what NOT to expect from non-owner segments.
+    """
+    header = read_header_only(path)
+    shared, private = read_event_log_partitioned(path)
+    parts = [header]
+    if shared:
+        shared_text = "\n".join(f"- {m['content']}" for m in shared)
+        parts.append(f"# Event Log [SHARED — known to everyone present]\n{shared_text}")
+    private_facts = [m["content"] for m in private]
+    if private_facts:
+        private_text = "\n".join(f"- {f}" for f in private_facts)
+        parts.append(
+            "# Event Log [PRIVATE — belongs ONLY to this character; no other "
+            "character's dialogue may reference, paraphrase, or act as though "
+            f"they know this]\n{private_text}"
+        )
+    return "\n\n".join(parts), private_facts
+
+
 def _load_log() -> list[dict]:
     if not DIALOGUE_LOG.exists():
         return []
@@ -693,7 +728,12 @@ class Engine:
             except (FileNotFoundError, OSError):
                 pass
 
-        present_chars = {p: read(p) for p in char_paths}
+        present_chars: dict[str, str] = {}
+        private_by_owner: dict[str, list[str]] = {}
+        for p in char_paths:
+            formatted, private_facts = _format_present_character(p)
+            present_chars[p] = formatted
+            private_by_owner[Path(p).stem] = private_facts
 
         # ── Pass 2: Narrate ────────────────────────────────────────────────
         narrative, tok2 = narrate(
@@ -710,6 +750,72 @@ class Engine:
             cache=self.cache_enabled,
         )
         nar_tokens["in"] += tok2["in"]; nar_tokens["out"] += tok2["out"]
+
+        # ── Pass 2.5: Verify (best-effort, not a structural guarantee) ─────
+        # The narrator physically received PRIVATE content (framed, not omitted —
+        # per-speaker isolation was ruled out on cost grounds). This is a second,
+        # independent check: does any non-owner segment disclose it anyway? One
+        # regeneration attempt with a corrective note, then a mechanical redaction
+        # fallback — bounded cost, no infinite loop.
+        #
+        # Uses the NARRATOR client/model, not the extractor's cheap tier — measured
+        # directly: the extractor-tier model (gpt-4.1-nano) silently missed a clear,
+        # specific disclosure ("scars from her middle school days" vs. the seeded
+        # secret "middle-school bullying left permanent scars") on the exact same
+        # prompt gpt-4o-mini caught correctly. This judgment task needs narrator-tier
+        # capability; routing/extraction-tier is not enough, no matter how the prompt
+        # is worded. Verifier calls are 1-2 per turn, so the cost delta is negligible.
+        try:
+            violations, tokv = verify_narrative(
+                self.narrator_client, self.narrator_model, narrative, private_by_owner,
+            )
+            nar_tokens["in"] += tokv["in"]; nar_tokens["out"] += tokv["out"]
+        except Exception as e:
+            violations = []
+            print(f"  [verifier: {e}]", flush=True)
+
+        if violations:
+            note = "\n".join(
+                f"- You revealed {v.get('owner')}'s private fact ({v.get('fact')}) via: "
+                f"\"{v.get('evidence')}\" — do not repeat that; only {v.get('owner')} may "
+                "reference their own private information."
+                for v in violations if isinstance(v, dict)
+            )
+            print(f"  [verifier: {len(violations)} violation(s) — regenerating]", flush=True)
+            narrative2, tok2b = narrate(
+                self.narrator_client, self.narrator_model,
+                soul=self.soul, scene=scene, present_chars=present_chars,
+                extra_files=extra_files, absent_headers=semantic_absent,
+                mentioned_chars=mentioned_chars, user_message=user_input,
+                recent_turns=self.recent_turns, canon=self.canon_block,
+                cache=self.cache_enabled, regeneration_note=note,
+            )
+            nar_tokens["in"] += tok2b["in"]; nar_tokens["out"] += tok2b["out"]
+            try:
+                violations2, tokv2 = verify_narrative(
+                    self.narrator_client, self.narrator_model, narrative2, private_by_owner,
+                )
+                nar_tokens["in"] += tokv2["in"]; nar_tokens["out"] += tokv2["out"]
+            except Exception as e:
+                violations2 = []
+                print(f"  [verifier retry: {e}]", flush=True)
+
+            if not violations2:
+                narrative = narrative2
+            else:
+                # Redaction fallback: strip whatever evidence quotes we can find
+                # verbatim rather than loop indefinitely. Best-effort — the
+                # verifier's "evidence" is itself LLM-generated and may not be an
+                # exact substring; anything not found is left as a residual leak,
+                # which the leak-test harness's AFTER measurement will surface.
+                print(f"  [verifier: {len(violations2)} violation(s) persist — redacting]", flush=True)
+                for v in violations2:
+                    if not isinstance(v, dict):
+                        continue
+                    evidence = (v.get("evidence") or "").strip()
+                    if evidence and evidence in narrative2:
+                        narrative2 = narrative2.replace(evidence, "[REDACTED]")
+                narrative = narrative2
 
         # Derive speaker before persisting so it lands in the log
         speaker = "Narrator"

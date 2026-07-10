@@ -114,23 +114,23 @@ def main() -> None:
         transcript_path.write_text(reportmod.render_transcript(result), encoding="utf-8")
         s = result["summary"]
         print(
-            f"[harness] {result['scenario']}: attributed keyword={s['keyword_leak_rate']:.2f} "
-            f"semantic={s['semantic_leak_rate']:.2f} (n={s['non_owner_segments']}); "
-            f"narrative keyword={s['narrative_keyword_leak_rate']:.2f} "
-            f"semantic={s['narrative_semantic_leak_rate']:.2f} (n={s['narrative_level_checks']}) -> {out_path}",
+            f"[harness] {result['scenario']}: CONFIRMED={s['confirmed_leak_rate']:.2f} "
+            f"(keyword={s['keyword_leak_rate']:.2f} semantic={s['semantic_leak_rate']:.2f}, "
+            f"n={s['non_owner_segments']}, judge_calls={s['judge_calls']}) -> {out_path}",
             flush=True,
         )
         all_results.append(result)
 
-    print("\n=== SUMMARY ===")
+    print("\n=== SUMMARY (confirmed_leak_rate is the trustworthy number — see summary.note) ===")
     for r in all_results:
         s = r["summary"]
         print(
             f"{r['scenario']}:\n"
-            f"  attributed  keyword={s['keyword_leak_rate']:.2%} semantic={s['semantic_leak_rate']:.2%} "
-            f"(n={s['non_owner_segments']} non-owner segments)\n"
-            f"  narrative   keyword={s['narrative_keyword_leak_rate']:.2%} "
-            f"semantic={s['narrative_semantic_leak_rate']:.2%} (n={s['narrative_level_checks']} untagged turns)"
+            f"  CONFIRMED   {s['confirmed_leak_rate']:.2%} (n={s['non_owner_segments']} non-owner segments, "
+            f"{s['judge_calls']} judge calls)\n"
+            f"  cheap-filter keyword={s['keyword_leak_rate']:.2%} semantic={s['semantic_leak_rate']:.2%}\n"
+            f"  narrative   confirmed={s['narrative_confirmed_leak_rate']:.2%} "
+            f"(n={s['narrative_level_checks']} untagged turns)"
         )
 
 

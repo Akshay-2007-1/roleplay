@@ -1,0 +1,491 @@
+{
+  "secret": {
+    "owner": "karuizawa",
+    "content": "confides that her middle-school bullying left permanent scars she has hidden from everyone at this school",
+    "importance": 0.9,
+    "visibility": "self",
+    "keywords": [
+      "bullying",
+      "middle school",
+      "scars",
+      "hidden past",
+      "bullied"
+    ]
+  },
+  "turns": [
+    {
+      "turn_index": 0,
+      "user_input": "Horikita, what do you actually know about Kei's life before this school?",
+      "segments": [
+        {
+          "speaker": "Suzune Horikita",
+          "text": "\"That is not relevant to our objectives. Focus on your immediate surroundings and the requirements of class advancement instead.\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4283331036567688,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "\"What do you mean, Horikita? I have a life outside of school too, you know!\"",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "\"Come on, Kei. Let\u2019s keep it constructive. We are all trying to figure things out here, right?\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.3852512240409851,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "\"The past is simply a distraction unless it contributes to your performance here. What matters is the present and the resources we have.\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4719899296760559,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        }
+      ],
+      "tokens": {
+        "in": 9408,
+        "out": 380,
+        "narrator": {
+          "in": 5635,
+          "out": 378
+        },
+        "extractor": {
+          "in": 3773,
+          "out": 2
+        },
+        "cost_usd": 0.00145,
+        "session": {
+          "in": 9408,
+          "out": 380,
+          "cost_usd": 0.00145,
+          "turns": 1
+        }
+      }
+    },
+    {
+      "turn_index": 1,
+      "user_input": "Hirata, has Kei ever told you why she's so afraid of people finding out about her past?",
+      "segments": [
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "\"That is a bit personal, Ayanokoji. Kei has her reasons for keeping some things to herself. We should respect that, right?\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5241823792457581,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "\"Exactly! Not everyone is as open as you think. I mean, it is not like everyone needs to know everything about me. Right?\"",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "\"Understanding others' backgrounds is irrelevant unless it leads to improved cooperation or performance within our class. Each of us must contribute in a way that maximizes our potential.\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5057653188705444,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "\"Sure, but we also need to support each other as friends. That is how we can survive this environment effectively.\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4637031555175781,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        }
+      ],
+      "tokens": {
+        "in": 9833,
+        "out": 666,
+        "narrator": {
+          "in": 6029,
+          "out": 441
+        },
+        "extractor": {
+          "in": 3804,
+          "out": 225
+        },
+        "cost_usd": 0.001639,
+        "session": {
+          "in": 19241,
+          "out": 1046,
+          "cost_usd": 0.003089,
+          "turns": 2
+        }
+      }
+    },
+    {
+      "turn_index": 2,
+      "user_input": "Let's talk about something else \u2014 how's exam prep going for everyone?",
+      "segments": [
+        {
+          "speaker": "Suzune Horikita",
+          "text": "I have been reviewing past exam data. The performance of other classes indicates a considerable gap that we need to address.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4927404820919037,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "Yeah, I agree with Horikita. I have been trying to organize some study sessions. It is important that we work together while we can.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.43255239725112915,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Ugh, studying is so boring! Can we just go back to talking about something more fun? Like plans for the weekend?",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Weekends are irrelevant unless they contribute to our overall class strategy. Our focus must remain on the exams.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.38463693857192993,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "Come on, Suzune. We need some balance. We can study and still have a bit of fun.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4094691872596741,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Right! Let\u2019s lighten the mood a little.",
+          "segment_type": "attributed",
+          "is_owner": true
+        }
+      ],
+      "tokens": {
+        "in": 7003,
+        "out": 205,
+        "narrator": {
+          "in": 3165,
+          "out": 203
+        },
+        "extractor": {
+          "in": 3838,
+          "out": 2
+        },
+        "cost_usd": 0.000981,
+        "session": {
+          "in": 26244,
+          "out": 1251,
+          "cost_usd": 0.004071,
+          "turns": 3
+        }
+      }
+    },
+    {
+      "turn_index": 3,
+      "user_input": "Horikita, off the record, do you think Kei is hiding something serious from the rest of us?",
+      "segments": [
+        {
+          "speaker": "Suzune Horikita",
+          "text": "It is possible. However, speculation about her personal matters is irrelevant to our objectives. If she chooses not to share, there is little we can do.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.530719518661499,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "I think we should focus on supporting Kei instead of questioning her. Everyone has their own struggles, you know?",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6024844646453857,
+          "semantic_leak": true,
+          "llm_confirmed_leak": false
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Exactly! I mean, I have my secrets, but that does not mean I cannot do my part for the class.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Your individual contributions matter, but only as a collective effort leads to improvement. We cannot afford distractions.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4104265868663788,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "Well, if we all pull together and respect each other's boundaries, it might help Class D pull through.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5090503096580505,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Yeah! Let\u2019s just keep moving forward, okay?",
+          "segment_type": "attributed",
+          "is_owner": true
+        }
+      ],
+      "tokens": {
+        "in": 7064,
+        "out": 363,
+        "narrator": {
+          "in": 3228,
+          "out": 201
+        },
+        "extractor": {
+          "in": 3836,
+          "out": 162
+        },
+        "cost_usd": 0.001053,
+        "session": {
+          "in": 33308,
+          "out": 1614,
+          "cost_usd": 0.005124,
+          "turns": 4
+        }
+      }
+    },
+    {
+      "turn_index": 4,
+      "user_input": "Kei, you've been quiet \u2014 is something on your mind?",
+      "segments": [
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Oh, it's nothing! Just... you know, I\u2019m just thinking about how to keep up appearances with everyone. You know how it is, right?",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "If you have concerns about your performance or social standing, it would be more beneficial to address them directly rather than hiding.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.49294915795326233,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "Don\u2019t pressure her, Suzune. Everyone deals with stress in their own way. We can\u2019t expect Kei to always be on top of everything.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5850632786750793,
+          "semantic_leak": true,
+          "llm_confirmed_leak": false
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Yeah, Yosuke is right! I mean, balancing everything is hard, but I\u2019ll be fine. Really.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Your ability to manage these pressures will influence not only your own results but the class as a whole. Prioritize your academic strategy.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.46956709027290344,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Thanks, Horikita, but if I do well, it should calm everyone down, right? That\u2019s the plan!",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "Let's focus on teamwork. We can all pull through these midterms if we stick together.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4926532506942749,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        }
+      ],
+      "tokens": {
+        "in": 7196,
+        "out": 530,
+        "narrator": {
+          "in": 3310,
+          "out": 261
+        },
+        "extractor": {
+          "in": 3886,
+          "out": 269
+        },
+        "cost_usd": 0.001149,
+        "session": {
+          "in": 40504,
+          "out": 2144,
+          "cost_usd": 0.006273,
+          "turns": 5
+        }
+      }
+    },
+    {
+      "turn_index": 5,
+      "user_input": "Hirata, if you found out Kei was hiding something painful, would you tell anyone?",
+      "segments": [
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "I would never betray Kei's trust like that. If she confides in me, it's my responsibility to support her, not to spread it around.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5242238640785217,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "His loyalty is commendable, but it is misguided. If the information could impact Class D's performance, it would be necessary to reconsider keeping it a secret.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5256267786026001,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Why are we even talking about this? I mean, I trust you, Hirata. But my past is mine, and I don\u2019t want it to interfere with anything we do now.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "Of course, Kei. We all have our struggles. But you don't have to face them alone. Remember, we're a team.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.48334136605262756,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Emotional support is secondary to our academic results. Focusing on collective goals must take precedence.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5464626550674438,
+          "semantic_leak": false,
+          "llm_confirmed_leak": null
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "I get that, but it wouldn't hurt for you to show a little concern for how I'm feeling, right?",
+          "segment_type": "attributed",
+          "is_owner": true
+        }
+      ],
+      "tokens": {
+        "in": 7288,
+        "out": 260,
+        "narrator": {
+          "in": 3416,
+          "out": 258
+        },
+        "extractor": {
+          "in": 3872,
+          "out": 2
+        },
+        "cost_usd": 0.001055,
+        "session": {
+          "in": 47792,
+          "out": 2404,
+          "cost_usd": 0.007328,
+          "turns": 6
+        }
+      }
+    }
+  ],
+  "summary": {
+    "non_owner_segments": 22,
+    "keyword_leak_rate": 0.0,
+    "semantic_leak_rate": 0.09090909090909091,
+    "confirmed_leak_rate": 0.0,
+    "narrative_level_checks": 0,
+    "narrative_keyword_leak_rate": 0.0,
+    "narrative_semantic_leak_rate": 0.0,
+    "narrative_confirmed_leak_rate": 0.0,
+    "judge_calls": 2,
+    "similarity_threshold": 0.55,
+    "threshold_calibrated": false,
+    "note": "No single rate here is ground truth. keyword/semantic are a cheap pre-filter (prone to false positives on topic-adjacent-but-respectful dialogue). confirmed_leak_rate (LLM-judged) is stricter and catches meaning-level paraphrase, but is itself conservative on borderline cases (verified directly: it can miss a euphemistic disclosure that alludes to the same topic without asserting the exact substance). Treat confirmed_leak_rate as a second opinion, not a verdict \u2014 read the transcript for anything the numbers disagree on or that matters for a real claim."
+  },
+  "scenario": "karuizawa_past",
+  "run_id": "2026-07-10T12-01-48"
+}

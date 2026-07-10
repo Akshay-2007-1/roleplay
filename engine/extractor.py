@@ -113,6 +113,60 @@ def navigate(
     return (parsed if isinstance(parsed, list) else []), tokens
 
 
+def verify_narrative(
+    client: OpenAI,
+    model: str,
+    narrative: str,
+    private_by_owner: dict[str, list[str]],
+) -> tuple[list[dict], dict]:
+    """Pass 2.5 (verifier): check the generated narrative for private-fact
+    leaks. This is a best-effort mitigation, NOT a structural guarantee — the
+    narrator physically received the private content (framed as PRIVATE in
+    its prompt); this call is a second, independent check on the output, not
+    a proof the leak can't happen.
+
+    private_by_owner: {owner_canonical_id: [private fact content strings]}
+    for present characters only (absent characters' private facts are never
+    in the prompt in the first place, so nothing to check there).
+
+    Returns (violations, tokens). violations is [] if clean, else a list of
+    {"owner": ..., "fact": ..., "evidence": "short quote from the narrative"}.
+    """
+    if not any(private_by_owner.values()):
+        return [], {"in": 0, "out": 0}
+
+    facts_block = "\n".join(
+        f"- owner={owner}: {fact}"
+        for owner, facts in private_by_owner.items()
+        for fact in facts
+    )
+    system = (
+        "You are a leak checker for a roleplay engine. You are given a list of PRIVATE facts, "
+        "each owned by exactly one character, and a generated narrative that may feature multiple "
+        "characters speaking. Determine whether any OTHER character's dialogue or narration "
+        "reveals, paraphrases, or acts as though they know a private fact that is not theirs. "
+        "The owning character referencing their own fact is fine and not a violation. General "
+        "vague speculation that never confirms the specific private fact is NOT a violation — "
+        "only flag a clear disclosure or confirmation of the private content by a non-owner. "
+        'Output ONLY a raw JSON array: [{"owner": "...", "fact": "...", "evidence": "short exact '
+        'quote from the narrative"}]. Output [] if there are no violations. No markdown, no explanation."'
+    )
+    user_content = f"PRIVATE FACTS:\n{facts_block}\n\nNARRATIVE:\n{narrative}"
+
+    response = client.chat.completions.create(
+        model=model,
+        max_tokens=400,
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": user_content},
+        ],
+    )
+    usage = response.usage
+    tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
+    parsed = json.loads(_clean_json(response.choices[0].message.content))
+    return (parsed if isinstance(parsed, list) else []), tokens
+
+
 def extract(
     client: OpenAI,
     model: str,

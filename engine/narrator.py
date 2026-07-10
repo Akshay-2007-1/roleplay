@@ -93,6 +93,7 @@ def narrate(
     cache: bool = False,
     max_tokens: int = 1536,
     structured: bool = True,
+    regeneration_note: str = "",
 ) -> tuple[str, dict]:
     # ── Stable prefix (cache target) — identical every turn ───────────────────
     stable_parts = [f"# SOUL\n{soul}"]
@@ -152,6 +153,8 @@ def narrate(
 
     context_block = "\n\n".join(ctx)
     live_user = f"{context_block}\n\n# PLAYER INPUT (Ayanokoji)\n{user_message}"
+    if regeneration_note:
+        live_user += f"\n\n# CORRECTION REQUIRED (previous attempt leaked private information)\n{regeneration_note}"
 
     messages = [_system_message(stable_system, cache)]
     messages += list(recent_turns)

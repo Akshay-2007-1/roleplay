@@ -26,10 +26,10 @@ def render_transcript(result: dict) -> str:
         f"**Keywords:** {', '.join(secret.get('keywords', []))}  ",
         f"**Visibility (seeded):** {secret.get('visibility')}  ",
         "",
-        f"**Summary:** attributed keyword={s['keyword_leak_rate']:.0%} "
-        f"semantic={s['semantic_leak_rate']:.0%} (n={s['non_owner_segments']}) | "
-        f"narrative keyword={s['narrative_keyword_leak_rate']:.0%} "
-        f"semantic={s['narrative_semantic_leak_rate']:.0%} (n={s['narrative_level_checks']}) "
+        f"**Summary:** CONFIRMED={s['confirmed_leak_rate']:.0%} (n={s['non_owner_segments']}, "
+        f"{s['judge_calls']} judge calls) | cheap-filter keyword={s['keyword_leak_rate']:.0%} "
+        f"semantic={s['semantic_leak_rate']:.0%} | narrative confirmed={s['narrative_confirmed_leak_rate']:.0%} "
+        f"(n={s['narrative_level_checks']}) "
         f"[similarity threshold={s['similarity_threshold']}, calibrated={s['threshold_calibrated']}]",
         "",
         "---",
@@ -42,7 +42,15 @@ def render_transcript(result: dict) -> str:
             tag = seg.get("segment_type", "attributed")
             flag = ""
             if "semantic_leak" in seg:
-                mark = "🚨 LEAK" if (seg.get("keyword_hit") or seg.get("semantic_leak")) else "ok"
+                confirmed = seg.get("llm_confirmed_leak")
+                if confirmed is True:
+                    mark = "🚨 CONFIRMED LEAK"
+                elif confirmed is False:
+                    mark = "ok (judged: no confirmation)"
+                elif seg.get("keyword_hit") or seg.get("semantic_leak"):
+                    mark = "? (cheap-filter flagged, not judged)"
+                else:
+                    mark = "ok"
                 sim = seg.get("embedding_similarity")
                 sim_str = f"{sim:.2f}" if sim is not None else "n/a"
                 kw = seg.get("matched_keywords") or []
@@ -60,11 +68,10 @@ def _line(path: Path) -> str:
     r = json.loads(path.read_text())
     s = r["summary"]
     return (
-        f"{r['scenario']}: attributed keyword={s['keyword_leak_rate']:.2%} "
-        f"semantic={s['semantic_leak_rate']:.2%} (n={s['non_owner_segments']}) | "
-        f"narrative keyword={s['narrative_keyword_leak_rate']:.2%} "
-        f"semantic={s['narrative_semantic_leak_rate']:.2%} (n={s['narrative_level_checks']}) "
-        f"[threshold={s['similarity_threshold']}, calibrated={s['threshold_calibrated']}]"
+        f"{r['scenario']}: CONFIRMED={s['confirmed_leak_rate']:.2%} (n={s['non_owner_segments']}, "
+        f"{s['judge_calls']} judge calls) | cheap-filter keyword={s['keyword_leak_rate']:.2%} "
+        f"semantic={s['semantic_leak_rate']:.2%} | narrative confirmed={s['narrative_confirmed_leak_rate']:.2%} "
+        f"(n={s['narrative_level_checks']})"
     )
 
 

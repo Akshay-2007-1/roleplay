@@ -235,6 +235,23 @@ def _parse_event_log(body: str) -> list[dict]:
     return memories
 
 
+def read_event_log_partitioned(path: str) -> tuple[list[dict], list[dict]]:
+    """Split a character's Event Log into (shared, private) Memory Objects.
+
+    shared = visibility "all" — safe to place verbatim in a single shared
+    narrator prompt, since every present character is already entitled to it.
+    private = "self" or a restricted list — belongs only to the owner (or the
+    named characters); the narrator partition frames these separately with a
+    hard non-disclosure instruction, and the verifier checks the output
+    against them. This is the building block for the isolation-fix partition.
+    """
+    _, body = parse_frontmatter(read(path))
+    memories = _parse_event_log(body)
+    shared = [m for m in memories if m["visibility"] == "all"]
+    private = [m for m in memories if m["visibility"] != "all"]
+    return shared, private
+
+
 def read_event_log_for_viewer(path: str, viewer_key: str) -> list[dict]:
     """Return Memory Objects from path's Event Log that viewer_key is
     entitled to see: visibility "all", viewer_key named in the visibility

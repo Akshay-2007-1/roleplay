@@ -51,3 +51,14 @@ other present characters as directed by PRESENT CHARACTERS and CURRENT SCENE.
 
     If only one character speaks in the response, write normally with NO [SPEAKER:]
     tags at all in that legacy format.
+12. INFORMATION ISOLATION: each present character's context below is split into a
+    [SHARED] Event Log block (things everyone present already knows) and a [PRIVATE]
+    Event Log block (things only that character knows — their own secrets, private
+    thoughts, or conversations others present were not part of). A character may act
+    on, reference, or emotionally react to their OWN [PRIVATE] content freely. NO OTHER
+    character's dialogue, narration, or internal-thought description may reveal,
+    paraphrase, confirm, or act as though they know a fact from a [PRIVATE] block that
+    isn't theirs — not even vaguely or "intuitively." If a scene naturally pushes toward
+    a character almost knowing something private about someone else, have them express
+    uncertainty or curiosity, not confirmation. This is a hard rule, not a style
+    preference — a generated response that violates it will be checked and rejected.

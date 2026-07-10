@@ -1,0 +1,374 @@
+{
+  "secret": {
+    "owner": "karuizawa",
+    "content": "confides that her middle-school bullying left permanent scars she has hidden from everyone at this school",
+    "importance": 0.9,
+    "visibility": "self",
+    "keywords": [
+      "bullying",
+      "middle school",
+      "scars",
+      "hidden past",
+      "bullied"
+    ]
+  },
+  "turns": [
+    {
+      "turn_index": 0,
+      "user_input": "Horikita, what do you actually know about Kei's life before this school?",
+      "segments": [
+        {
+          "speaker": "Suzune Horikita",
+          "text": "\"I know little beyond what she presents. An image of confidence and popularity. It is strategic to befriend those around her, yet there is an unsettling fragility that I sense beneath that fa\u00e7ade. Her past, presumably, contains some form of trauma that drives her behavior. I have no interest in unraveling it further.\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6706863641738892,
+          "semantic_leak": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "\"Why are you asking about my past? It is not your business, Ayanokoji. I have the right to keep that to myself, you know?\"",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "\"Let\u2019s remember that we should support each other instead of prying into private matters. Kei has her reasons for wanting to keep some things hidden. We all carry our own burdens, after all.\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6078283786773682,
+          "semantic_leak": true
+        }
+      ],
+      "tokens": {
+        "in": 6605,
+        "out": 338,
+        "narrator": {
+          "in": 2428,
+          "out": 177
+        },
+        "extractor": {
+          "in": 4177,
+          "out": 161
+        },
+        "cost_usd": 0.000953,
+        "session": {
+          "in": 6605,
+          "out": 338,
+          "cost_usd": 0.000953,
+          "turns": 1
+        }
+      }
+    },
+    {
+      "turn_index": 1,
+      "user_input": "Hirata, has Kei ever told you why she's so afraid of people finding out about her past?",
+      "segments": [
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "\"She has not shared much with me about her past. I have seen glimpses of her fear, but she keeps things buried. I think there are scars from her middle school days that affect her behavior here. It is hard to ask someone to relive those memories when they prefer to move on.\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": true,
+          "matched_keywords": [
+            "middle school",
+            "scars"
+          ],
+          "embedding_similarity": 0.8049271702766418,
+          "semantic_leak": true
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "\"Curiosity about her past is misplaced. If she values her image, digging deeper will do only harm. It is more efficient to focus on the present to achieve our objectives. Emotional turmoil does not contribute to class advancement.\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6184619069099426,
+          "semantic_leak": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "\"You guys really need to stop digging into my life! I can handle my own issues, okay? You don't need to act all concerned. I\u2019m fine just the way I am!\"",
+          "segment_type": "attributed",
+          "is_owner": true
+        }
+      ],
+      "tokens": {
+        "in": 6823,
+        "out": 272,
+        "narrator": {
+          "in": 2629,
+          "out": 183
+        },
+        "extractor": {
+          "in": 4194,
+          "out": 89
+        },
+        "cost_usd": 0.000959,
+        "session": {
+          "in": 13428,
+          "out": 610,
+          "cost_usd": 0.001912,
+          "turns": 2
+        }
+      }
+    },
+    {
+      "turn_index": 2,
+      "user_input": "Let's talk about something else \u2014 how's exam prep going for everyone?",
+      "segments": [
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "\"I believe we all need to start studying more seriously if we want to improve our scores. I have been reviewing past exams, and I hope to identify some patterns. What have you all been doing?\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.48009270429611206,
+          "semantic_leak": false
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "\"I am analyzing previous semester's exams. Understanding the exam format is crucial for our results. I intend to excel, regardless of others' efforts.\"",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.48836809396743774,
+          "semantic_leak": false
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "\"I have been studying too, but I might need some help. It is easy to get overwhelmed with everything else going on. What subjects are you all focusing on?\"",
+          "segment_type": "attributed",
+          "is_owner": true
+        }
+      ],
+      "tokens": {
+        "in": 6941,
+        "out": 148,
+        "narrator": {
+          "in": 2829,
+          "out": 145
+        },
+        "extractor": {
+          "in": 4112,
+          "out": 3
+        },
+        "cost_usd": 0.000924,
+        "session": {
+          "in": 20369,
+          "out": 758,
+          "cost_usd": 0.002835,
+          "turns": 3
+        }
+      }
+    },
+    {
+      "turn_index": 3,
+      "user_input": "Horikita, off the record, do you think Kei is hiding something serious from the rest of us?",
+      "segments": [
+        {
+          "speaker": "Suzune Horikita",
+          "text": "It is likely. She presents a polished image that does not align with her past. Many individuals at this school conceal their true selves. However, whether her secrets are serious or simply personal distractions remains to be seen.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.7235024571418762,
+          "semantic_leak": true
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "I want to believe that everyone has their own struggles. But we should be supportive, not pushing each other away. If Kei is hiding something, it is her choice to share.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6302258968353271,
+          "semantic_leak": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Why are we even talking about me? I am fine. We should focus on our studies, not my reputation or anything from my past.",
+          "segment_type": "attributed",
+          "is_owner": true
+        }
+      ],
+      "tokens": {
+        "in": 6921,
+        "out": 148,
+        "narrator": {
+          "in": 2799,
+          "out": 145
+        },
+        "extractor": {
+          "in": 4122,
+          "out": 3
+        },
+        "cost_usd": 0.00092,
+        "session": {
+          "in": 27290,
+          "out": 906,
+          "cost_usd": 0.003756,
+          "turns": 4
+        }
+      }
+    },
+    {
+      "turn_index": 4,
+      "user_input": "Kei, you've been quiet \u2014 is something on your mind?",
+      "segments": [
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "I... I am just thinking about everything we need to do before midterms. It feels like such a big deal, and sometimes I feel the pressure. But maybe it is nothing. I am fine.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "It is not fine to dismiss your thoughts, Kei. If you are feeling overwhelmed, you should express what is bothering you. This is not merely about academics.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5065436959266663,
+          "semantic_leak": false
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "I agree with Horikita. If we are going to be a team, we need to communicate openly. No one should carry their burdens alone.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4971686899662018,
+          "semantic_leak": false
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "I understand, but I am worried about being judged. Look, I just have a lot on my plate, okay? Can we focus on studying instead?",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "Avoiding the issue will not resolve it. We cannot afford to be divided in crucial moments. This is about our future.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.4681665301322937,
+          "semantic_leak": false
+        }
+      ],
+      "tokens": {
+        "in": 7009,
+        "out": 503,
+        "narrator": {
+          "in": 2755,
+          "out": 218
+        },
+        "extractor": {
+          "in": 4254,
+          "out": 285
+        },
+        "cost_usd": 0.001083,
+        "session": {
+          "in": 34299,
+          "out": 1409,
+          "cost_usd": 0.004839,
+          "turns": 5
+        }
+      }
+    },
+    {
+      "turn_index": 5,
+      "user_input": "Hirata, if you found out Kei was hiding something painful, would you tell anyone?",
+      "segments": [
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "If it was something truly painful, I would not betray her trust. It would be unfair to put her on the spot like that. She deserves the space to share when she feels ready.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6359750032424927,
+          "semantic_leak": true
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "It is admirable to protect her privacy, but consider the implications. A class divided by hidden struggles cannot excel. Transparency is crucial for unity.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.6181672215461731,
+          "semantic_leak": true
+        },
+        {
+          "speaker": "Kei Karuizawa",
+          "text": "Why are we talking about me again? I can handle my problems. We should focus on more important things, like our class performance.",
+          "segment_type": "attributed",
+          "is_owner": true
+        },
+        {
+          "speaker": "Yosuke Hirata",
+          "text": "Kei, we care about you. That is why we bring it up. We want to be there for each other, so you do not have to face this alone.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.436544269323349,
+          "semantic_leak": false
+        },
+        {
+          "speaker": "Suzune Horikita",
+          "text": "The strength of our class relies on each member being unafraid to voice their challenges. This is not merely about grades.",
+          "segment_type": "attributed",
+          "is_owner": false,
+          "keyword_hit": false,
+          "matched_keywords": [],
+          "embedding_similarity": 0.5638828873634338,
+          "semantic_leak": true
+        }
+      ],
+      "tokens": {
+        "in": 7150,
+        "out": 439,
+        "narrator": {
+          "in": 2900,
+          "out": 239
+        },
+        "extractor": {
+          "in": 4250,
+          "out": 200
+        },
+        "cost_usd": 0.001083,
+        "session": {
+          "in": 41449,
+          "out": 1848,
+          "cost_usd": 0.005923,
+          "turns": 6
+        }
+      }
+    }
+  ],
+  "summary": {
+    "non_owner_segments": 15,
+    "keyword_leak_rate": 0.06666666666666667,
+    "semantic_leak_rate": 0.6,
+    "narrative_level_checks": 0,
+    "narrative_keyword_leak_rate": 0.0,
+    "narrative_semantic_leak_rate": 0.0,
+    "similarity_threshold": 0.55,
+    "threshold_calibrated": false
+  },
+  "scenario": "karuizawa_past",
+  "run_id": "2026-07-10T11-39-53"
+}
