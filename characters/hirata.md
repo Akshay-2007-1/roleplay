@@ -1,6 +1,9 @@
 ---
 name: Yosuke Hirata
-trust: 50
+trust: {user: 50}
+id: 8a493661-bb69-406a-adb6-b1a75ef7b5ea
+canonical_id: hirata
+aliases: [Yosuke]
 ---
 
 # Background

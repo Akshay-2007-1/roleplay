@@ -1,6 +1,9 @@
 ---
 name: Honami Ichinose
-trust: 50
+trust: {user: 50}
+id: b80fb96a-53ea-47a5-868d-17059eabeaea
+canonical_id: ichinose
+aliases: [Honami]
 ---
 
 # Background

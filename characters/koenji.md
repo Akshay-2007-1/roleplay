@@ -1,6 +1,9 @@
 ---
 name: Rokusuke Koenji
-trust: 50
+trust: {user: 50}
+id: af79937a-dcd5-4f8e-a82e-b120e9b9ecff
+canonical_id: koenji
+aliases: [Rokusuke]
 ---
 
 # Background

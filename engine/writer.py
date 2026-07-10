@@ -1,5 +1,6 @@
 """Apply JSON state deltas back to .md files. LLMs never touch files directly."""
 import re
+import uuid
 from pathlib import Path
 from loader import (
     parse_frontmatter, dump_frontmatter, ensure_record_exists,
@@ -25,6 +26,34 @@ def _int(v, default: int = 0) -> int:
         return int(float(str(v).strip().lstrip("+")))
     except (TypeError, ValueError):
         return default
+
+
+def _float(v, default: float = 0.5) -> float:
+    """Coerce a model-supplied number to float; never raise."""
+    if v is None:
+        return default
+    try:
+        return float(str(v).strip().lstrip("+"))
+    except (TypeError, ValueError):
+        return default
+
+
+def _normalize_visibility(v, present_char_keys: set[str], owner_key: str) -> str:
+    """Normalize event_visibility (\"all\" | \"self\" | [keys]) into the Event
+    Log tag string. Restricts any explicit list to keys actually present this
+    turn (plus the owner) — a memory can't be witnessed by someone who wasn't
+    there, regardless of what the extractor claims."""
+    if not v or v == "all":
+        return "all"
+    if v == "self":
+        return "self"
+    if isinstance(v, str):
+        v = [v]
+    if isinstance(v, list):
+        keys = {str(k).strip().lower() for k in v if str(k).strip()}
+        keys &= (present_char_keys | {owner_key})
+        return ",".join(sorted(keys)) if keys else "self"
+    return "all"
 
 
 # A real scene location is a short place name. Reject the verbose meta-commentary
@@ -99,7 +128,7 @@ def _write_char_pres(present_lines: list[str], mentioned_lines: list[str]) -> st
     return "\n".join(out) + "\n"
 
 
-def apply_delta(delta: dict) -> list[str]:
+def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
     """Write a state delta returned by Pass 3 back to disk. Returns list of changed file names."""
     changed: list[str] = []
 
@@ -166,21 +195,51 @@ def apply_delta(delta: dict) -> list[str]:
             continue
         kv, body = parse_frontmatter(_read(path))
 
-        td = _int(char_delta.get("trust_delta"))
-        # Only apply trust changes for characters physically present in the scene
-        if td and char_key in present_char_keys:
+        # trust is a per-pair dict keyed by target ("user" or another present
+        # character's key). Migrate a legacy scalar trust: N in-place the
+        # first time this file is touched under the new schema.
+        trust = kv.get("trust")
+        if not isinstance(trust, dict):
+            trust = {"user": _int(trust, 50)}
+
+        raw_td = char_delta.get("trust_delta")
+        # Back-compat: a bare int/str from an older-style extractor response
+        # means "trust toward the player", same as before this schema existed.
+        if isinstance(raw_td, dict):
+            td_map = raw_td
+        elif raw_td is not None:
+            td_map = {"user": raw_td}
+        else:
+            td_map = {}
+
+        for target_id, raw_delta in td_map.items():
+            target_id = str(target_id).strip().lower()
+            if not target_id:
+                continue
+            # Only apply if the target is physically present this turn (the
+            # player is always present) — a pairwise trust change can't land
+            # toward someone who wasn't there to be affected by it.
+            if target_id != "user" and target_id not in present_char_keys:
+                continue
+            if char_key not in present_char_keys:
+                continue
+            td = _int(raw_delta)
+            if not td:
+                continue
             td = max(-8, min(8, td))
-            kv["trust"] = max(0, min(100, _int(kv.get("trust"), 50) + td))
+            trust[target_id] = max(0, min(100, _int(trust.get(target_id), 50) + td))
+        kv["trust"] = trust
 
         event = _s(char_delta.get("new_standalone_event"))
         if event:
-            imp = char_delta.get("event_importance", 3)
-            try:
-                imp = max(1, min(5, int(imp)))
-            except (TypeError, ValueError):
-                imp = 3
-            # Build entry: [timestamp] event text [imp:N]
-            entry = f"[{ts}] {event} [imp:{imp}]" if ts else f"{event} [imp:{imp}]"
+            imp = max(0.0, min(1.0, _float(char_delta.get("event_importance"), 0.5)))
+            vis = _normalize_visibility(char_delta.get("event_visibility"), present_char_keys, char_key)
+            mem_id = uuid.uuid4()
+            # Memory Object, serialized as an inline-tagged bullet (append-only,
+            # git-diffable — see loader.read_event_log_for_viewer for the parser):
+            # [timestamp] content [imp:0.00-1.00] [vis:all|self|k1,k2] [turn:N] [id:uuid]
+            tags = f"[imp:{imp:.2f}] [vis:{vis}] [turn:{source_turn}] [id:{mem_id}]"
+            entry = f"[{ts}] {event} {tags}" if ts else f"{event} {tags}"
             body = _append_to_section(body, "Event Log", entry)
 
         _write(path, dump_frontmatter(kv) + "\n\n" + body + "\n")

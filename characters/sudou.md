@@ -1,6 +1,9 @@
 ---
 name: Ken Sudou
-trust: 50
+trust: {user: 50}
+id: ee783644-0164-4fe0-8ec3-89faa14ad48a
+canonical_id: sudou
+aliases: [Ken, Sudou-kun]
 ---
 
 # Background

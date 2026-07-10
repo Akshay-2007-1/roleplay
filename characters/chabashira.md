@@ -1,6 +1,9 @@
 ---
 name: Sae Chabashira
-trust: 50
+trust: {user: 50}
+id: 073aefaa-5947-4512-9826-381f19b8c23e
+canonical_id: chabashira
+aliases: [Sae, Chabashira-sensei]
 ---
 
 # Background

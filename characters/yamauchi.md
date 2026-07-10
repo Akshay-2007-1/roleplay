@@ -1,6 +1,9 @@
 ---
 name: Haruki Yamauchi
-trust: 50
+trust: {user: 50}
+id: ee210eac-a010-4d80-b9c0-9ac0819c2f0b
+canonical_id: yamauchi
+aliases: [Haruki]
 ---
 
 # Background

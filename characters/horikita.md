@@ -1,6 +1,9 @@
 ---
 name: Suzune Horikita
-trust: 50
+trust: {user: 50}
+id: 629069a8-3f4c-406f-8083-bbf2f51aeccf
+canonical_id: horikita
+aliases: [Suzune, Horikita-san]
 ---
 
 # Background

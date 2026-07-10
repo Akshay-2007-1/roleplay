@@ -1,6 +1,9 @@
 ---
 name: Kikyo Kushida
-trust: 50
+trust: {user: 50}
+id: 562804d0-1578-4213-98e2-d04a3133d932
+canonical_id: kushida
+aliases: [Kikyo, Kushida-san]
 ---
 
 # Background

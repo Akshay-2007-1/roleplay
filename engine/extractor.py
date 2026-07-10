@@ -136,9 +136,10 @@ def extract(
         "  },\n"
         '  "characters": {\n'
         '    "char_key": {\n'
-        '      "trust_delta": 0,\n'
+        '      "trust_delta": {"user": 0},\n'
         '      "new_standalone_event": "under 15 words",\n'
-        '      "event_importance": 3\n'
+        '      "event_importance": 0.5,\n'
+        '      "event_visibility": "all"\n'
         "    }\n"
         "  },\n"
         '  "imp_dates_entry": "timeline string",\n'
@@ -156,9 +157,25 @@ def extract(
         "}\n\n"
         "Rules:\n"
         "- Output ONLY raw JSON. No markdown fences, no explanation.\n"
-        "- trust_delta: positive = gained, negative = lost, 0 = unchanged.\n"
-        "- event_importance: 1=trivial, 2=minor, 3=moderate, 4=major, 5=critical. "
-        "Default 3. Only include when new_standalone_event is present.\n"
+        "- trust_delta: an object keyed by WHO this character's trust changed toward — "
+        "use 'user' for trust toward Ayanokoji (the player), or another present character's "
+        "surname key (e.g. 'karuizawa') for trust toward that character. One event can shift "
+        "trust toward multiple parties at once, e.g. {\"user\": 3, \"karuizawa\": -2}. "
+        "Positive = gained, negative = lost. Omit a key entirely if unchanged — do not include 0s. "
+        "Only ever include a target if they are physically present this turn (or 'user', who is "
+        "always present) — a character's trust cannot shift toward someone who wasn't there.\n"
+        "- event_importance: float 0.0-1.0 — how poignant/memorable this event is to the "
+        "character it happened to (0.1=trivial small talk, 0.3=minor, 0.5=moderate, "
+        "0.7=major/emotional, 0.9-1.0=life-altering/secret-revealing). Default 0.5. "
+        "Only include when new_standalone_event is present.\n"
+        "- event_visibility: which present characters would plausibly know about this specific "
+        "event. Use \"all\" if it happened/was said openly in front of everyone present this turn. "
+        "Use \"self\" if it's an internal thought/reflection, or something explicitly confided "
+        "with only some or none of the others present/listening. Otherwise a list of the present "
+        "characters' surname keys who witnessed or were told, e.g. [\"horikita\", \"sudou\"]. "
+        "Default \"all\" if omitted. When in doubt between \"all\" and a private/emotional "
+        "disclosure, prefer the more restrictive option — this field is what keeps a character's "
+        "private information from leaking into other characters' dialogue later.\n"
         "- scene.time: human-readable description e.g. 'Late afternoon, Day 3'.\n"
         "- scene.time_advance: in-story time elapsed during this exchange.\n"
         "  Read current game_datetime from SCENE.md frontmatter (YYYY-MM-DD HH:MM).\n"

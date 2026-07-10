@@ -1,6 +1,6 @@
 ---
 name: Tanaka
-trust: 50
+trust: {user: 50}
 ---
 
 # Background

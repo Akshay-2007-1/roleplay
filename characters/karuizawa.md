@@ -1,6 +1,9 @@
 ---
 name: Kei Karuizawa
-trust: 50
+trust: {user: 50}
+id: f9d2bc7a-38cf-4d89-8f04-a8ead6d4b7e5
+canonical_id: karuizawa
+aliases: [Kei, Kei-chan]
 ---
 
 # Background

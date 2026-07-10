@@ -1,6 +1,9 @@
 ---
 name: Kakeru Ryuen
-trust: 50
+trust: {user: 50}
+id: ed73c3bb-b0a4-4abd-a312-a1129ecc9c2d
+canonical_id: ryuen
+aliases: [Kakeru]
 ---
 
 # Background

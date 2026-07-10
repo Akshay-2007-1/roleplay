@@ -1,6 +1,9 @@
 ---
 name: Kanji Ike
-trust: 50
+trust: {user: 50}
+id: 98c9be28-edb2-4df4-b0f3-0361f3198c78
+canonical_id: ike
+aliases: [Kanji]
 ---
 
 # Background

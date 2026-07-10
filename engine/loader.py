@@ -181,6 +181,81 @@ def read_header_only(path: str) -> str:
     return text[:cutoff].rstrip() if cutoff != -1 else text
 
 
+_MEM_TAG_PATTERNS = (
+    (re.compile(r'\[imp:([\d.]+)\]'), "importance", float),
+    (re.compile(r'\[vis:([^\]]+)\]'), "visibility", str),
+    (re.compile(r'\[turn:(\d+)\]'), "source_turn", int),
+    (re.compile(r'\[id:([^\]]+)\]'), "id", str),
+)
+_MEM_TAG_STRIP = re.compile(r'\s*\[(?:imp|vis|turn|id):[^\]]+\]')
+_MEM_TS_RE = re.compile(r'^\[([^\]]+)\]\s*(.*)$')
+
+
+def _parse_event_log(body: str) -> list[dict]:
+    """Parse the # Event Log section into Memory Objects: {id, content,
+    timestamp, importance (float 0-1), visibility ("all"|"self"|"k1,k2"),
+    source_turn}.
+
+    Legacy entries (pre-Memory-Object, or the old [imp:N] 1-5 int scale) get
+    sane defaults so old and new bullets can coexist without a migration
+    pass: missing importance -> 0.6 neutral default; a value >1 is assumed
+    to be the old 1-5 scale and divided down; missing visibility -> "all"
+    (matches pre-visibility-field behavior — everyone present could know).
+    """
+    section = "# Event Log"
+    if section not in body:
+        return []
+    start = body.index(section) + len(section)
+    rest = body[start:]
+    next_sec = re.search(r'\n(?=# [^#])', rest)
+    block = rest[:next_sec.start()] if next_sec else rest
+
+    memories: list[dict] = []
+    for line in block.splitlines():
+        line = line.strip()
+        if not line.startswith("-"):
+            continue
+        text = line[1:].strip()
+        ts_match = _MEM_TS_RE.match(text)
+        timestamp, remainder = (ts_match.group(1), ts_match.group(2)) if ts_match else (None, text)
+
+        mem = {"id": None, "content": remainder, "timestamp": timestamp,
+               "importance": 0.6, "visibility": "all", "source_turn": 0}
+        for pattern, key, cast in _MEM_TAG_PATTERNS:
+            m = pattern.search(remainder)
+            if m:
+                try:
+                    mem[key] = cast(m.group(1))
+                except ValueError:
+                    pass
+        if mem["importance"] > 1:
+            mem["importance"] = max(0.0, min(1.0, mem["importance"] / 5.0))
+        mem["content"] = _MEM_TAG_STRIP.sub("", remainder).strip()
+        memories.append(mem)
+    return memories
+
+
+def read_event_log_for_viewer(path: str, viewer_key: str) -> list[dict]:
+    """Return Memory Objects from path's Event Log that viewer_key is
+    entitled to see: visibility "all", viewer_key named in the visibility
+    list, or viewer_key is this file's own owner (a character always sees
+    their own memories regardless of tag).
+    """
+    kv, body = parse_frontmatter(read(path))
+    owner = str(kv.get("canonical_id") or Path(path).stem).strip().lower()
+    viewer_key = str(viewer_key).strip().lower()
+    out = []
+    for mem in _parse_event_log(body):
+        vis = mem["visibility"]
+        if vis == "all" or viewer_key == owner:
+            out.append(mem)
+        elif vis != "self":
+            allowed = {k.strip() for k in vis.split(",")}
+            if viewer_key in allowed:
+                out.append(mem)
+    return out
+
+
 def ensure_character_exists(path: str, name: str | None = None) -> None:
     full = ROOT / path
     if full.exists():

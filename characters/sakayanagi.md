@@ -1,6 +1,9 @@
 ---
 name: Arisu Sakayanagi
-trust: 50
+trust: {user: 50}
+id: 91174a21-cf00-4142-b888-0dc540f5d94b
+canonical_id: sakayanagi
+aliases: [Arisu]
 ---
 
 # Background

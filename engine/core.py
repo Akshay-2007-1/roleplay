@@ -552,6 +552,9 @@ class Engine:
         # Extra extractor-side tokens spent inside a turn (bio enrichment, memory
         # compression). Reset at the start of each turn, folded into the meter.
         self._extra_tokens: dict = {"in": 0, "out": 0}
+        # Monotonic turn counter — Memory Object provenance (source_turn), independent
+        # of full_log's LOG_KEEP trimming so it stays accurate across a long session.
+        self.turn_counter: int = 0
         self._seed_known_characters()
         self._refresh_identity_table()
         self._build_vector_index()
@@ -612,6 +615,7 @@ class Engine:
 
     def _run_turn(self, user_input: str):
         """Run 3 passes. Returns (segments, delta, file_changes, tokens)."""
+        self.turn_counter += 1
         scene = read("SCENE.md")
         char_pres_content = read("Char_Pres.md")
         char_paths = parse_char_pres(char_pres_content)
@@ -741,7 +745,7 @@ class Engine:
                 # Strip hallucinated arrivals/mentions the narrative never names.
                 delta = _verify_arrivals_in_narrative(delta, narrative, self._alias_table, self._variant_table)
                 pre_delta_paths = set(parse_char_pres(char_pres_content))
-                file_changes = apply_delta(delta)
+                file_changes = apply_delta(delta, source_turn=self.turn_counter)
                 for p in parse_char_pres(read("Char_Pres.md")):
                     ensure_character_exists(p)
                     if p not in pre_delta_paths:
@@ -1065,6 +1069,7 @@ class Engine:
             DIALOGUE_LOG.unlink()
         self.full_log = []
         self.recent_turns = []
+        self.turn_counter = 0
         self.reset_session_meter()
 
         # Reset SCENE.md frontmatter, keep narrative body
@@ -1084,13 +1089,24 @@ class Engine:
             encoding="utf-8",
         )
 
-        # Reset ALL character files: trust → 50, strip Event Log + Memory; keep # Background
+        # Reset Imp_dates.md to the canonical pre-session timeline — everything
+        # after it is session-accumulated and shouldn't survive a full reset.
+        (ROOT / "Imp_dates.md").write_text(
+            "# Important Dates & Timeline\n\n"
+            "- [April 1] Semester start. All first-years assigned to their classes.\n"
+            "- [April 3] Bus incident. Ayanokoji chose the seat next to Horikita. She noted the deliberateness.\n"
+            "- [April 3] Horikita spoke unprompted to Ayanokoji after school — first peer interaction observed.\n"
+            "- [April 6] Day 3. Present session begins. Corridor outside Class D.\n",
+            encoding="utf-8",
+        )
+
+        # Reset ALL character files: trust → {user: 50}, strip Event Log + Memory; keep # Background
         for cf in (ROOT / "characters").glob("*.md"):
             if cf.stem == "USER":
                 continue
             try:
                 kv, body = parse_frontmatter(cf.read_text(encoding="utf-8"))
-                kv["trust"] = 50
+                kv["trust"] = {"user": 50}
                 # Strip Event Log and Memory sections
                 lines = body.splitlines()
                 out, skip = [], False
