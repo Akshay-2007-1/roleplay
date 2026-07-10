@@ -91,6 +91,30 @@ def remove_character(path: str) -> None:
         s.remove(path)
 
 
+_standalone_embed_fn = None
+
+
+def get_embed_fn():
+    """Return a standalone embedding function (same model as the character-
+    header index: BAAI/bge-small-en-v1.5) for ad hoc similarity scoring
+    outside the chromadb collection — e.g. retrieval.py's recency+importance+
+    relevance formula, which scores individual Event Log entries rather than
+    character headers. Returns None if chromadb/sentence-transformers aren't
+    installed, so callers can degrade gracefully (see retrieval.py).
+    """
+    global _standalone_embed_fn
+    if not _AVAILABLE:
+        return None
+    if _standalone_embed_fn is None:
+        try:
+            _standalone_embed_fn = _ef.SentenceTransformerEmbeddingFunction(
+                model_name="BAAI/bge-small-en-v1.5"
+            )
+        except Exception:
+            return None
+    return _standalone_embed_fn
+
+
 def find_relevant_absent(
     query: str,
     absent_headers: dict[str, str],

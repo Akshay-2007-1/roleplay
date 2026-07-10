@@ -174,6 +174,7 @@ def extract(
     scene: str,
     char_pres: str,
     char_key_table: str = "",
+    character_memories: dict[str, list[str]] | None = None,
 ) -> dict:
     """Pass 3: Extract state delta from narrative response."""
     system = (
@@ -257,13 +258,30 @@ def extract(
         "- records.cash_delta: signed integer; omit if no money moved.\n"
         "- records.ledger_entry: do NOT include a date prefix — writer adds timestamp automatically.\n"
         "- records can include off-screen characters if assets are revealed.\n"
+        "- CONTRADICTIONS: each present character's KNOWN FACTS are listed below (what they've "
+        "personally witnessed or been told). If anything in the narrative — the player's claim or "
+        "another character's statement — contradicts a fact one of these present characters already "
+        "knows, that witnessing character should react via the fields you already have: shift their "
+        "trust_delta toward whoever contradicted them (suspicion, even with no new spoken line), "
+        "and/or set new_standalone_event to a short private reaction (e.g. 'noted an inconsistency "
+        "in Ayanokoji's account regarding X'). Do not invent a contradiction that isn't there — "
+        "only react if a present character's own known fact is directly contradicted.\n"
         "- If nothing changed output {}"
     )
+
+    memories_block = ""
+    if character_memories:
+        memories_block = "\n\n".join(
+            f"### {stem} KNOWN FACTS\n" + "\n".join(f"- {fact}" for fact in facts)
+            for stem, facts in character_memories.items()
+            if facts
+        )
 
     user_content = (
         f"Narrative:\n{narrative}\n\n"
         f"Current SCENE.md:\n{scene}\n\n"
         f"Current Char_Pres.md:\n{char_pres}"
+        + (f"\n\n{memories_block}" if memories_block else "")
     )
 
     response = client.chat.completions.create(

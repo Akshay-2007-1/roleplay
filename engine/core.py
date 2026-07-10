@@ -18,12 +18,13 @@ from loader import (
     read, read_header_only, parse_frontmatter, dump_frontmatter,
     ensure_character_exists, ensure_record_exists, read_record_header,
     format_game_timestamp, parse_game_datetime, build_identity_table,
-    read_event_log_partitioned,
+    read_event_log_partitioned, read_event_log_for_viewer,
 )
 from narrator import narrate
 from extractor import navigate, extract, verify_narrative
 from writer import apply_delta
 import vectorstore as _vs
+import retrieval as _retrieval
 
 DIALOGUE_LOG = ROOT / "dialogue_log.jsonl"
 LOG_KEEP = 20
@@ -501,7 +502,7 @@ def parse_mentioned_chars(content: str) -> list[str]:
     return paths
 
 
-def _format_present_character(path: str) -> tuple[str, list[str]]:
+def _format_present_character(path: str, query: str, now) -> tuple[str, list[str]]:
     """Build a present character's narrator-context text, partitioned into a
     [SHARED] Event Log block (vis:all — safe for anyone present to reference)
     and a [PRIVATE] block (self/restricted — framed with a hard non-disclosure
@@ -515,11 +516,18 @@ def _format_present_character(path: str) -> tuple[str, list[str]]:
     the prompt; the partition + the verifier (see verify_narrative) are what
     make this a mitigation rather than nothing.
 
+    Each block is trimmed by retrieval.score_and_select (recency + importance
+    + relevance) before formatting — an unbounded Event Log no longer means
+    an unbounded prompt; only the top RETRIEVAL_TOP_K entries per block, by
+    relevance to this turn's input, make it in.
+
     Returns (formatted_text, private_fact_strings) — the fact strings feed
     the verifier so it knows what NOT to expect from non-owner segments.
     """
     header = read_header_only(path)
     shared, private = read_event_log_partitioned(path)
+    shared = _retrieval.score_and_select(shared, query, now)
+    private = _retrieval.score_and_select(private, query, now)
     parts = [header]
     if shared:
         shared_text = "\n".join(f"- {m['content']}" for m in shared)
@@ -652,6 +660,8 @@ class Engine:
         """Run 3 passes. Returns (segments, delta, file_changes, tokens)."""
         self.turn_counter += 1
         scene = read("SCENE.md")
+        scene_kv, _ = parse_frontmatter(scene)
+        game_now = parse_game_datetime(scene_kv.get("game_datetime"))
         char_pres_content = read("Char_Pres.md")
         char_paths = parse_char_pres(char_pres_content)
         mentioned_paths = parse_mentioned_chars(char_pres_content)
@@ -731,7 +741,7 @@ class Engine:
         present_chars: dict[str, str] = {}
         private_by_owner: dict[str, list[str]] = {}
         for p in char_paths:
-            formatted, private_facts = _format_present_character(p)
+            formatted, private_facts = _format_present_character(p, user_input, game_now)
             present_chars[p] = formatted
             private_by_owner[Path(p).stem] = private_facts
 
@@ -836,6 +846,20 @@ class Engine:
         self.recent_turns = [{"role": m["role"], "content": m["content"]} for m in self.full_log[-4:]]
 
         # ── Pass 3: Extract & write ────────────────────────────────────────
+        # Each present character's own known facts (their full visible set —
+        # owner sees everything, per read_event_log_for_viewer), trimmed by
+        # retrieval scoring to what's relevant to this narrative, so the
+        # extractor can compare the turn's events against what each witness
+        # already knows and react to a contradiction via the trust_delta /
+        # new_standalone_event fields it already outputs — no new schema
+        # field, no new pass, just richer input to the existing Pass 3 call.
+        character_memories: dict[str, list[str]] = {}
+        for p in char_paths:
+            stem = Path(p).stem
+            mems = read_event_log_for_viewer(p, stem)
+            mems = _retrieval.score_and_select(mems, narrative, game_now, top_k=5)
+            character_memories[stem] = [m["content"] for m in mems]
+
         delta: dict = {}
         file_changes: list[str] = []
         try:
@@ -845,6 +869,7 @@ class Engine:
                 scene=scene,
                 char_pres=char_pres_content,
                 char_key_table=self.char_key_table,
+                character_memories=character_memories,
             )
             ext_tokens["in"] += tok3["in"]; ext_tokens["out"] += tok3["out"]
             if delta:
