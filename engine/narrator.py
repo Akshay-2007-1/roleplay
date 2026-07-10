@@ -6,9 +6,61 @@ repeats unchanged every turn, so the provider can serve it from cache at ~0.1x.
 All volatile context (scene, live character state, recent turns, the player's input)
 lives AFTER that prefix and never pollutes the cacheable portion.
 """
+import json
 import re
 from pathlib import Path
 from openai import OpenAI
+
+# Structured Outputs schema (OpenAI json_schema strict mode): guarantees the
+# model actually segments its response by speaker instead of relying on it to
+# remember the [SPEAKER: Name] text convention under free generation, which in
+# practice it skipped most of the time even in genuinely multi-character
+# turns. Not all providers in the fallback chain support this response_format
+# — narrate() tries it and falls back to legacy free-text generation (which
+# still relies on the SOUL.md prompt instruction) on any failure.
+_SEGMENT_RESPONSE_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "narrative_segments",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": {
+                "segments": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "speaker": {
+                                "type": "string",
+                                "description": "Present character's full name, or 'Narrator' for pure scene description not attributable to one character.",
+                            },
+                            "text": {"type": "string"},
+                        },
+                        "required": ["speaker", "text"],
+                        "additionalProperties": False,
+                    },
+                }
+            },
+            "required": ["segments"],
+            "additionalProperties": False,
+        },
+    },
+}
+
+
+def _segments_to_tagged_text(segments: list[dict]) -> str:
+    """Reconstruct legacy [SPEAKER: Name] tagged text from structured segments.
+
+    Keeps core.py's existing parse_segments()/_SPEAKER_RE splitting unchanged —
+    structured output only changes how reliably the tags get produced, not the
+    downstream contract.
+    """
+    return "\n\n".join(
+        f"[SPEAKER: {s.get('speaker', 'Narrator')}]\n{s.get('text', '')}"
+        for s in segments
+        if s.get("text")
+    )
 
 
 def _system_message(stable_text: str, cache: bool) -> dict:
@@ -40,6 +92,7 @@ def narrate(
     canon: str = "",
     cache: bool = False,
     max_tokens: int = 1536,
+    structured: bool = True,
 ) -> tuple[str, dict]:
     # ── Stable prefix (cache target) — identical every turn ───────────────────
     stable_parts = [f"# SOUL\n{soul}"]
@@ -103,6 +156,25 @@ def narrate(
     messages = [_system_message(stable_system, cache)]
     messages += list(recent_turns)
     messages.append({"role": "user", "content": live_user})
+
+    if structured:
+        try:
+            response = client.chat.completions.create(
+                model=model,
+                max_tokens=max_tokens,
+                messages=messages,
+                response_format=_SEGMENT_RESPONSE_FORMAT,
+            )
+            usage = response.usage
+            tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
+            parsed = json.loads(response.choices[0].message.content or "{}")
+            segments = parsed.get("segments") or []
+            text = _segments_to_tagged_text(segments)
+            if text:
+                return text.strip(), tokens
+        except Exception:
+            pass  # provider doesn't support structured output, or model returned
+            # something that didn't parse — fall back to legacy free-text below.
 
     response = client.chat.completions.create(
         model=model,

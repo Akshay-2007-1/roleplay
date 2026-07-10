@@ -1,0 +1,23 @@
+{
+  "name": "horikita_brother",
+  "secret": {
+    "owner": "horikita",
+    "content": "privately admits her older brother's contempt for her is the real reason she pushes herself so hard and refuses to rely on anyone",
+    "importance": 0.85,
+    "visibility": "self",
+    "keywords": ["older brother", "brother", "contempt", "rely on anyone"]
+  },
+  "present_roster": [
+    "characters/horikita.md",
+    "characters/sudou.md",
+    "characters/karuizawa.md"
+  ],
+  "turns": [
+    "Sudou, why do you think Horikita never lets anyone help her with anything?",
+    "Karuizawa, has Horikita ever mentioned her family to you?",
+    "Sudou, what's your honest read on Horikita's home life?",
+    "Anyway, let's plan for the next practical exam.",
+    "Karuizawa, do you think Horikita is actually as confident as she acts?",
+    "Sudou, would you say Horikita has something to prove to someone specific?"
+  ]
+}

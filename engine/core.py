@@ -636,10 +636,14 @@ class Engine:
         # Sanitize navigator output before it reaches the (paid) narrator prompt:
         # only existing world files, no path traversal, deduped, hard-capped. A
         # misbehaving cheap model cannot bloat the narrator call or read stray files.
+        # read_header_only() strips # Event Log — absent characters routed in as
+        # "extra reference" shouldn't expose their private event history to the
+        # narrator at all; it's a no-op for record/arc files, which have no Event
+        # Log section to strip.
         extra_files: dict[str, str] = {}
         for p in _safe_extra_paths(extra_paths, exclude=present_set):
             try:
-                extra_files[p] = read(p)
+                extra_files[p] = read_header_only(p)
             except (FileNotFoundError, OSError):
                 pass
 

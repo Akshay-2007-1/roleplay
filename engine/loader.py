@@ -72,16 +72,45 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
                     [x.strip().strip("\"'") for x in inner.split(",")]
                     if inner else []
                 )
+            elif v.startswith("{") and v.endswith("}"):
+                kv[k.strip()] = _parse_dict_value(v)
             else:
                 kv[k.strip()] = v
     body = "\n".join(lines[close + 1:]).strip()
     return kv, body
 
 
+def _parse_dict_value(v: str) -> dict:
+    """Parse a single-line `{key: val, key: val}` frontmatter value.
+
+    Only used for flat string->int/str dicts (e.g. per-pair `trust`), matching
+    the same simplicity as the existing bracket-list handling above. Values
+    are int where possible, else left as strings.
+    """
+    inner = v[1:-1].strip()
+    if not inner:
+        return {}
+    out: dict = {}
+    for pair in inner.split(","):
+        if ":" not in pair:
+            continue
+        k, _, val = pair.partition(":")
+        k = k.strip().strip("\"'")
+        val = val.strip().strip("\"'")
+        try:
+            out[k] = int(val)
+        except ValueError:
+            out[k] = val
+    return out
+
+
 def dump_frontmatter(kv: dict) -> str:
     lines = ["---"]
     for k, v in kv.items():
-        if isinstance(v, list):
+        if isinstance(v, dict):
+            inner = ", ".join(f"{dk}: {dv}" for dk, dv in v.items())
+            lines.append(f"{k}: {{{inner}}}")
+        elif isinstance(v, list):
             lines.append(f"{k}: [{', '.join(str(x) for x in v)}]")
         elif isinstance(v, str) and ":" in v:
             # Quote strings containing colons so parse_frontmatter round-trips cleanly

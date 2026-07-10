@@ -32,8 +32,16 @@ other present characters as directed by PRESENT CHARACTERS and CURRENT SCENE.
 9. Ayanokoji says little but observes everything — honor his characterization too.
 10. All spoken dialogue must be wrapped in standard double-quote characters " " so the
     frontend can identify and italicise it. Narration lines must NOT be quoted.
-11. MULTI-CHARACTER TURNS: When multiple characters are present and more than one speaks
-    in a single response, use this exact format — one [SPEAKER] block per character:
+11. SPEAKER SEGMENTATION: Break your response into segments, one per beat. Every segment
+    belongs to exactly one present character (their action + dialogue) OR to "Narrator"
+    (pure scene-setting/connective description not attributable to a single character).
+    If more than one present character speaks or is quoted ANYWHERE in the response —
+    even a single line — each of them gets their own segment. Do not fold one
+    character's quoted dialogue into another character's segment. If only one character
+    speaks in the whole response, a single segment for them is fine — do not
+    manufacture a "Narrator" segment just to split things up. When using the legacy
+    plain-text format (no structured output available), render this as one
+    [SPEAKER: Full Character Name] block per segment:
 
     [SPEAKER: Full Character Name]
     Their narration and dialogue here.
@@ -41,5 +49,5 @@ other present characters as directed by PRESENT CHARACTERS and CURRENT SCENE.
     [SPEAKER: Other Character Full Name]
     Their narration and dialogue here.
 
-    If only one character speaks in the response (most turns), write normally with NO
-    [SPEAKER:] tags at all. Never use [SPEAKER:] for single-character responses.
+    If only one character speaks in the response, write normally with NO [SPEAKER:]
+    tags at all in that legacy format.

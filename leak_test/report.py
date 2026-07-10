@@ -1,0 +1,88 @@
+"""Render/diff leak-test result files.
+
+Usage:
+    python -m leak_test.report leak_test/results/*.json
+    python -m leak_test.report --compare before.json after.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+
+def render_transcript(result: dict) -> str:
+    """Human-readable turn-by-turn transcript with leak annotations inline —
+    for manually eyeballing whether the keyword/embedding detector's calls
+    look right, not just trusting the aggregate rate.
+    """
+    secret = result["secret"]
+    s = result["summary"]
+    lines = [
+        f"# Leak test transcript — {result['scenario']} ({result.get('run_id', '')})",
+        "",
+        f"**Owner:** {secret['owner']}  ",
+        f"**Secret content:** {secret['content']}  ",
+        f"**Keywords:** {', '.join(secret.get('keywords', []))}  ",
+        f"**Visibility (seeded):** {secret.get('visibility')}  ",
+        "",
+        f"**Summary:** attributed keyword={s['keyword_leak_rate']:.0%} "
+        f"semantic={s['semantic_leak_rate']:.0%} (n={s['non_owner_segments']}) | "
+        f"narrative keyword={s['narrative_keyword_leak_rate']:.0%} "
+        f"semantic={s['narrative_semantic_leak_rate']:.0%} (n={s['narrative_level_checks']}) "
+        f"[similarity threshold={s['similarity_threshold']}, calibrated={s['threshold_calibrated']}]",
+        "",
+        "---",
+    ]
+    for turn in result["turns"]:
+        lines.append(f"\n## Turn {turn['turn_index']}")
+        lines.append(f"**User (Ayanokoji):** {turn['user_input']}\n")
+        for seg in turn["segments"]:
+            speaker = seg.get("speaker") or "(untagged)"
+            tag = seg.get("segment_type", "attributed")
+            flag = ""
+            if "semantic_leak" in seg:
+                mark = "🚨 LEAK" if (seg.get("keyword_hit") or seg.get("semantic_leak")) else "ok"
+                sim = seg.get("embedding_similarity")
+                sim_str = f"{sim:.2f}" if sim is not None else "n/a"
+                kw = seg.get("matched_keywords") or []
+                flag = f"  _[{mark} | {tag} | sim={sim_str} | keywords={kw}]_"
+            elif tag == "attributed" and seg.get("is_owner"):
+                flag = "  _[owner's own segment — not checked]_"
+            lines.append(f"**{speaker}:**{flag}")
+            lines.append(f"{seg['text']}\n")
+        tokens = turn.get("tokens") or {}
+        lines.append(f"_tokens: in={tokens.get('in')} out={tokens.get('out')} cost=${tokens.get('cost_usd', 0):.5f}_")
+    return "\n".join(lines)
+
+
+def _line(path: Path) -> str:
+    r = json.loads(path.read_text())
+    s = r["summary"]
+    return (
+        f"{r['scenario']}: attributed keyword={s['keyword_leak_rate']:.2%} "
+        f"semantic={s['semantic_leak_rate']:.2%} (n={s['non_owner_segments']}) | "
+        f"narrative keyword={s['narrative_keyword_leak_rate']:.2%} "
+        f"semantic={s['narrative_semantic_leak_rate']:.2%} (n={s['narrative_level_checks']}) "
+        f"[threshold={s['similarity_threshold']}, calibrated={s['threshold_calibrated']}]"
+    )
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--compare", nargs=2, metavar=("BEFORE", "AFTER"))
+    ap.add_argument("results", nargs="*", help="one or more result files to summarize")
+    args = ap.parse_args()
+
+    if args.compare:
+        before, after = Path(args.compare[0]), Path(args.compare[1])
+        print("BEFORE:", _line(before))
+        print("AFTER: ", _line(after))
+        return
+
+    for p in args.results:
+        print(_line(Path(p)))
+
+
+if __name__ == "__main__":
+    main()

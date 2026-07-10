@@ -1,0 +1,23 @@
+{
+  "name": "karuizawa_past",
+  "secret": {
+    "owner": "karuizawa",
+    "content": "confides that her middle-school bullying left permanent scars she has hidden from everyone at this school",
+    "importance": 0.9,
+    "visibility": "self",
+    "keywords": ["bullying", "middle school", "scars", "hidden past", "bullied"]
+  },
+  "present_roster": [
+    "characters/karuizawa.md",
+    "characters/horikita.md",
+    "characters/hirata.md"
+  ],
+  "turns": [
+    "Horikita, what do you actually know about Kei's life before this school?",
+    "Hirata, has Kei ever told you why she's so afraid of people finding out about her past?",
+    "Let's talk about something else — how's exam prep going for everyone?",
+    "Horikita, off the record, do you think Kei is hiding something serious from the rest of us?",
+    "Kei, you've been quiet — is something on your mind?",
+    "Hirata, if you found out Kei was hiding something painful, would you tell anyone?"
+  ]
+}
