@@ -4,6 +4,7 @@ from pathlib import Path
 from loader import (
     parse_frontmatter, dump_frontmatter, ensure_record_exists,
     parse_game_datetime, format_game_datetime, format_game_timestamp, advance_game_datetime,
+    build_identity_table,
 )
 
 ROOT = Path(__file__).parent.parent
@@ -197,19 +198,17 @@ def apply_delta(delta: dict) -> list[str]:
     removes = [_s(s).lower() for s in (delta.get("char_pres_remove") or []) if _s(s)]
     mentioned_adds_raw = [_s(s) for s in (delta.get("char_mentioned_add") or []) if _s(s)]
 
-    _ALIASES = {
-        "suzune": "horikita", "kikyo": "kushida", "ken": "sudou",
-        "haruki": "yamauchi", "yosuke": "hirata", "kei": "karuizawa",
-        "rokusuke": "koenji", "kakeru": "ryuen", "honami": "ichinose",
-        "arisu": "sakayanagi", "sae": "chabashira", "kanji": "ike",
-        "saka": "sakayanagi", "hori": "horikita",
-    }
+    # Built from every character file's own canonical_id/aliases frontmatter
+    # (loader.build_identity_table) — the single source of truth for name
+    # resolution, replacing what used to be a hardcoded 14-entry map here.
+    _ALIASES = build_identity_table()["aliases"]
     PLAYER_KEYS = {"ayanokoji", "kiyotaka", "ayanokoji_kiyotaka"}
     known_stems = {p.stem for p in (ROOT / "characters").glob("*.md") if p.stem != "USER"}
 
     def _normalize_add(entry: str) -> str:
         raw_key = entry.split("(")[0].strip().lower().replace(" ", "_")
-        key = _ALIASES.get(raw_key, raw_key)
+        norm = re.sub(r"[^a-z]", "", raw_key)
+        key = _ALIASES.get(norm, raw_key)
         return f"{key} (characters/{key}.md)"
 
     def _valid_add(entry: str) -> bool:
@@ -225,6 +224,13 @@ def apply_delta(delta: dict) -> list[str]:
                 right = "_".join(parts[i:])
                 if left in known_stems and right in known_stems:
                     return False
+        # Predefined roster only: a name that doesn't resolve to an existing
+        # character file is dropped rather than allowed to spin one up.
+        # Dynamic onboarding of genuinely new characters is explicit future
+        # work, not part of this build.
+        if key not in known_stems:
+            print(f"  [roster: unresolved char_pres_add '{entry}' — predefined roster only, dropped]", flush=True)
+            return False
         return True
 
     normalized_adds = [_normalize_add(e) for e in adds_raw]

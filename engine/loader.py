@@ -1,4 +1,5 @@
 """File loading and frontmatter utilities — all I/O relative to project root."""
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -123,6 +124,55 @@ def dump_frontmatter(kv: dict) -> str:
 
 
 # ── Character helpers ──────────────────────────────────────────────────────────
+
+def build_identity_table() -> dict:
+    """Single source of truth for character name resolution.
+
+    Scans characters/*.md frontmatter for canonical_id + aliases + name and
+    returns:
+      aliases:  {normalized_variant: canonical_id} — every way a character can
+                be referred to (canonical_id, file stem, full name, first
+                name, declared aliases), normalized to lowercase-alpha-only.
+      names:    {canonical_id: display_name}
+      variants: {canonical_id: {normalized_variant, ...}} — reverse of
+                aliases, for "does the narrative mention this character under
+                ANY of their names" checks.
+
+    Replaces what used to be three separate partial mechanisms: core.py's
+    KNOWN_CHARS-only first-name map, writer.py's hardcoded 14-entry _ALIASES
+    dict, and the navigator's KNOWN_CHARS-only CHAR_KEY_TABLE. A nickname or
+    any name not equal to a character's canonical first name (e.g.
+    "Suzune-chan") now resolves correctly, since it's read from the
+    character's own declared aliases rather than a hardcoded map.
+    """
+    aliases: dict[str, str] = {}
+    names: dict[str, str] = {}
+    variants: dict[str, set[str]] = {}
+    char_dir = ROOT / "characters"
+    if not char_dir.is_dir():
+        return {"aliases": aliases, "names": names, "variants": variants}
+    for f in sorted(char_dir.glob("*.md")):
+        if f.stem == "USER":
+            continue
+        try:
+            kv, _ = parse_frontmatter(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        canonical = str(kv.get("canonical_id") or f.stem).strip().lower()
+        display_name = kv.get("name") or f.stem.replace("_", " ").title()
+        names[canonical] = display_name
+        keys = {canonical, f.stem.lower(), display_name.lower(), display_name.split()[0].lower()}
+        raw_aliases = kv.get("aliases") or []
+        if isinstance(raw_aliases, str):
+            raw_aliases = [raw_aliases]
+        keys.update(str(a).lower() for a in raw_aliases)
+        normed = {re.sub(r"[^a-z]", "", k) for k in keys}
+        normed.discard("")
+        variants[canonical] = normed
+        for k in normed:
+            aliases[k] = canonical
+    return {"aliases": aliases, "names": names, "variants": variants}
+
 
 def read_header_only(path: str) -> str:
     """Frontmatter + Background + Memory, no Event Log — keeps navigator context small."""

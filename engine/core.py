@@ -4,6 +4,7 @@ import re
 import json
 import sys
 import threading
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -16,7 +17,7 @@ from openai import OpenAI
 from loader import (
     read, read_header_only, parse_frontmatter, dump_frontmatter,
     ensure_character_exists, ensure_record_exists, read_record_header,
-    format_game_timestamp, parse_game_datetime,
+    format_game_timestamp, parse_game_datetime, build_identity_table,
 )
 from narrator import narrate
 from extractor import navigate, extract
@@ -42,6 +43,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "Cold and formal; her perfectionism masks a deep, unacknowledged loneliness. "
             "Considers Ayanokoji an anomaly she cannot categorise and refuses to admit she relies on him."
         ),
+        "aliases": ["Suzune", "Horikita-san"],
     },
     "kushida": {
         "name": "Kikyo Kushida",
@@ -51,6 +53,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "She maintains friendships as social currency. Her dark side is her most jealously guarded secret. "
             "Possesses exceptional social intelligence and can read any room instantly."
         ),
+        "aliases": ["Kikyo", "Kushida-san"],
     },
     "sudou": {
         "name": "Ken Sudou",
@@ -60,6 +63,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "Academically weak but fiercely loyal once trust is earned. "
             "His raw physical potential is one of Class D's few genuine assets."
         ),
+        "aliases": ["Ken", "Sudou-kun"],
     },
     "yamauchi": {
         "name": "Haruki Yamauchi",
@@ -69,6 +73,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "Prone to boasting and taking credit he hasn't earned. "
             "One of the least strategically aware members of Class D; a liability in high-stakes situations."
         ),
+        "aliases": ["Haruki"],
     },
     "ike": {
         "name": "Kanji Ike",
@@ -78,6 +83,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "Good-natured and straightforward; means well but contributes little to class strategy. "
             "Has a notable crush on Kushida."
         ),
+        "aliases": ["Kanji"],
     },
     "hirata": {
         "name": "Yosuke Hirata",
@@ -87,6 +93,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "In a relationship with Karuizawa Kei, though the dynamic is more complicated than it appears. "
             "His idealism is occasionally a strategic weakness."
         ),
+        "aliases": ["Yosuke"],
     },
     "karuizawa": {
         "name": "Kei Karuizawa",
@@ -96,6 +103,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "That secret is a precise lever. Outwardly confident and image-obsessed; inwardly fragile. "
             "Far more perceptive than she lets on."
         ),
+        "aliases": ["Kei", "Kei-chan"],
     },
     "koenji": {
         "name": "Rokusuke Koenji",
@@ -105,6 +113,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "Cannot be leveraged, bribed, or manipulated by anyone. "
             "An absolute wildcard whose true ceiling remains untested."
         ),
+        "aliases": ["Rokusuke"],
     },
     "ryuen": {
         "name": "Kakeru Ryuen",
@@ -114,6 +123,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "Has correctly deduced that Class D harbours a hidden schemer and intends to expose them. "
             "Respects only power and has contempt for sentiment."
         ),
+        "aliases": ["Kakeru"],
     },
     "ichinose": {
         "name": "Honami Ichinose",
@@ -123,6 +133,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "Conceals a significant personal secret that could devastate her standing. "
             "Authentically kind in a way that is almost unique at this school."
         ),
+        "aliases": ["Honami"],
     },
     "sakayanagi": {
         "name": "Arisu Sakayanagi",
@@ -132,6 +143,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "Treats the school's social game as entertainment. Has taken a specific predatory interest in Ayanokoji. "
             "Every move she makes is several steps ahead of what is visible."
         ),
+        "aliases": ["Arisu"],
     },
     "chabashira": {
         "name": "Sae Chabashira",
@@ -141,6 +153,7 @@ KNOWN_CHARS: dict[str, dict] = {
             "Her own history at ANHS as a student is entangled with Class D's fate in ways she hasn't disclosed. "
             "Holds leverage over Ayanokoji and will use it."
         ),
+        "aliases": ["Sae", "Chabashira-sensei"],
     },
 }
 
@@ -282,18 +295,19 @@ def _build_client(key_var: str, url_var: str) -> FallbackClient:
     return FallbackClient(primary, _build_fallback_chain())
 
 
-def _build_char_key_table() -> str:
-    """Canonical surname-key → full name table for extractor/navigator prompts."""
+def _build_char_key_table(names: dict[str, str]) -> str:
+    """Canonical surname-key → full name table for extractor/navigator prompts.
+
+    Built from build_identity_table()'s `names` map (every character file on
+    disk), not just the hardcoded KNOWN_CHARS — so a grandfathered character
+    created before KNOWN_CHARS existed (e.g. tanaka) still gets a correct key.
+    """
     lines = ["CANONICAL CHARACTER KEYS (use ONLY these stems for char_pres_add):"]
-    for stem, data in KNOWN_CHARS.items():
-        name = data["name"]
+    for stem, name in sorted(names.items()):
         first = name.split()[0]
         lines.append(f"  {stem} → {name}  (first name: {first})")
     lines.append("  (For any character NOT in this list, use their real surname in lowercase.)")
     return "\n".join(lines)
-
-
-CHAR_KEY_TABLE = _build_char_key_table()
 
 
 def _build_canon_block() -> str:
@@ -389,29 +403,25 @@ def _safe_extra_paths(paths, exclude: set[str]) -> list[str]:
     return out
 
 
-# First-name ↔ surname-stem maps derived from canonical roster — lets the arrival
-# guard match a character whether the narrative names them by first or last name.
-_FIRST_TO_STEM = {d["name"].split()[0].lower(): stem for stem, d in KNOWN_CHARS.items()}
-_STEM_TO_FIRST = {stem: d["name"].split()[0].lower() for stem, d in KNOWN_CHARS.items()}
-
-
-def _verify_arrivals_in_narrative(delta: dict, narrative: str) -> dict:
+def _verify_arrivals_in_narrative(
+    delta: dict, narrative: str, alias_table: dict[str, str], variant_table: dict[str, set[str]]
+) -> dict:
     """Drop char_pres_add / char_mentioned_add entries the narrative never names.
 
     The extractor (esp. cheap models) hallucinates characters "entering" the scene
     who were never written in. A character cannot physically arrive — or be
-    substantively discussed — if the narrator's text doesn't mention them. We gate
-    both lists on the character's stem OR canonical first name appearing as a word
-    in the narrative, so phantoms never reach Char_Pres.md.
+    substantively discussed — if the narrator's text doesn't mention them under
+    ANY of their known names/aliases (build_identity_table — canonical_id, file
+    stem, full name, first name, and every declared alias), so phantoms never
+    reach Char_Pres.md and a nickname doesn't get mistaken for an unseen name.
     """
     words = {w.lower() for w in re.findall(r'\b\w+\b', narrative or "")}
 
     def _named(entry: str) -> bool:
-        key = entry.split("(")[0].strip().lower().replace(" ", "_")
-        stem = key if key in KNOWN_CHARS else _FIRST_TO_STEM.get(key, key)
-        tokens = {key, stem}
-        if stem in _STEM_TO_FIRST:
-            tokens.add(_STEM_TO_FIRST[stem])
+        raw_key = entry.split("(")[0].strip().lower().replace(" ", "_")
+        norm = re.sub(r"[^a-z]", "", raw_key)
+        canonical = alias_table.get(norm, norm)
+        tokens = variant_table.get(canonical, {norm})
         return bool(tokens & words)
 
     for field in ("char_pres_add", "char_mentioned_add"):
@@ -543,7 +553,41 @@ class Engine:
         # compression). Reset at the start of each turn, folded into the meter.
         self._extra_tokens: dict = {"in": 0, "out": 0}
         self._seed_known_characters()
+        self._refresh_identity_table()
         self._build_vector_index()
+
+    def _refresh_identity_table(self) -> None:
+        """(Re)build the character-identity resolution table from every
+        character file's frontmatter (canonical_id, aliases, name). Called at
+        startup and after full_reset() so freshly seeded/edited identity
+        fields are always reflected — single source of truth for name
+        resolution across the navigator's CHAR_KEY_TABLE, the arrival guard,
+        and (in writer.py) char_pres_add validation.
+        """
+        identity = build_identity_table()
+        self._alias_table = identity["aliases"]
+        self._variant_table = identity["variants"]
+        self.char_key_table = _build_char_key_table(identity["names"])
+
+    def _resolve_roster(self, paths: list[str]) -> list[str]:
+        """Predefined-roster gate: only create a character stub for a path
+        whose file already exists or whose stem is part of the pre-seeded
+        KNOWN_CHARS roster. A name that resolves to neither is logged as an
+        unresolved mention and dropped instead of silently spinning up a new
+        character file — dynamic onboarding of genuinely new characters is
+        explicit future work, not part of this build. (writer.py's
+        char_pres_add validation is the primary gate for NEW adds; this is a
+        defensive second check for whatever Char_Pres.md already contains.)
+        """
+        kept = []
+        for p in paths:
+            stem = Path(p).stem
+            if (ROOT / p).exists() or stem in KNOWN_CHARS:
+                ensure_character_exists(p)
+                kept.append(p)
+            else:
+                print(f"  [roster: unresolved mention '{p}' — predefined roster only, no file created]", flush=True)
+        return kept
 
     def _track_extra(self, response) -> None:
         """Accumulate token usage from an auxiliary extractor call into this turn."""
@@ -573,10 +617,8 @@ class Engine:
         char_paths = parse_char_pres(char_pres_content)
         mentioned_paths = parse_mentioned_chars(char_pres_content)
 
-        for p in char_paths:
-            ensure_character_exists(p)
-        for p in mentioned_paths:
-            ensure_character_exists(p)
+        char_paths = self._resolve_roster(char_paths)
+        mentioned_paths = self._resolve_roster(mentioned_paths)
 
         present_set = set(char_paths)
         mentioned_set = set(mentioned_paths)
@@ -627,7 +669,7 @@ class Engine:
                 absent_headers=navigator_absent,
                 record_headers=record_headers,
                 user_message=user_input,
-                char_key_table=CHAR_KEY_TABLE,
+                char_key_table=self.char_key_table,
             )
             ext_tokens["in"] += tok1["in"]; ext_tokens["out"] += tok1["out"]
         except Exception as e:
@@ -692,12 +734,12 @@ class Engine:
                 narrative=narrative,
                 scene=scene,
                 char_pres=char_pres_content,
-                char_key_table=CHAR_KEY_TABLE,
+                char_key_table=self.char_key_table,
             )
             ext_tokens["in"] += tok3["in"]; ext_tokens["out"] += tok3["out"]
             if delta:
                 # Strip hallucinated arrivals/mentions the narrative never names.
-                delta = _verify_arrivals_in_narrative(delta, narrative)
+                delta = _verify_arrivals_in_narrative(delta, narrative, self._alias_table, self._variant_table)
                 pre_delta_paths = set(parse_char_pres(char_pres_content))
                 file_changes = apply_delta(delta)
                 for p in parse_char_pres(read("Char_Pres.md")):
@@ -860,7 +902,8 @@ class Engine:
         return body
 
     def _seed_known_characters(self) -> None:
-        """Ensure all KNOWN_CHARS have correct names and canonical bios.
+        """Ensure all KNOWN_CHARS have correct names, canonical bios, and a
+        stable identity (id/canonical_id/aliases).
 
         Only writes to disk when something is actually missing or wrong — so
         manual bio edits and uvicorn --reload restarts don't clobber the files.
@@ -870,13 +913,19 @@ class Engine:
             path.parent.mkdir(parents=True, exist_ok=True)
             name = data["name"]
             bio = data["bio"]
+            aliases = data.get("aliases", [])
             if path.exists():
                 kv, body = parse_frontmatter(path.read_text(encoding="utf-8"))
                 name_ok = kv.get("name") == name
                 has_bio = "# Background" in body and "No information recorded yet" not in body
-                if name_ok and has_bio:
+                identity_ok = kv.get("canonical_id") == stem and isinstance(kv.get("aliases"), list) and kv.get("id")
+                if name_ok and has_bio and identity_ok:
                     continue  # nothing to do — don't touch the file
                 kv["name"] = name
+                kv.setdefault("id", str(uuid.uuid4()))
+                kv["canonical_id"] = stem
+                if not isinstance(kv.get("aliases"), list) or not kv["aliases"]:
+                    kv["aliases"] = aliases
                 if not has_bio:
                     body = self._strip_bio_sections(body).strip()
                     path.write_text(
@@ -884,14 +933,16 @@ class Engine:
                         encoding="utf-8",
                     )
                 else:
-                    # Name was wrong but bio is fine — minimal write
+                    # Name/identity was wrong but bio is fine — minimal write
                     path.write_text(
                         dump_frontmatter(kv) + "\n\n" + body.strip() + "\n",
                         encoding="utf-8",
                     )
             else:
+                alias_literal = "[" + ", ".join(aliases) + "]"
                 path.write_text(
-                    f"---\nname: {name}\ntrust: 50\n---\n\n"
+                    f"---\nname: {name}\nid: {uuid.uuid4()}\ncanonical_id: {stem}\n"
+                    f"aliases: {alias_literal}\ntrust: 50\n---\n\n"
                     f"# Background\n{bio}\n\n"
                     "# Event Log\n",
                     encoding="utf-8",
@@ -1072,5 +1123,6 @@ class Engine:
 
         # Re-seed canonical bios so corrupt backgrounds don't survive a reset
         self._seed_known_characters()
+        self._refresh_identity_table()
         # Rebuild vector index so absent-char retrieval reflects reset state
         self._build_vector_index()
