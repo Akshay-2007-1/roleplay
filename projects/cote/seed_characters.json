@@ -1,0 +1,91 @@
+{
+  "horikita": {
+    "name": "Suzune Horikita",
+    "bio": "Class D student, daughter of the legendary ANHS student council president Manabu Horikita. Highly intelligent but rigidly refuses cooperation, believing Class A must be reached through personal merit alone. Cold and formal; her perfectionism masks a deep, unacknowledged loneliness. Considers Ayanokoji an anomaly she cannot categorise and refuses to admit she relies on him.",
+    "aliases": [
+      "Suzune",
+      "Horikita-san"
+    ]
+  },
+  "kushida": {
+    "name": "Kikyo Kushida",
+    "bio": "Class D student with a flawless public persona — cheerful, kind, and adored by everyone. Her true self is the precise opposite: calculating, manipulative, and driven by a pathological need to destroy Horikita. She maintains friendships as social currency. Her dark side is her most jealously guarded secret. Possesses exceptional social intelligence and can read any room instantly.",
+    "aliases": [
+      "Kikyo",
+      "Kushida-san"
+    ]
+  },
+  "sudou": {
+    "name": "Ken Sudou",
+    "bio": "Class D student with elite athletic ability, particularly basketball. Impulsive and hot-headed; his temper has already put him in serious disciplinary jeopardy. Academically weak but fiercely loyal once trust is earned. His raw physical potential is one of Class D's few genuine assets.",
+    "aliases": [
+      "Ken",
+      "Sudou-kun"
+    ]
+  },
+  "yamauchi": {
+    "name": "Haruki Yamauchi",
+    "bio": "Class D student, below average academically and easily led by social pressure. Obsessed with status and popular girls, especially Kushida. Prone to boasting and taking credit he hasn't earned. One of the least strategically aware members of Class D; a liability in high-stakes situations.",
+    "aliases": [
+      "Haruki"
+    ]
+  },
+  "ike": {
+    "name": "Kanji Ike",
+    "bio": "Class D student, close friends with Sudou and Yamauchi. Academically weak and easily distracted, particularly by romantic interests. Good-natured and straightforward; means well but contributes little to class strategy. Has a notable crush on Kushida.",
+    "aliases": [
+      "Kanji"
+    ]
+  },
+  "hirata": {
+    "name": "Yosuke Hirata",
+    "bio": "Class D student and informal class mediator, widely trusted and respected. Handsome and genuinely kind; believes in fairness and group cohesion. In a relationship with Karuizawa Kei, though the dynamic is more complicated than it appears. His idealism is occasionally a strategic weakness.",
+    "aliases": [
+      "Yosuke"
+    ]
+  },
+  "karuizawa": {
+    "name": "Kei Karuizawa",
+    "bio": "Class D student, queen of the girls' social hierarchy and Hirata's girlfriend. Her dominant social position conceals a history of severe bullying victimisation she is desperate to keep hidden. That secret is a precise lever. Outwardly confident and image-obsessed; inwardly fragile. Far more perceptive than she lets on.",
+    "aliases": [
+      "Kei",
+      "Kei-chan"
+    ]
+  },
+  "koenji": {
+    "name": "Rokusuke Koenji",
+    "bio": "Class D student of extraordinary — possibly genius-level — ability across every domain. Utterly narcissistic; participates only when it amuses him personally. Cannot be leveraged, bribed, or manipulated by anyone. An absolute wildcard whose true ceiling remains untested.",
+    "aliases": [
+      "Rokusuke"
+    ]
+  },
+  "ryuen": {
+    "name": "Kakeru Ryuen",
+    "bio": "Class C leader, ruling his class through calculated intimidation and fear. Highly intelligent and ruthless; treats every interaction as a power transaction. Has correctly deduced that Class D harbours a hidden schemer and intends to expose them. Respects only power and has contempt for sentiment.",
+    "aliases": [
+      "Kakeru"
+    ]
+  },
+  "ichinose": {
+    "name": "Honami Ichinose",
+    "bio": "Class B leader, widely regarded as the most naturally gifted people-reader in the first year. Leads through genuine warmth and trust rather than fear or leverage. Conceals a significant personal secret that could devastate her standing. Authentically kind in a way that is almost unique at this school.",
+    "aliases": [
+      "Honami"
+    ]
+  },
+  "sakayanagi": {
+    "name": "Arisu Sakayanagi",
+    "bio": "Class A de facto leader, daughter of ANHS chairman Atsuomi Sakayanagi. Physically frail due to a heart condition; intellectually, the most dangerous mind in the year. Treats the school's social game as entertainment. Has taken a specific predatory interest in Ayanokoji. Every move she makes is several steps ahead of what is visible.",
+    "aliases": [
+      "Arisu"
+    ]
+  },
+  "chabashira": {
+    "name": "Sae Chabashira",
+    "bio": "Class D homeroom teacher and P.E. instructor. Presents the class point system without sympathy or encouragement. Her own history at ANHS as a student is entangled with Class D's fate in ways she hasn't disclosed. Holds leverage over Ayanokoji and will use it.",
+    "aliases": [
+      "Sae",
+      "Chabashira-sensei"
+    ]
+  }
+}

@@ -7,8 +7,7 @@ from loader import (
     parse_game_datetime, format_game_datetime, format_game_timestamp, advance_game_datetime,
     build_identity_table,
 )
-
-ROOT = Path(__file__).parent.parent
+from paths import get_root
 
 # Cheap extractor models routinely emit explicit JSON null for "unchanged"
 # optional fields. `.get(key, "")` returns that None (the key exists), so a bare
@@ -136,7 +135,7 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
     old_location: str | None = None
     game_dt = None
     try:
-        old_kv, _ = parse_frontmatter(_read(ROOT / "SCENE.md"))
+        old_kv, _ = parse_frontmatter(_read(get_root() / "SCENE.md"))
         old_location = old_kv.get("location")
         game_dt = parse_game_datetime(old_kv.get("game_datetime"))
     except Exception:
@@ -147,7 +146,7 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
     # Keys of characters physically present — used to gate trust changes
     present_char_keys: set[str] = set()
     try:
-        cp_lines, _ = _parse_char_pres_sections(_read(ROOT / "Char_Pres.md"))
+        cp_lines, _ = _parse_char_pres_sections(_read(get_root() / "Char_Pres.md"))
         for l in cp_lines:
             key = l.split("(")[0].strip().lstrip("- ").lower()
             if key:
@@ -164,7 +163,7 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
     needs_scene_write = bool(scene_delta) or time_advanced
 
     if needs_scene_write:
-        path = ROOT / "SCENE.md"
+        path = get_root() / "SCENE.md"
         kv, body = parse_frontmatter(_read(path))
         if "location" in scene_delta:
             loc = _clean_scene_field(scene_delta["location"])
@@ -190,7 +189,7 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
 
     # ── Character files ────────────────────────────────────────────────────────
     for char_key, char_delta in (delta.get("characters") or {}).items():
-        path = ROOT / "characters" / f"{char_key}.md"
+        path = get_root() / "characters" / f"{char_key}.md"
         if not path.exists():
             continue
         kv, body = parse_frontmatter(_read(path))
@@ -248,7 +247,7 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
     # ── Imp_dates.md ───────────────────────────────────────────────────────────
     entry = (delta.get("imp_dates_entry") or "").strip()
     if entry:
-        path = ROOT / "Imp_dates.md"
+        path = get_root() / "Imp_dates.md"
         _write(path, _read(path).rstrip() + f"\n- {entry}\n")
         changed.append("Imp_dates.md")
 
@@ -262,7 +261,7 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
     # resolution, replacing what used to be a hardcoded 14-entry map here.
     _ALIASES = build_identity_table()["aliases"]
     PLAYER_KEYS = {"ayanokoji", "kiyotaka", "ayanokoji_kiyotaka"}
-    known_stems = {p.stem for p in (ROOT / "characters").glob("*.md") if p.stem != "USER"}
+    known_stems = {p.stem for p in (get_root() / "characters").glob("*.md") if p.stem != "USER"}
 
     def _normalize_add(entry: str) -> str:
         raw_key = entry.split("(")[0].strip().lower().replace(" ", "_")
@@ -297,7 +296,7 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
     normalized_mentioned_adds = [_normalize_add(e) for e in mentioned_adds_raw]
 
     # Always rewrite Char_Pres.md: reset Mentioned to this turn's output only (prevents accumulation)
-    path = ROOT / "Char_Pres.md"
+    path = get_root() / "Char_Pres.md"
     present_lines, _ = _parse_char_pres_sections(_read(path))  # discard old mentioned_lines
 
     # Apply present removes
@@ -334,7 +333,7 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
     for char_key, rec_delta in (delta.get("records") or {}).items():
         rec_path = f"records/bank/{char_key}.md"
         ensure_record_exists(rec_path)
-        path = ROOT / rec_path
+        path = get_root() / rec_path
         kv, body = parse_frontmatter(_read(path))
 
         cd = _int(rec_delta.get("cash_delta"))

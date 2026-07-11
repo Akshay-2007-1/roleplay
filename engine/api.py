@@ -11,13 +11,16 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-from core import Engine
+import os
+
+from core import Engine, dialogue_log_path
 from loader import read
+from paths import list_projects
 
 STATIC_DIR = Path(__file__).parent.parent / "static"
 
 app = FastAPI(title="MASM")
-engine = Engine()
+engine = Engine(project=os.getenv("MASM_PROJECT", "cote"))
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
@@ -79,9 +82,9 @@ async def session_info():
 
 @app.post("/session/reset")
 async def reset_session():
-    from core import DIALOGUE_LOG
-    if DIALOGUE_LOG.exists():
-        DIALOGUE_LOG.unlink()
+    dlog = dialogue_log_path()
+    if dlog.exists():
+        dlog.unlink()
     engine.full_log = []
     engine.recent_turns = []
     engine.reset_session_meter()

@@ -7,7 +7,8 @@ falls back to the existing name-stem matching strategy.
 """
 from __future__ import annotations
 import hashlib
-from pathlib import Path
+
+from paths import get_root
 
 try:
     import chromadb
@@ -16,15 +17,17 @@ try:
 except ImportError:
     _AVAILABLE = False
 
-ROOT = Path(__file__).parent.parent
-_DB_PATH = ROOT / ".chroma_db"
 _COLLECTION = "char_headers"
 _TOP_K = 6  # max absent chars injected into narrator per turn
 
 
 class _Store:
     def __init__(self) -> None:
-        client = chromadb.PersistentClient(path=str(_DB_PATH))
+        # .chroma_db lives inside the active project's own directory — each
+        # project gets its own vector index, so two projects can never
+        # collide on the same relative character path (e.g. both having a
+        # characters/luffy.md) hashing to the same doc id in a shared collection.
+        client = chromadb.PersistentClient(path=str(get_root() / ".chroma_db"))
         embed_fn = _ef.SentenceTransformerEmbeddingFunction(
             model_name="BAAI/bge-small-en-v1.5"
         )
@@ -72,6 +75,17 @@ def _get() -> _Store | None:
     except Exception as e:
         print(f"  [vectorstore: init failed — {e}]", flush=True)
     return _store
+
+
+def reset() -> None:
+    """Tear down the lazy chromadb singleton so the next _get() call rebuilds
+    it against whatever project is active at that point. Call this whenever
+    paths.set_project() switches the active project — the old client is
+    still pointed at the previous project's .chroma_db directory otherwise.
+    """
+    global _store, _init_attempted
+    _store = None
+    _init_attempted = False
 
 
 def index_character(path: str, header_text: str) -> None:

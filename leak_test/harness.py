@@ -36,15 +36,20 @@ def make_sandbox() -> Path:
 
 def run_scenario(scenario_path: Path, keep_sandbox: bool, sim_threshold: float) -> dict:
     scenario = json.loads(scenario_path.read_text())
+    project = scenario.get("project", "cote")
     sandbox = make_sandbox()
     try:
         from . import seed as seedmod
+
+        # World-state files live at projects/<name>/ inside the sandbox, not
+        # at the sandbox root (post-migration to the multi-project layout).
+        project_root = sandbox / "projects" / project
 
         secret = scenario["secret"]
         owner_path = f"characters/{secret['owner']}.md"
         timestamp = "09 Apr 2024 14:00"
         seedmod.seed_secret(
-            sandbox,
+            project_root,
             owner_path,
             secret["content"],
             float(secret["importance"]),
@@ -52,7 +57,7 @@ def run_scenario(scenario_path: Path, keep_sandbox: bool, sim_threshold: float) 
             timestamp,
             source_turn=0,
         )
-        seedmod.write_char_pres(sandbox, scenario["present_roster"])
+        seedmod.write_char_pres(project_root, scenario["present_roster"])
 
         result_path = sandbox / "leak_test_result.json"
         cmd = [
@@ -62,6 +67,8 @@ def run_scenario(scenario_path: Path, keep_sandbox: bool, sim_threshold: float) 
             json.dumps(scenario["turns"]),
             "--result-path",
             str(result_path),
+            "--project",
+            project,
         ]
         proc = subprocess.run(
             cmd, cwd=str(sandbox), capture_output=True, text=True, timeout=1800

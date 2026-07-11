@@ -1,7 +1,9 @@
-"""File loading and frontmatter utilities — all I/O relative to project root."""
+"""File loading and frontmatter utilities — all I/O relative to the active project root."""
 import re
 from datetime import datetime, timedelta
 from pathlib import Path
+
+from paths import get_root
 
 # ── In-game datetime helpers ──────────────────────────────────────────────────
 
@@ -33,11 +35,8 @@ def advance_game_datetime(dt: datetime, days: int = 0, hours: int = 0, minutes: 
     """Apply a time delta to the in-game datetime."""
     return dt + timedelta(days=days, hours=hours, minutes=minutes)
 
-ROOT = Path(__file__).parent.parent
-
-
 def read(path: str) -> str:
-    return (ROOT / path).read_text(encoding="utf-8")
+    return (get_root() / path).read_text(encoding="utf-8")
 
 
 # ── Frontmatter helpers (used by loader, writer, core) ────────────────────────
@@ -148,7 +147,7 @@ def build_identity_table() -> dict:
     aliases: dict[str, str] = {}
     names: dict[str, str] = {}
     variants: dict[str, set[str]] = {}
-    char_dir = ROOT / "characters"
+    char_dir = get_root() / "characters"
     if not char_dir.is_dir():
         return {"aliases": aliases, "names": names, "variants": variants}
     for f in sorted(char_dir.glob("*.md")):
@@ -274,7 +273,7 @@ def read_event_log_for_viewer(path: str, viewer_key: str) -> list[dict]:
 
 
 def ensure_character_exists(path: str, name: str | None = None) -> None:
-    full = ROOT / path
+    full = get_root() / path
     if full.exists():
         return
     if name is None:
@@ -292,7 +291,7 @@ def ensure_character_exists(path: str, name: str | None = None) -> None:
 
 def ensure_record_exists(path: str) -> None:
     """Create a precision-ledger record stub if missing."""
-    full = ROOT / path
+    full = get_root() / path
     if full.exists():
         return
     name = full.stem.replace("_", " ").title()

@@ -7,11 +7,12 @@ import threading
 import uuid
 from pathlib import Path
 
-ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 
+from paths import get_root, set_project, REPO_ROOT, current_project, list_projects
+
 from dotenv import load_dotenv
-load_dotenv(ROOT / ".env")
+load_dotenv(REPO_ROOT / ".env")  # shared across all projects, never per-project
 
 from openai import OpenAI
 from loader import (
@@ -26,138 +27,31 @@ from writer import apply_delta
 import vectorstore as _vs
 import retrieval as _retrieval
 
-DIALOGUE_LOG = ROOT / "dialogue_log.jsonl"
 LOG_KEEP = 20
+
+
+def dialogue_log_path() -> Path:
+    return get_root() / "dialogue_log.jsonl"
 
 # Memory compression settings (research-validated: keep 5 recent, compress older)
 _COMPRESS_AFTER = 12   # trigger compression when Event Log exceeds this many bullets
 _COMPRESS_KEEP  = 5    # always keep this many recent events verbatim
 _MEMORY_MAX     = 8    # max bullets in # Memory before trimming oldest entries
 
-# Canonical COTE characters — hardcoded bios so free models can't hallucinate them.
-# Seeded at engine startup; bios survive full_reset.
-KNOWN_CHARS: dict[str, dict] = {
-    "horikita": {
-        "name": "Suzune Horikita",
-        "bio": (
-            "Class D student, daughter of the legendary ANHS student council president Manabu Horikita. "
-            "Highly intelligent but rigidly refuses cooperation, believing Class A must be reached through personal merit alone. "
-            "Cold and formal; her perfectionism masks a deep, unacknowledged loneliness. "
-            "Considers Ayanokoji an anomaly she cannot categorise and refuses to admit she relies on him."
-        ),
-        "aliases": ["Suzune", "Horikita-san"],
-    },
-    "kushida": {
-        "name": "Kikyo Kushida",
-        "bio": (
-            "Class D student with a flawless public persona — cheerful, kind, and adored by everyone. "
-            "Her true self is the precise opposite: calculating, manipulative, and driven by a pathological need to destroy Horikita. "
-            "She maintains friendships as social currency. Her dark side is her most jealously guarded secret. "
-            "Possesses exceptional social intelligence and can read any room instantly."
-        ),
-        "aliases": ["Kikyo", "Kushida-san"],
-    },
-    "sudou": {
-        "name": "Ken Sudou",
-        "bio": (
-            "Class D student with elite athletic ability, particularly basketball. "
-            "Impulsive and hot-headed; his temper has already put him in serious disciplinary jeopardy. "
-            "Academically weak but fiercely loyal once trust is earned. "
-            "His raw physical potential is one of Class D's few genuine assets."
-        ),
-        "aliases": ["Ken", "Sudou-kun"],
-    },
-    "yamauchi": {
-        "name": "Haruki Yamauchi",
-        "bio": (
-            "Class D student, below average academically and easily led by social pressure. "
-            "Obsessed with status and popular girls, especially Kushida. "
-            "Prone to boasting and taking credit he hasn't earned. "
-            "One of the least strategically aware members of Class D; a liability in high-stakes situations."
-        ),
-        "aliases": ["Haruki"],
-    },
-    "ike": {
-        "name": "Kanji Ike",
-        "bio": (
-            "Class D student, close friends with Sudou and Yamauchi. "
-            "Academically weak and easily distracted, particularly by romantic interests. "
-            "Good-natured and straightforward; means well but contributes little to class strategy. "
-            "Has a notable crush on Kushida."
-        ),
-        "aliases": ["Kanji"],
-    },
-    "hirata": {
-        "name": "Yosuke Hirata",
-        "bio": (
-            "Class D student and informal class mediator, widely trusted and respected. "
-            "Handsome and genuinely kind; believes in fairness and group cohesion. "
-            "In a relationship with Karuizawa Kei, though the dynamic is more complicated than it appears. "
-            "His idealism is occasionally a strategic weakness."
-        ),
-        "aliases": ["Yosuke"],
-    },
-    "karuizawa": {
-        "name": "Kei Karuizawa",
-        "bio": (
-            "Class D student, queen of the girls' social hierarchy and Hirata's girlfriend. "
-            "Her dominant social position conceals a history of severe bullying victimisation she is desperate to keep hidden. "
-            "That secret is a precise lever. Outwardly confident and image-obsessed; inwardly fragile. "
-            "Far more perceptive than she lets on."
-        ),
-        "aliases": ["Kei", "Kei-chan"],
-    },
-    "koenji": {
-        "name": "Rokusuke Koenji",
-        "bio": (
-            "Class D student of extraordinary — possibly genius-level — ability across every domain. "
-            "Utterly narcissistic; participates only when it amuses him personally. "
-            "Cannot be leveraged, bribed, or manipulated by anyone. "
-            "An absolute wildcard whose true ceiling remains untested."
-        ),
-        "aliases": ["Rokusuke"],
-    },
-    "ryuen": {
-        "name": "Kakeru Ryuen",
-        "bio": (
-            "Class C leader, ruling his class through calculated intimidation and fear. "
-            "Highly intelligent and ruthless; treats every interaction as a power transaction. "
-            "Has correctly deduced that Class D harbours a hidden schemer and intends to expose them. "
-            "Respects only power and has contempt for sentiment."
-        ),
-        "aliases": ["Kakeru"],
-    },
-    "ichinose": {
-        "name": "Honami Ichinose",
-        "bio": (
-            "Class B leader, widely regarded as the most naturally gifted people-reader in the first year. "
-            "Leads through genuine warmth and trust rather than fear or leverage. "
-            "Conceals a significant personal secret that could devastate her standing. "
-            "Authentically kind in a way that is almost unique at this school."
-        ),
-        "aliases": ["Honami"],
-    },
-    "sakayanagi": {
-        "name": "Arisu Sakayanagi",
-        "bio": (
-            "Class A de facto leader, daughter of ANHS chairman Atsuomi Sakayanagi. "
-            "Physically frail due to a heart condition; intellectually, the most dangerous mind in the year. "
-            "Treats the school's social game as entertainment. Has taken a specific predatory interest in Ayanokoji. "
-            "Every move she makes is several steps ahead of what is visible."
-        ),
-        "aliases": ["Arisu"],
-    },
-    "chabashira": {
-        "name": "Sae Chabashira",
-        "bio": (
-            "Class D homeroom teacher and P.E. instructor. "
-            "Presents the class point system without sympathy or encouragement. "
-            "Her own history at ANHS as a student is entangled with Class D's fate in ways she hasn't disclosed. "
-            "Holds leverage over Ayanokoji and will use it."
-        ),
-        "aliases": ["Sae", "Chabashira-sensei"],
-    },
-}
+# Per-project predetermined character roster + canonical bios, loaded from
+# projects/<name>/seed_characters.json — hardcoded bios so free models can't
+# hallucinate them. Seeded at engine startup; bios survive full_reset. Replaces
+# what used to be a single COTE-only module-level dict; each project supplies
+# its own seed file in the same {stem: {name, bio, aliases}} shape.
+def _load_known_chars() -> dict[str, dict]:
+    seed_path = get_root() / "seed_characters.json"
+    if not seed_path.is_file():
+        return {}
+    try:
+        return json.loads(seed_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
 
 
 # Per-request network limits. A hung connection must not stall a whole turn —
@@ -312,9 +206,9 @@ def _build_char_key_table(names: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
-def _build_canon_block() -> str:
+def _build_canon_block(known_chars: dict[str, dict]) -> str:
     """Immutable canonical bios for all known characters — stable narrator prefix."""
-    return "\n\n".join(f"### {d['name']}\n{d['bio']}" for d in KNOWN_CHARS.values())
+    return "\n\n".join(f"### {d['name']}\n{d['bio']}" for d in known_chars.values())
 
 
 # ── Cost meter ────────────────────────────────────────────────────────────────
@@ -396,7 +290,7 @@ def _safe_extra_paths(paths, exclude: set[str]) -> list[str]:
             continue
         if not p.startswith(_ALLOWED_EXTRA_DIRS):
             continue
-        if not (ROOT / p).is_file():
+        if not (get_root() / p).is_file():
             continue
         seen.add(p)
         out.append(p)
@@ -544,10 +438,11 @@ def _format_present_character(path: str, query: str, now) -> tuple[str, list[str
 
 
 def _load_log() -> list[dict]:
-    if not DIALOGUE_LOG.exists():
+    path = dialogue_log_path()
+    if not path.exists():
         return []
     messages = []
-    for line in DIALOGUE_LOG.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line:
             try:
@@ -558,14 +453,26 @@ def _load_log() -> list[dict]:
 
 
 def _save_log(messages: list[dict]) -> None:
-    DIALOGUE_LOG.write_text(
+    dialogue_log_path().write_text(
         "\n".join(json.dumps(m, ensure_ascii=False) for m in messages[-LOG_KEEP:]) + "\n",
         encoding="utf-8",
     )
 
 
 class Engine:
-    def __init__(self) -> None:
+    def __init__(self, project: str = "cote") -> None:
+        # Activate the project BEFORE any read()/get_root()-dependent call —
+        # everything below resolves paths relative to whichever project is
+        # active. _vs.reset() forces vectorstore's chromadb singleton to
+        # rebuild against this project's own .chroma_db rather than staying
+        # pointed at whatever project was active before (paths.py itself
+        # can't call this directly — importing vectorstore there would be a
+        # circular import, so the caller does both together).
+        set_project(project)
+        _vs.reset()
+        self.project = project
+        self.known_chars: dict[str, dict] = _load_known_chars()
+
         self.narrator_client = _build_client("NARRATOR_API_KEY", "NARRATOR_BASE_URL")
         self.extractor_client = _build_client("EXTRACTOR_API_KEY", "EXTRACTOR_BASE_URL")
         self.narrator_model = os.getenv("NARRATOR_MODEL", "llama-3.3-70b-versatile")
@@ -577,7 +484,7 @@ class Engine:
         # stable prefix past the provider's cache threshold. Set CACHE_CANON_IN_SYSTEM=
         # false to drop it (e.g. on a backend with no prompt caching, to save tokens).
         self.canon_block = (
-            _build_canon_block()
+            _build_canon_block(self.known_chars)
             if os.getenv("CACHE_CANON_IN_SYSTEM", "true").lower() in ("1", "true", "yes")
             else ""
         )
@@ -628,7 +535,7 @@ class Engine:
         kept = []
         for p in paths:
             stem = Path(p).stem
-            if (ROOT / p).exists() or stem in KNOWN_CHARS:
+            if (get_root() / p).exists() or stem in self.known_chars:
                 ensure_character_exists(p)
                 kept.append(p)
             else:
@@ -675,7 +582,7 @@ class Engine:
         mentioned_chars: dict[str, str] = {p: read_header_only(p) for p in mentioned_paths}
 
         absent_headers: dict[str, str] = {}
-        for cf in sorted((ROOT / "characters").glob("*.md")):
+        for cf in sorted((get_root() / "characters").glob("*.md")):
             if cf.stem == "USER":
                 continue
             path_str = f"characters/{cf.name}"
@@ -947,7 +854,7 @@ class Engine:
 
         # Merge cash — only for present characters + "ayanokoji" (player always shown)
         show_keys = set(Path(p).stem for p in char_paths) | {"ayanokoji"}
-        rec_dir = ROOT / "records" / "bank"
+        rec_dir = get_root() / "records" / "bank"
         if rec_dir.exists():
             for rf in sorted(rec_dir.glob("*.md")):
                 if rf.stem not in show_keys:
@@ -988,7 +895,7 @@ class Engine:
     def _enrich_new_character(self, path: str) -> None:
         """Generate COTE biography for a newly created character stub."""
         try:
-            full_path = ROOT / path
+            full_path = get_root() / path
             if not full_path.exists():
                 return
             content = full_path.read_text(encoding="utf-8")
@@ -1043,8 +950,8 @@ class Engine:
         Only writes to disk when something is actually missing or wrong — so
         manual bio edits and uvicorn --reload restarts don't clobber the files.
         """
-        for stem, data in KNOWN_CHARS.items():
-            path = ROOT / "characters" / f"{stem}.md"
+        for stem, data in self.known_chars.items():
+            path = get_root() / "characters" / f"{stem}.md"
             path.parent.mkdir(parents=True, exist_ok=True)
             name = data["name"]
             bio = data["bio"]
@@ -1085,7 +992,7 @@ class Engine:
 
     def _build_vector_index(self) -> None:
         """Index all character headers into the vector store for semantic retrieval."""
-        for cf in (ROOT / "characters").glob("*.md"):
+        for cf in (get_root() / "characters").glob("*.md"):
             if cf.stem == "USER":
                 continue
             path_str = f"characters/{cf.name}"
@@ -1102,7 +1009,7 @@ class Engine:
           # Memory      — compressed summaries with timestamps
           # Event Log   — last _COMPRESS_KEEP verbatim entries
         """
-        path = ROOT / "characters" / f"{char_key}.md"
+        path = get_root() / "characters" / f"{char_key}.md"
         if not path.exists():
             return
         kv, body = parse_frontmatter(path.read_text(encoding="utf-8"))
@@ -1196,15 +1103,16 @@ class Engine:
             self.arc_index = ""
 
         # Clear dialogue log
-        if DIALOGUE_LOG.exists():
-            DIALOGUE_LOG.unlink()
+        dlog = dialogue_log_path()
+        if dlog.exists():
+            dlog.unlink()
         self.full_log = []
         self.recent_turns = []
         self.turn_counter = 0
         self.reset_session_meter()
 
         # Reset SCENE.md frontmatter, keep narrative body
-        scene_path = ROOT / "SCENE.md"
+        scene_path = get_root() / "SCENE.md"
         kv, body = parse_frontmatter(scene_path.read_text(encoding="utf-8"))
         kv["location"] = "First-year corridor, near Class D entrance"
         kv["time"] = "Afternoon, Day 3 of semester"
@@ -1213,7 +1121,7 @@ class Engine:
         scene_path.write_text(dump_frontmatter(kv) + "\n\n" + body.strip() + "\n", encoding="utf-8")
 
         # Reset Char_Pres.md to two-section format with just horikita
-        (ROOT / "Char_Pres.md").write_text(
+        (get_root() / "Char_Pres.md").write_text(
             "# Characters Present in Active Scene\n\n"
             "## Present\n- horikita (characters/horikita.md)\n\n"
             "## Mentioned\n",
@@ -1222,7 +1130,7 @@ class Engine:
 
         # Reset Imp_dates.md to the canonical pre-session timeline — everything
         # after it is session-accumulated and shouldn't survive a full reset.
-        (ROOT / "Imp_dates.md").write_text(
+        (get_root() / "Imp_dates.md").write_text(
             "# Important Dates & Timeline\n\n"
             "- [April 1] Semester start. All first-years assigned to their classes.\n"
             "- [April 3] Bus incident. Ayanokoji chose the seat next to Horikita. She noted the deliberateness.\n"
@@ -1232,7 +1140,7 @@ class Engine:
         )
 
         # Reset ALL character files: trust → {user: 50}, strip Event Log + Memory; keep # Background
-        for cf in (ROOT / "characters").glob("*.md"):
+        for cf in (get_root() / "characters").glob("*.md"):
             if cf.stem == "USER":
                 continue
             try:
@@ -1254,8 +1162,8 @@ class Engine:
                 pass
 
         # Reset records: keep known keys at ¥100 000 with empty body; delete garbage
-        known_record_keys = set(KNOWN_CHARS.keys()) | {"ayanokoji"}
-        rec_dir = ROOT / "records" / "bank"
+        known_record_keys = set(self.known_chars.keys()) | {"ayanokoji"}
+        rec_dir = get_root() / "records" / "bank"
         if rec_dir.exists():
             for rf in rec_dir.glob("*.md"):
                 if rf.stem in known_record_keys:

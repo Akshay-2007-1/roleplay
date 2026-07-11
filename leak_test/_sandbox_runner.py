@@ -22,10 +22,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--turns-json", required=True)
     ap.add_argument("--result-path", required=True)
+    ap.add_argument("--project", default="cote")
     args = ap.parse_args()
 
     turns = json.loads(args.turns_json)
-    engine = Engine()
+    engine = Engine(project=args.project)
 
     records = []
     for i, turn_text in enumerate(turns):
