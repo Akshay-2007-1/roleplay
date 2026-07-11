@@ -175,6 +175,7 @@ def extract(
     char_pres: str,
     char_key_table: str = "",
     character_memories: dict[str, list[str]] | None = None,
+    user_input: str = "",
 ) -> dict:
     """Pass 3: Extract state delta from narrative response."""
     system = (
@@ -236,8 +237,14 @@ def extract(
         "  Read current game_datetime from SCENE.md frontmatter (YYYY-MM-DD HH:MM).\n"
         "  Default: {days:0, hours:0, minutes:15} for brief conversation.\n"
         "  Brief chat=15min. Study session=60-90min. Sleep=7-8h. Explicit skip must match exactly.\n"
+        "  IMPORTANT: check the PLAYER'S OWN MESSAGE (given below as 'Player input'), not just the "
+        "narrative, for an explicit time-skip instruction — e.g. 'time passes', 'let's skip ahead', "
+        "'the next morning', 'a few hours later'. The player may signal a skip that the narrative "
+        "text doesn't restate outright; honor it silently in time_advance regardless.\n"
         "  'Next morning' when current time>20:00: calculate hours to reach 08:00 next day.\n"
-        "  Always output all three keys. OMIT time_advance if you cannot determine it.\n"
+        "  Always output all three keys — do not omit time_advance; if truly undeterminable, output "
+        "the {days:0,hours:0,minutes:15} default rather than omitting the field, so time always "
+        "moves forward at least a little every turn.\n"
         "- scene.location: a SHORT place name ONLY (e.g. 'Rooftop', 'Library', 'Class D room'). "
         "Max ~6 words. NO commentary, parentheses, hedging, or explanations. Update it only if "
         "the narrative clearly moved the characters somewhere new; otherwise OMIT this field "
@@ -278,7 +285,8 @@ def extract(
         )
 
     user_content = (
-        f"Narrative:\n{narrative}\n\n"
+        (f"Player input:\n{user_input}\n\n" if user_input else "")
+        + f"Narrative:\n{narrative}\n\n"
         f"Current SCENE.md:\n{scene}\n\n"
         f"Current Char_Pres.md:\n{char_pres}"
         + (f"\n\n{memories_block}" if memories_block else "")

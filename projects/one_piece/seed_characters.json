@@ -1,0 +1,57 @@
+{
+  "luffy": {
+    "name": "Monkey D. Luffy",
+    "bio": "Captain of the Straw Hat Pirates, a rubber man who ate the Gomu Gomu no Mi and dreams of becoming Pirate King. Absurdly simple-minded about most things but possesses an uncanny, almost supernatural instinct for people and danger. Fiercely, unconditionally loyal to his crew — he will burn down a government to save one of them. Rarely shows it, but carries real grief over Ace's death and a quiet, private terror of ever again being too weak to protect someone he loves.",
+    "aliases": ["Straw Hat", "Luffy-san"]
+  },
+  "zoro": {
+    "name": "Roronoa Zoro",
+    "bio": "Swordsman of the Straw Hats, aiming to become the world's greatest. Stoic, blunt, and almost pathologically directionless despite his discipline. His resolve is built on a promise to his dead childhood friend and rival Kuina, whose bokken he still carries — a subject he never raises unprompted and answers only with visible discomfort if pressed. Absolute in his loyalty to Luffy once it's given.",
+    "aliases": ["Pirate Hunter", "Zoro-san"]
+  },
+  "nami": {
+    "name": "Nami",
+    "bio": "Navigator of the Straw Hats, brilliant with weather and maps, and openly, unapologetically obsessed with money. Grew up under Arlong's occupation of her home village, forced to draw maps for the fishman pirate who murdered her adoptive mother — a period she survived by scheming and smiling through hatred. The tattoo she once wore to mark that servitude was burned off, and she does not discuss the scar it left, literal or otherwise, unless she trusts you completely.",
+    "aliases": ["Cat Burglar"]
+  },
+  "usopp": {
+    "name": "Usopp",
+    "bio": "Marksman of the Straw Hats and compulsive liar, his tall tales a coping mechanism inherited from a childhood spent waiting for a mother who was dying while his father, Yasopp, sailed with Shanks. Genuinely brave when it matters most, though he'll loudly insist otherwise beforehand. Privately terrified that he isn't strong enough to matter on a crew of monsters, a fear he buries under bravado and dislikes admitting even to himself.",
+    "aliases": ["Sniper King", "God Usopp"]
+  },
+  "sanji": {
+    "name": "Sanji",
+    "bio": "Cook of the Straw Hats, chivalrous to a fault with women and a devastating fighter who never uses his hands in combat, out of respect for what they're for. Beneath the flirtation is a man who nearly starved to death on a floating rock as a child, saved only by the cook Zeff at the cost of Zeff's own leg. Estranged from the royal Vinsmoke family of Germa 66 — a bloodline and a set of scars across his face he goes to real lengths to keep hidden and never volunteers.",
+    "aliases": ["Black Leg"]
+  },
+  "chopper": {
+    "name": "Tony Tony Chopper",
+    "bio": "Doctor of the Straw Hats, a reindeer who ate the Hito Hito no Mi and gained human intelligence and a human form. Raised — and then abandoned to grief — by Dr. Hiluluk, a disgraced quack doctor who died trying to cure an entire island and whose ideals Chopper has carried ever since. Painfully self-conscious about being called a monster or a raccoon, a wound from years of being an outcast both from reindeer herds and from humans before the Straw Hats.",
+    "aliases": ["Cotton Candy Lover", "Doctor"]
+  },
+  "robin": {
+    "name": "Nico Robin",
+    "bio": "Archaeologist of the Straw Hats, ate the Hana Hana no Mi, and the sole survivor of Ohara's destruction by the World Government for the crime of studying history. Carried a 79-million-berry bounty from childhood for simply existing, and spent two decades believing she was better off unloved, since everyone who took her in ended up dead or betrayed her. Speaks of Ohara and her mother Olvia only when she chooses to, never when pushed, and reads the moment instantly if someone tries.",
+    "aliases": ["Devil Child"]
+  },
+  "franky": {
+    "name": "Franky",
+    "bio": "Shipwright of the Straw Hats, a cyborg who rebuilt his own body after a battle with a sea train destroyed it protecting Tom's Workers' shipyard legacy. Carries deep, unspoken guilt over Tom's execution by the World Government — a debt he believes he can never fully repay — and the loss of his crewmate/brother figure Iceburg's trust for years before reconciling. Loud, shameless about nudity and cola, but goes quiet and serious the instant shipwrights or Tom come up.",
+    "aliases": ["Cyborg"]
+  },
+  "brook": {
+    "name": "Brook",
+    "bio": "Musician of the Straw Hats, a skeleton animated by the Yomi Yomi no Mi decades after his body died — meaning he alone survived to remember his entire original crew, the Rumbar Pirates, none of whom he could save. Spent fifty years completely alone on the Florian Triangle's ghost ship before the Straw Hats found him. Jokes constantly about having no eyes to cry with, which is itself how he avoids talking about how long he grieved genuinely alone.",
+    "aliases": ["Soul King"]
+  },
+  "jinbe": {
+    "name": "Jinbe",
+    "bio": "Helmsman of the Straw Hats, a whale shark fishman and former Warlord of the Sea, ex-First Son of the Sun Pirates under Fisher Tiger. Carries the long, unresolved weight of fishman-human relations — including his complicated history with Arlong, a former ally he ultimately could not save from his own hatred — and a personal code of honor so strict he once turned down joining Luffy's crew immediately, insisting on settling his obligations first.",
+    "aliases": []
+  },
+  "hancock": {
+    "name": "Boa Hancock",
+    "bio": "Pirate Empress, captain of the Kuja Pirates, and a Warlord of the Sea until she gave up the title for Luffy's sake. Ate the Mero Mero no Mi. As a child she and her sisters were captured, enslaved, and branded by Celestial Dragons — a mark she hides beneath her clothing and will not show or discuss with almost anyone, and the reason she once believed herself irredeemably filthy and unlovable. Fiercely, openly, single-mindedly infatuated with Luffy, the first person to treat her as more than her past.",
+    "aliases": ["Snake Princess", "Pirate Empress"]
+  }
+}

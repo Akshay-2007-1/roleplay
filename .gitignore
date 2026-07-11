@@ -5,4 +5,5 @@ __pycache__/
 .DS_Store
 .chroma_db/
 dialogue_log.jsonl
+test_transcript.jsonl
 *.tmp

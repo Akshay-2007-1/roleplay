@@ -5,6 +5,7 @@ import json
 import sys
 import threading
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -459,6 +460,21 @@ def _save_log(messages: list[dict]) -> None:
     )
 
 
+def test_transcript_path() -> Path:
+    return get_root() / "test_transcript.jsonl"
+
+
+def _append_test_transcript(record: dict) -> None:
+    """Separate, per-project, NEVER-trimmed append-only log — purely for later
+    human (or assistant) review of how a testing session went. Distinct from
+    dialogue_log.jsonl, which stays exactly as it was (the engine's rolling
+    LOG_KEEP=20 context window) — this file is never read back by the engine
+    itself and never truncated.
+    """
+    with test_transcript_path().open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
 class Engine:
     def __init__(self, project: str = "cote") -> None:
         # Activate the project BEFORE any read()/get_root()-dependent call —
@@ -505,6 +521,10 @@ class Engine:
         # Monotonic turn counter — Memory Object provenance (source_turn), independent
         # of full_log's LOG_KEEP trimming so it stays accurate across a long session.
         self.turn_counter: int = 0
+        # True for a session started with a hand-picked roster (start_session) —
+        # no character may enter or exit for the rest of that session, regardless
+        # of what Pass 3 infers. False (default/legacy full_reset) behaves as before.
+        self.roster_locked: bool = False
         self._seed_known_characters()
         self._refresh_identity_table()
         self._build_vector_index()
@@ -777,17 +797,28 @@ class Engine:
                 char_pres=char_pres_content,
                 char_key_table=self.char_key_table,
                 character_memories=character_memories,
+                user_input=user_input,
             )
             ext_tokens["in"] += tok3["in"]; ext_tokens["out"] += tok3["out"]
-            if delta:
-                # Strip hallucinated arrivals/mentions the narrative never names.
-                delta = _verify_arrivals_in_narrative(delta, narrative, self._alias_table, self._variant_table)
-                pre_delta_paths = set(parse_char_pres(char_pres_content))
-                file_changes = apply_delta(delta, source_turn=self.turn_counter)
-                for p in parse_char_pres(read("Char_Pres.md")):
-                    ensure_character_exists(p)
-                    if p not in pre_delta_paths:
-                        self._enrich_new_character(p)
+            # Strip hallucinated arrivals/mentions the narrative never names.
+            delta = _verify_arrivals_in_narrative(delta, narrative, self._alias_table, self._variant_table)
+            if self.roster_locked:
+                # Hand-picked roster for this session — no arrivals or departures,
+                # ever, regardless of what Pass 3 infers. char_mentioned_add is
+                # still allowed (off-screen discussion, not physical presence).
+                dropped_add = delta.pop("char_pres_add", None)
+                dropped_remove = delta.pop("char_pres_remove", None)
+                if dropped_add or dropped_remove:
+                    print(f"  [roster locked: dropped add={dropped_add} remove={dropped_remove}]", flush=True)
+            pre_delta_paths = set(parse_char_pres(char_pres_content))
+            # Always apply — even an empty/partial delta — so game_datetime's
+            # guaranteed per-turn floor (writer.py) fires every turn, not just
+            # turns where the extractor found something else noteworthy.
+            file_changes = apply_delta(delta, source_turn=self.turn_counter)
+            for p in parse_char_pres(read("Char_Pres.md")):
+                ensure_character_exists(p)
+                if p not in pre_delta_paths:
+                    self._enrich_new_character(p)
                 # Memory compression + vector index refresh for changed char files
                 for f in file_changes:
                     if f.startswith("characters/") and f.endswith(".md"):
@@ -825,6 +856,20 @@ class Engine:
         _save_log(self.full_log)
 
         segments = parse_segments(narrative, speaker)
+
+        # Separate, never-trimmed record of this turn for later review — see
+        # _append_test_transcript's docstring for why this isn't just reusing
+        # dialogue_log.jsonl.
+        _append_test_transcript({
+            "wall_clock": datetime.now(timezone.utc).isoformat(),
+            "turn": self.turn_counter,
+            "user_input": user_input,
+            "segments": segments,
+            "delta": delta,
+            "file_changes": file_changes,
+            "tokens": tokens,
+        })
+
         return segments, delta, file_changes, tokens
 
     def _session_meter(self) -> dict:
@@ -984,7 +1029,7 @@ class Engine:
                 alias_literal = "[" + ", ".join(aliases) + "]"
                 path.write_text(
                     f"---\nname: {name}\nid: {uuid.uuid4()}\ncanonical_id: {stem}\n"
-                    f"aliases: {alias_literal}\ntrust: 50\n---\n\n"
+                    f"aliases: {alias_literal}\ntrust: {{user: 50}}\n---\n\n"
                     f"# Background\n{bio}\n\n"
                     "# Event Log\n",
                     encoding="utf-8",
@@ -1092,17 +1137,39 @@ class Engine:
         path.write_text(dump_frontmatter(kv) + "\n\n" + new_body.strip() + "\n", encoding="utf-8")
         print(f"  [memory: compressed {len(to_compress)} events for {name} → 1 summary]", flush=True)
 
-    def full_reset(self) -> None:
-        """Reset to day-1 state. Preserves character bios; wipes history, trust, and transactions."""
+    def start_session(
+        self,
+        present_characters: list[str],
+        scene_text: str,
+        location: str,
+        game_datetime: str | None = None,
+        time_label: str | None = None,
+        active_flags: list | None = None,
+        roster_locked: bool = True,
+        imp_dates_intro: tuple[str, ...] = (),
+        extra_record_keys: tuple[str, ...] = (),
+    ) -> None:
+        """Start a new session: hand-picked roster, custom starting scene,
+        history/trust/transactions reset. Generalizes what full_reset() used
+        to do with a single hardcoded COTE day-3/Horikita baseline —
+        present_characters, scene_text, and location are now caller-supplied
+        (the character-picker + custom-scene-text UI flow), not fixed.
 
-        # Reload static files so arc/soul changes made before reset take effect
+        present_characters: canonical_id stems (e.g. ["luffy", "zoro"]) that
+        must already exist among this project's seeded/known characters.
+        scene_text: becomes SCENE.md's `# Context` body verbatim.
+        roster_locked: if True (the default — this is what the character-picker
+        flow is for), self.roster_locked is set so no character can enter or
+        exit for the rest of this session regardless of what Pass 3 infers
+        (see _run_turn's delta handling). Pass False for the legacy
+        "characters can freely come and go" behavior (full_reset's New Game).
+        """
         self.soul = read("SOUL.md")
         try:
             self.arc_index = read("arcs/arc_index.md")
         except FileNotFoundError:
             self.arc_index = ""
 
-        # Clear dialogue log
         dlog = dialogue_log_path()
         if dlog.exists():
             dlog.unlink()
@@ -1110,34 +1177,34 @@ class Engine:
         self.recent_turns = []
         self.turn_counter = 0
         self.reset_session_meter()
+        self.roster_locked = roster_locked
 
-        # Reset SCENE.md frontmatter, keep narrative body
+        # SCENE.md — frontmatter + caller-supplied # Context body
         scene_path = get_root() / "SCENE.md"
-        kv, body = parse_frontmatter(scene_path.read_text(encoding="utf-8"))
-        kv["location"] = "First-year corridor, near Class D entrance"
-        kv["time"] = "Afternoon, Day 3 of semester"
-        kv["game_datetime"] = "2024-04-09 14:00"
-        kv["active_flags"] = []
-        scene_path.write_text(dump_frontmatter(kv) + "\n\n" + body.strip() + "\n", encoding="utf-8")
+        kv, _ = parse_frontmatter(scene_path.read_text(encoding="utf-8"))
+        kv["location"] = location
+        if time_label:
+            kv["time"] = time_label
+        if game_datetime:
+            kv["game_datetime"] = game_datetime
+        kv["active_flags"] = active_flags or []
+        scene_path.write_text(
+            dump_frontmatter(kv) + "\n\n# Context\n" + scene_text.strip() + "\n",
+            encoding="utf-8",
+        )
 
-        # Reset Char_Pres.md to two-section format with just horikita
+        # Char_Pres.md — hand-picked roster, present only, nothing mentioned
+        present_lines = [f"- {stem} (characters/{stem}.md)" for stem in present_characters]
         (get_root() / "Char_Pres.md").write_text(
-            "# Characters Present in Active Scene\n\n"
-            "## Present\n- horikita (characters/horikita.md)\n\n"
-            "## Mentioned\n",
+            "# Characters Present in Active Scene\n\n## Present\n"
+            + "\n".join(present_lines) + "\n\n## Mentioned\n",
             encoding="utf-8",
         )
 
-        # Reset Imp_dates.md to the canonical pre-session timeline — everything
-        # after it is session-accumulated and shouldn't survive a full reset.
-        (get_root() / "Imp_dates.md").write_text(
-            "# Important Dates & Timeline\n\n"
-            "- [April 1] Semester start. All first-years assigned to their classes.\n"
-            "- [April 3] Bus incident. Ayanokoji chose the seat next to Horikita. She noted the deliberateness.\n"
-            "- [April 3] Horikita spoke unprompted to Ayanokoji after school — first peer interaction observed.\n"
-            "- [April 6] Day 3. Present session begins. Corridor outside Class D.\n",
-            encoding="utf-8",
-        )
+        # Imp_dates.md — caller-supplied intro lines, or empty for a fresh project
+        lines = ["# Important Dates & Timeline", ""]
+        lines.extend(f"- {entry}" for entry in imp_dates_intro)
+        (get_root() / "Imp_dates.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
         # Reset ALL character files: trust → {user: 50}, strip Event Log + Memory; keep # Background
         for cf in (get_root() / "characters").glob("*.md"):
@@ -1147,9 +1214,9 @@ class Engine:
                 kv, body = parse_frontmatter(cf.read_text(encoding="utf-8"))
                 kv["trust"] = {"user": 50}
                 # Strip Event Log and Memory sections
-                lines = body.splitlines()
+                body_lines = body.splitlines()
                 out, skip = [], False
-                for line in lines:
+                for line in body_lines:
                     stripped = line.strip()
                     if stripped in ("# Event Log", "# Memory"):
                         skip = True
@@ -1162,7 +1229,7 @@ class Engine:
                 pass
 
         # Reset records: keep known keys at ¥100 000 with empty body; delete garbage
-        known_record_keys = set(self.known_chars.keys()) | {"ayanokoji"}
+        known_record_keys = set(self.known_chars.keys()) | set(extra_record_keys)
         rec_dir = get_root() / "records" / "bank"
         if rec_dir.exists():
             for rf in rec_dir.glob("*.md"):
@@ -1181,3 +1248,38 @@ class Engine:
         self._refresh_identity_table()
         # Rebuild vector index so absent-char retrieval reflects reset state
         self._build_vector_index()
+
+    def full_reset(self) -> None:
+        """Back-compat wrapper: COTE's original day-3/Horikita-only baseline,
+        now expressed as a start_session() call. roster_locked=False preserves
+        the legacy "characters can freely come and go" behavior for this path
+        (the existing New Game button) — only sessions started via the new
+        character-picker flow get roster_locked=True by default.
+
+        Note: this now resets SCENE.md's # Context body to this fixed intro
+        text rather than preserving whatever body happened to be there —
+        consistent with "reset to day 1", but a real behavior change from the
+        old full_reset(), which never touched the body.
+        """
+        self.start_session(
+            present_characters=["horikita"],
+            scene_text=(
+                "The midterm results have not yet arrived. Class D is already fracturing "
+                "along social fault lines — the popular clique versus the loners, the "
+                "ambitious versus the apathetic. The school's point economy is still "
+                "largely a mystery to most students.\n\n"
+                "Horikita has been observed spending lunch alone, reviewing what appears "
+                "to be prior-year exam data. She has spoken to almost no one since the bus."
+            ),
+            location="First-year corridor, near Class D entrance",
+            time_label="Afternoon, Day 3 of semester",
+            game_datetime="2024-04-09 14:00",
+            roster_locked=False,
+            imp_dates_intro=(
+                "[April 1] Semester start. All first-years assigned to their classes.",
+                "[April 3] Bus incident. Ayanokoji chose the seat next to Horikita. She noted the deliberateness.",
+                "[April 3] Horikita spoke unprompted to Ayanokoji after school — first peer interaction observed.",
+                "[April 6] Day 3. Present session begins. Corridor outside Class D.",
+            ),
+            extra_record_keys=("ayanokoji",),
+        )

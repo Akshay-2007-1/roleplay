@@ -155,37 +155,39 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
         pass
 
     # ── SCENE.md ──────────────────────────────────────────────────────────────
+    # game_datetime advances every turn, guaranteed — a "steady increase" even
+    # if the extractor's delta is empty or omits time_advance entirely (its
+    # prompt asks it not to, but this is the code-level floor, not just a
+    # request). {days:0,hours:0,minutes:15} matches the extractor's own
+    # brief-conversation default, so a compliant extractor changes nothing;
+    # this only fills the gap when it doesn't comply.
     scene_delta = delta.get("scene") or {}
-    ta = {}
-    if scene_delta:
-        ta = scene_delta.get("time_advance") or {}
-    time_advanced = isinstance(ta, dict) and (ta.get("days") or ta.get("hours") or ta.get("minutes"))
-    needs_scene_write = bool(scene_delta) or time_advanced
+    ta = scene_delta.get("time_advance") if scene_delta else None
+    if not isinstance(ta, dict) or not (ta.get("days") or ta.get("hours") or ta.get("minutes")):
+        ta = {"days": 0, "hours": 0, "minutes": 15}
 
-    if needs_scene_write:
-        path = get_root() / "SCENE.md"
-        kv, body = parse_frontmatter(_read(path))
-        if "location" in scene_delta:
-            loc = _clean_scene_field(scene_delta["location"])
-            if loc:
-                kv["location"] = loc
-        if "time" in scene_delta:
-            tm = _clean_scene_field(scene_delta["time"])
-            if tm:
-                kv["time"] = tm
-        if "active_flags" in scene_delta and isinstance(scene_delta["active_flags"], list):
-            kv["active_flags"] = scene_delta["active_flags"]
-        if time_advanced:
-            base = game_dt or parse_game_datetime(kv.get("game_datetime"))
-            new_dt = advance_game_datetime(
-                base,
-                days=int(ta.get("days", 0)),
-                hours=int(ta.get("hours", 0)),
-                minutes=int(ta.get("minutes", 0)),
-            )
-            kv["game_datetime"] = format_game_datetime(new_dt)
-        _write(path, dump_frontmatter(kv) + "\n\n" + body + "\n")
-        changed.append("SCENE.md")
+    path = get_root() / "SCENE.md"
+    kv, body = parse_frontmatter(_read(path))
+    if "location" in scene_delta:
+        loc = _clean_scene_field(scene_delta["location"])
+        if loc:
+            kv["location"] = loc
+    if "time" in scene_delta:
+        tm = _clean_scene_field(scene_delta["time"])
+        if tm:
+            kv["time"] = tm
+    if "active_flags" in scene_delta and isinstance(scene_delta["active_flags"], list):
+        kv["active_flags"] = scene_delta["active_flags"]
+    base = game_dt or parse_game_datetime(kv.get("game_datetime"))
+    new_dt = advance_game_datetime(
+        base,
+        days=int(ta.get("days", 0)),
+        hours=int(ta.get("hours", 0)),
+        minutes=int(ta.get("minutes", 0)),
+    )
+    kv["game_datetime"] = format_game_datetime(new_dt)
+    _write(path, dump_frontmatter(kv) + "\n\n" + body + "\n")
+    changed.append("SCENE.md")
 
     # ── Character files ────────────────────────────────────────────────────────
     for char_key, char_delta in (delta.get("characters") or {}).items():

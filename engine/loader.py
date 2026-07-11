@@ -280,7 +280,7 @@ def ensure_character_exists(path: str, name: str | None = None) -> None:
         name = full.stem.replace("_", " ").title()
     full.parent.mkdir(parents=True, exist_ok=True)
     full.write_text(
-        f"---\nname: {name}\ntrust: 50\n---\n"
+        f"---\nname: {name}\ntrust: {{user: 50}}\n---\n"
         "# Biography\nNo information recorded yet.\n\n"
         "# Event Log\n- File auto-created.\n",
         encoding="utf-8",
