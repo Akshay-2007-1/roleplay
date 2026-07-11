@@ -8,3 +8,4 @@ dialogue_log.jsonl
 test_transcript.jsonl
 cost_meter.json
 *.tmp
+frontend/node_modules/
