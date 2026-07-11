@@ -199,6 +199,7 @@ def extract(
         "    }\n"
         "  },\n"
         '  "imp_dates_entry": "timeline string",\n'
+        '  "world_facts_add": [{"content": "...", "importance": 0.7}],\n'
         '  "char_pres_add": ["surname (characters/surname.md)"],\n'
         '  "char_pres_remove": ["char_key"],\n'
         '  "char_mentioned_add": ["surname (characters/surname.md)"],\n'
@@ -232,6 +233,15 @@ def extract(
         "Default \"all\" if omitted. When in doubt between \"all\" and a private/emotional "
         "disclosure, prefer the more restrictive option — this field is what keeps a character's "
         "private information from leaking into other characters' dialogue later.\n"
+        "- world_facts_add: things that are now GLOBALLY true and should be known by EVERYONE "
+        "going forward, regardless of who was present — not any single character's personal "
+        "memory. Use this ONLY for facts no one specifically 'witnesses' because they're true of "
+        "the world/situation itself: a semester/year advancing, a school-wide rule or policy "
+        "change, a public announcement, a status that affects everyone. Do NOT use this for "
+        "anything that belongs in a specific character's own event log (that's what "
+        "new_standalone_event is for) — if you're unsure whether something is personal or global, "
+        "prefer the character-specific event. importance: float 0.0-1.0, same scale as "
+        "event_importance. Omit entirely if nothing globally-true changed this turn.\n"
         "- scene.time: human-readable description e.g. 'Late afternoon, Day 3'.\n"
         "- scene.time_advance: in-story time elapsed during this exchange.\n"
         "  Read current game_datetime from SCENE.md frontmatter (YYYY-MM-DD HH:MM).\n"

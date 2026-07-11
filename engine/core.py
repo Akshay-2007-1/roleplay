@@ -20,13 +20,15 @@ from loader import (
     read, read_header_only, parse_frontmatter, dump_frontmatter,
     ensure_character_exists, ensure_record_exists, read_record_header,
     format_game_timestamp, parse_game_datetime, build_identity_table,
-    read_event_log_partitioned, read_event_log_for_viewer,
+    read_event_log_partitioned, read_event_log_for_viewer, read_world_facts,
+    world_facts_path,
 )
 from narrator import narrate
 from extractor import navigate, extract, verify_narrative
 from writer import apply_delta
 import vectorstore as _vs
 import retrieval as _retrieval
+import prenarration
 
 LOG_KEEP = 20
 
@@ -34,10 +36,6 @@ LOG_KEEP = 20
 def dialogue_log_path() -> Path:
     return get_root() / "dialogue_log.jsonl"
 
-# Memory compression settings (research-validated: keep 5 recent, compress older)
-_COMPRESS_AFTER = 12   # trigger compression when Event Log exceeds this many bullets
-_COMPRESS_KEEP  = 5    # always keep this many recent events verbatim
-_MEMORY_MAX     = 8    # max bullets in # Memory before trimming oldest entries
 
 # Per-project predetermined character roster + canonical bios, loaded from
 # projects/<name>/seed_characters.json — hardcoded bios so free models can't
@@ -208,8 +206,19 @@ def _build_char_key_table(names: dict[str, str]) -> str:
 
 
 def _build_canon_block(known_chars: dict[str, dict]) -> str:
-    """Immutable canonical bios for all known characters — stable narrator prefix."""
-    return "\n\n".join(f"### {d['name']}\n{d['bio']}" for d in known_chars.values())
+    """Immutable canonical bios + voice/behavior notes for all known
+    characters — stable narrator prefix (cached). `voice` is optional per
+    character (a few short speech-style/physical-tell bullets, the same
+    level of detail SOUL.md used to hand-write for exactly one character) —
+    every seeded character can have one, not just a single hardcoded example.
+    """
+    parts = []
+    for d in known_chars.values():
+        block = f"### {d['name']}\n{d['bio']}"
+        if d.get("voice"):
+            block += f"\nVoice: {d['voice']}"
+        parts.append(block)
+    return "\n\n".join(parts)
 
 
 # ── Cost meter ────────────────────────────────────────────────────────────────
@@ -397,11 +406,69 @@ def parse_mentioned_chars(content: str) -> list[str]:
     return paths
 
 
-def _format_present_character(path: str, query: str, now) -> tuple[str, list[str]]:
-    """Build a present character's narrator-context text, partitioned into a
-    [SHARED] Event Log block (vis:all — safe for anyone present to reference)
-    and a [PRIVATE] block (self/restricted — framed with a hard non-disclosure
-    instruction; SOUL.md rule 12 is the corresponding narrator-side rule).
+# Coarse candidate pool size — deliberately wider than the final
+# RETRIEVAL_TOP_K, since the pre-narration LLM pass (prenarration.py) makes
+# the real precision cut on top of this; the embedding filter here only
+# needs to cast a wide enough net that nothing genuinely relevant gets
+# excluded before the LLM even sees it. NOT scientifically tuned — a real
+# recall ceiling exists here (see prenarration.py's module docstring): the
+# LLM pass can only subtract from what this coarse filter already found, it
+# can never surface something excluded here. Widened from an initial 20 to
+# 30 as cheap insurance (short candidate lines, still a fraction of the
+# narrator call's own cost) — raise further if testing shows things getting
+# missed, at the cost of a slightly larger pre-narration call.
+_COARSE_CANDIDATE_K = 30
+
+
+def _strip_bio_sections(body: str) -> str:
+    """Remove # Background and # Biography sections from body text."""
+    for section in ("Background", "Biography"):
+        lines = body.splitlines()
+        out, in_sec = [], False
+        for line in lines:
+            if line.strip() == f"# {section}":
+                in_sec = True
+            elif in_sec and re.match(r'^# [^#]', line):
+                in_sec = False
+            if not in_sec:
+                out.append(line)
+        body = "\n".join(out)
+    return body
+
+
+def _gather_present_character_candidates(
+    path: str, query: str, now, known_chars: dict[str, dict],
+) -> tuple[str, list[dict], list[dict]]:
+    """Coarse-gather a present character's SHARED/PRIVATE Event Log candidates
+    (embedding-filtered, wide net) for the pre-narration relevance pass to
+    make the final cut over. Returns (header_text, shared_candidates,
+    private_candidates) — Memory Object dicts, not yet rendered to text.
+
+    header_text skips the # Background/# Biography bio when this character is
+    already covered by the cached canon block (known_chars) — otherwise that
+    same bio text gets paid for twice every turn: once cheaply via the cached
+    canon block, once at full uncached price here. Characters NOT in
+    known_chars (e.g. a grandfathered character with no canon entry) keep
+    their bio here since it's the only place it exists.
+    """
+    header = read_header_only(path)
+    if Path(path).stem in known_chars:
+        kv, body = parse_frontmatter(header)
+        body = _strip_bio_sections(body).strip()
+        header = dump_frontmatter(kv) + ("\n\n" + body if body else "")
+    shared, private = read_event_log_partitioned(path)
+    shared = _retrieval.score_and_select(shared, query, now, top_k=_COARSE_CANDIDATE_K)
+    private = _retrieval.score_and_select(private, query, now, top_k=_COARSE_CANDIDATE_K)
+    return header, shared, private
+
+
+def _render_present_character(header: str, shared: list[dict], private: list[dict]) -> tuple[str, list[str]]:
+    """Build a present character's narrator-context text from an already-
+    finalized SHARED/PRIVATE selection (post pre-narration pass), partitioned
+    into a [SHARED] Event Log block (vis:all — safe for anyone present to
+    reference) and a [PRIVATE] block (self/restricted — framed with a hard
+    non-disclosure instruction; SOUL.md rule 12 is the corresponding
+    narrator-side rule).
 
     This is the isolation-fix partition: previously every present character's
     FULL file (including private Event Log content) was concatenated into one
@@ -411,18 +478,9 @@ def _format_present_character(path: str, query: str, now) -> tuple[str, list[str
     the prompt; the partition + the verifier (see verify_narrative) are what
     make this a mitigation rather than nothing.
 
-    Each block is trimmed by retrieval.score_and_select (recency + importance
-    + relevance) before formatting — an unbounded Event Log no longer means
-    an unbounded prompt; only the top RETRIEVAL_TOP_K entries per block, by
-    relevance to this turn's input, make it in.
-
     Returns (formatted_text, private_fact_strings) — the fact strings feed
     the verifier so it knows what NOT to expect from non-owner segments.
     """
-    header = read_header_only(path)
-    shared, private = read_event_log_partitioned(path)
-    shared = _retrieval.score_and_select(shared, query, now)
-    private = _retrieval.score_and_select(private, query, now)
     parts = [header]
     if shared:
         shared_text = "\n".join(f"- {m['content']}" for m in shared)
@@ -667,12 +725,45 @@ class Engine:
             except (FileNotFoundError, OSError):
                 pass
 
+        # World Canon Facts — globally known, not scoped to any one character
+        # (e.g. "the semester has advanced to Year 2"). Always included in
+        # full, never retrieval-trimmed/pre-narration-filtered; expected to
+        # stay small/foundational.
+        world_facts = read_world_facts()
+
+        # ── Pass 1.5: Pre-narration relevance pass ──────────────────────────
+        # Plain cosine similarity (retrieval.py) is a wide, cheap net — good
+        # for a coarse cut, known-weak as the FINAL relevance judgment (same
+        # lesson learned building the leak-test harness's detector). One LLM
+        # call, narrator-tier, across all present characters' coarse
+        # candidates at once (not one call per character) to bound cost.
+        headers: dict[str, str] = {}
+        candidates_by_owner: dict[str, dict[str, list[dict]]] = {}
+        for p in char_paths:
+            header, shared_c, private_c = _gather_present_character_candidates(p, user_input, game_now, self.known_chars)
+            headers[p] = header
+            candidates_by_owner[Path(p).stem] = {"shared": shared_c, "private": private_c}
+
+        selected_ids, tokpn = prenarration.select_relevant_memories(
+            self.narrator_client, self.narrator_model, user_input, candidates_by_owner, world_facts,
+        )
+        nar_tokens["in"] += tokpn["in"]; nar_tokens["out"] += tokpn["out"]
+
         present_chars: dict[str, str] = {}
         private_by_owner: dict[str, list[str]] = {}
         for p in char_paths:
-            formatted, private_facts = _format_present_character(p, user_input, game_now)
+            stem = Path(p).stem
+            buckets = candidates_by_owner[stem]
+            if selected_ids is None:
+                # Pass failed — fall back to the coarse embedding-filtered set
+                # as-is rather than dropping everything.
+                shared_final, private_final = buckets["shared"], buckets["private"]
+            else:
+                shared_final = [m for m in buckets["shared"] if m["id"] in selected_ids]
+                private_final = [m for m in buckets["private"] if m["id"] in selected_ids]
+            formatted, private_facts = _render_present_character(headers[p], shared_final, private_final)
             present_chars[p] = formatted
-            private_by_owner[Path(p).stem] = private_facts
+            private_by_owner[stem] = private_facts
 
         # ── Pass 2: Narrate ────────────────────────────────────────────────
         narrative, tok2 = narrate(
@@ -687,6 +778,7 @@ class Engine:
             recent_turns=self.recent_turns,
             canon=self.canon_block,
             cache=self.cache_enabled,
+            world_facts=world_facts,
         )
         nar_tokens["in"] += tok2["in"]; nar_tokens["out"] += tok2["out"]
 
@@ -728,6 +820,7 @@ class Engine:
                 mentioned_chars=mentioned_chars, user_message=user_input,
                 recent_turns=self.recent_turns, canon=self.canon_block,
                 cache=self.cache_enabled, regeneration_note=note,
+                world_facts=world_facts,
             )
             nar_tokens["in"] += tok2b["in"]; nar_tokens["out"] += tok2b["out"]
             try:
@@ -821,11 +914,12 @@ class Engine:
                 ensure_character_exists(p)
                 if p not in pre_delta_paths:
                     self._enrich_new_character(p)
-                # Memory compression + vector index refresh for changed char files
+                # Vector index refresh for changed char files. Event Log is
+                # NEVER compressed/summarized (MemGPT/Smallville's actual point:
+                # never destroy raw memory — retrieval scoring decides what's
+                # relevant at generation time, not lossy pre-compression).
                 for f in file_changes:
                     if f.startswith("characters/") and f.endswith(".md"):
-                        key = Path(f).stem
-                        self._maybe_compress_event_log(key)
                         _vs.index_character(f, read_header_only(f))
         except Exception as e:
             print(f"  [extractor: {e}]", flush=True)
@@ -1002,19 +1096,7 @@ class Engine:
             print(f"  [bio generator: {e}]", flush=True)
 
     def _strip_bio_sections(self, body: str) -> str:
-        """Remove # Background and # Biography sections from body text."""
-        for section in ("Background", "Biography"):
-            lines = body.splitlines()
-            out, in_sec = [], False
-            for line in lines:
-                if line.strip() == f"# {section}":
-                    in_sec = True
-                elif in_sec and re.match(r'^# [^#]', line):
-                    in_sec = False
-                if not in_sec:
-                    out.append(line)
-            body = "\n".join(out)
-        return body
+        return _strip_bio_sections(body)
 
     def _seed_known_characters(self) -> None:
         """Ensure all KNOWN_CHARS have correct names, canonical bios, and a
@@ -1074,97 +1156,6 @@ class Engine:
             except Exception:
                 pass
 
-    def _maybe_compress_event_log(self, char_key: str) -> None:
-        """Compress the oldest Event Log entries into a Memory section when threshold exceeded.
-
-        Three-tier memory model (research-validated):
-          # Background  — canonical bio, never changes
-          # Memory      — compressed summaries with timestamps
-          # Event Log   — last _COMPRESS_KEEP verbatim entries
-        """
-        path = get_root() / "characters" / f"{char_key}.md"
-        if not path.exists():
-            return
-        kv, body = parse_frontmatter(path.read_text(encoding="utf-8"))
-
-        # Locate Event Log entries
-        el_marker = "# Event Log"
-        if el_marker not in body:
-            return
-        el_start = body.index(el_marker) + len(el_marker)
-        next_sec = re.search(r'\n(?=# [^#])', body[el_start:])
-        el_end = (el_start + next_sec.start()) if next_sec else len(body)
-        el_section = body[el_start:el_end]
-        events = [l.strip() for l in el_section.splitlines() if l.strip().startswith("- ")]
-
-        if len(events) <= _COMPRESS_AFTER:
-            return  # not enough events to compress
-
-        to_compress = events[:-_COMPRESS_KEEP]
-        recent = events[-_COMPRESS_KEEP:]
-        name = kv.get("name", char_key)
-
-        try:
-            response = self.extractor_client.chat.completions.create(
-                model=self.extractor_model,
-                max_tokens=120,
-                messages=[
-                    {"role": "system", "content": (
-                        "You compress character event log entries for a roleplay engine. "
-                        "Summarize the given events into ONE tight sentence: key relationship changes "
-                        "and decisions only. Present tense. Under 20 words. No filler."
-                    )},
-                    {"role": "user", "content": f"Character: {name}\nEvents:\n" + "\n".join(to_compress)},
-                ],
-            )
-            self._track_extra(response)
-            summary = response.choices[0].message.content.strip()
-            if not summary:
-                return
-        except Exception as e:
-            print(f"  [memory compressor: {e}]", flush=True)
-            return
-
-        # Get current game timestamp for the compression entry
-        try:
-            scene_kv, _ = parse_frontmatter(read("SCENE.md"))
-            game_dt = parse_game_datetime(scene_kv.get("game_datetime"))
-            ts = format_game_timestamp(game_dt)
-        except Exception:
-            ts = None
-
-        compressed_entry = f"[{ts}] [compressed {len(to_compress)} events] {summary}" if ts else f"[compressed {len(to_compress)} events] {summary}"
-
-        # Rebuild body: replace Event Log section with only recent events
-        new_el_content = "\n".join(f"  {e}" if not e.startswith("- ") else e for e in recent)
-        new_body = body[:el_start].rstrip() + "\n" + new_el_content + body[el_end:]
-
-        # Append compressed summary to # Memory section (create if missing)
-        if "# Memory" not in new_body:
-            # Insert Memory section right before Event Log
-            new_body = new_body.replace(el_marker, f"# Memory\n- {compressed_entry}\n\n{el_marker}")
-        else:
-            mem_start = new_body.index("# Memory") + len("# Memory")
-            next_ms = re.search(r'\n(?=# [^#])', new_body[mem_start:])
-            if next_ms:
-                insert_at = mem_start + next_ms.start()
-                new_body = new_body[:insert_at].rstrip() + f"\n- {compressed_entry}" + new_body[insert_at:]
-            else:
-                new_body = new_body.rstrip() + f"\n- {compressed_entry}"
-
-        # Second-tier: trim # Memory to _MEMORY_MAX most recent entries
-        if "# Memory" in new_body:
-            m_start = new_body.index("# Memory") + len("# Memory")
-            next_ms2 = re.search(r'\n(?=# [^#])', new_body[m_start:])
-            m_end = (m_start + next_ms2.start()) if next_ms2 else len(new_body)
-            mem_entries = [l.strip() for l in new_body[m_start:m_end].splitlines() if l.strip().startswith("- ")]
-            if len(mem_entries) > _MEMORY_MAX:
-                keep = mem_entries[-_MEMORY_MAX:]
-                new_body = new_body[:m_start] + "\n" + "\n".join(keep) + new_body[m_end:]
-
-        path.write_text(dump_frontmatter(kv) + "\n\n" + new_body.strip() + "\n", encoding="utf-8")
-        print(f"  [memory: compressed {len(to_compress)} events for {name} → 1 summary]", flush=True)
-
     def start_session(
         self,
         present_characters: list[str],
@@ -1206,6 +1197,10 @@ class Engine:
         self.turn_counter = 0
         self.reset_session_meter()
         self.roster_locked = roster_locked
+
+        wf_path = world_facts_path()
+        if wf_path.exists():
+            wf_path.unlink()
 
         # SCENE.md — frontmatter + caller-supplied # Context body
         scene_path = get_root() / "SCENE.md"

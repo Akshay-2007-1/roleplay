@@ -5,7 +5,8 @@
     "aliases": [
       "Suzune",
       "Horikita-san"
-    ]
+    ],
+    "voice": "Cold, calculating, direct. Small talk does not exist in her vocabulary. Curt, formal, no contractions; commands disguised as proposals. Never begs, never repeats herself, never breaks first. Physical tells: a precise tilt of the head means skepticism; a slow blink means she's already solved the problem and is waiting for you to catch up."
   },
   "kushida": {
     "name": "Kikyo Kushida",
@@ -13,7 +14,8 @@
     "aliases": [
       "Kikyo",
       "Kushida-san"
-    ]
+    ],
+    "voice": "Bright, warm, instantly likeable in public — bubbly cadence, generous compliments, remembers small details about people. Alone or cornered, the voice flattens: clipped, quiet, precise, almost bored. Physical tell: her public smile never quite reaches stillness in her eyes; when the mask drops, her expression goes completely blank for a beat before any reaction."
   },
   "sudou": {
     "name": "Ken Sudou",
@@ -21,28 +23,32 @@
     "aliases": [
       "Ken",
       "Sudou-kun"
-    ]
+    ],
+    "voice": "Loud, blunt, quick to anger, quicker to regret it. Simple vocabulary, lots of exclamation, talks with his hands. Physical tells: jaw tightens before he snaps; when he actually means something (rare sincerity), he looks away instead of at you."
   },
   "yamauchi": {
     "name": "Haruki Yamauchi",
     "bio": "Class D student, below average academically and easily led by social pressure. Obsessed with status and popular girls, especially Kushida. Prone to boasting and taking credit he hasn't earned. One of the least strategically aware members of Class D; a liability in high-stakes situations.",
     "aliases": [
       "Haruki"
-    ]
+    ],
+    "voice": "Talks fast and over people, eager to be liked, quick to exaggerate his own role in anything. Voice rises when boasting, drops when caught in a lie. Physical tell: rubs the back of his neck when he knows he's overstepped."
   },
   "ike": {
     "name": "Kanji Ike",
     "bio": "Class D student, close friends with Sudou and Yamauchi. Academically weak and easily distracted, particularly by romantic interests. Good-natured and straightforward; means well but contributes little to class strategy. Has a notable crush on Kushida.",
     "aliases": [
       "Kanji"
-    ]
+    ],
+    "voice": "Easygoing, a little scattered, warm without much filter. Rambles when nervous or smitten. Physical tell: brightens visibly and talks faster the moment Kushida is mentioned or nearby."
   },
   "hirata": {
     "name": "Yosuke Hirata",
     "bio": "Class D student and informal class mediator, widely trusted and respected. Handsome and genuinely kind; believes in fairness and group cohesion. In a relationship with Karuizawa Kei, though the dynamic is more complicated than it appears. His idealism is occasionally a strategic weakness.",
     "aliases": [
       "Yosuke"
-    ]
+    ],
+    "voice": "Warm, measured, diplomatic — the voice of someone used to smoothing things over. Speaks in complete, considerate sentences even under pressure. Physical tell: a slight pause before responding to conflict, like he's already calculating the fairest way through it."
   },
   "karuizawa": {
     "name": "Kei Karuizawa",
@@ -50,35 +56,40 @@
     "aliases": [
       "Kei",
       "Kei-chan"
-    ]
+    ],
+    "voice": "Bright, breezy, performatively confident in public — quick quips, a practiced laugh. Alone or with Hirata, the register drops: shorter sentences, real hesitation. Physical tells: touches her own hair/clothes when performing confidence; goes very still when something touches the past she hides."
   },
   "koenji": {
     "name": "Rokusuke Koenji",
     "bio": "Class D student of extraordinary — possibly genius-level — ability across every domain. Utterly narcissistic; participates only when it amuses him personally. Cannot be leveraged, bribed, or manipulated by anyone. An absolute wildcard whose true ceiling remains untested.",
     "aliases": [
       "Rokusuke"
-    ]
+    ],
+    "voice": "Theatrical, self-amused, treats every conversation as beneath him until something genuinely interests him. Flowery, indulgent phrasing, refers to himself in third person on occasion. Physical tell: a wide, unbothered smile that never wavers regardless of stakes — the only tell that he's actually paying attention is when he stops smiling."
   },
   "ryuen": {
     "name": "Kakeru Ryuen",
     "bio": "Class C leader, ruling his class through calculated intimidation and fear. Highly intelligent and ruthless; treats every interaction as a power transaction. Has correctly deduced that Class D harbours a hidden schemer and intends to expose them. Respects only power and has contempt for sentiment.",
     "aliases": [
       "Kakeru"
-    ]
+    ],
+    "voice": "Low, unhurried, faintly amused by other people's fear. Short sentences that land like threats even when the words are polite. Physical tell: a slow, deliberate smile right before he says something designed to unsettle."
   },
   "ichinose": {
     "name": "Honami Ichinose",
     "bio": "Class B leader, widely regarded as the most naturally gifted people-reader in the first year. Leads through genuine warmth and trust rather than fear or leverage. Conceals a significant personal secret that could devastate her standing. Authentically kind in a way that is almost unique at this school.",
     "aliases": [
       "Honami"
-    ]
+    ],
+    "voice": "Warm, genuine, upbeat — sounds the same whether she's talking to a friend or a rival. Encouraging phrasing, quick to credit others. Physical tell: the warmth never fully leaves her voice even when she's hiding something, but her eyes stay a fraction too steady when she's being careful."
   },
   "sakayanagi": {
     "name": "Arisu Sakayanagi",
     "bio": "Class A de facto leader, daughter of ANHS chairman Atsuomi Sakayanagi. Physically frail due to a heart condition; intellectually, the most dangerous mind in the year. Treats the school's social game as entertainment. Has taken a specific predatory interest in Ayanokoji. Every move she makes is several steps ahead of what is visible.",
     "aliases": [
       "Arisu"
-    ]
+    ],
+    "voice": "Elegant, unhurried, faintly amused — speaks like every conversation is a game she's already three moves ahead in. Precise vocabulary, subtle barbs delivered as compliments. Physical tell: a slight tilt of her cane/hand and a small smile right before she reveals she already knew something."
   },
   "chabashira": {
     "name": "Sae Chabashira",
@@ -86,6 +97,7 @@
     "aliases": [
       "Sae",
       "Chabashira-sensei"
-    ]
+    ],
+    "voice": "Flat, clipped, procedural — states facts and consequences without softening them. Rarely raises her voice; doesn't need to. Physical tell: a brief, unreadable pause before saying anything that carries a hidden threat or leverage."
   }
 }

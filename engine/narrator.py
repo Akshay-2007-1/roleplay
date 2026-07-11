@@ -78,6 +78,36 @@ def _system_message(stable_text: str, cache: bool) -> dict:
     return {"role": "system", "content": stable_text}
 
 
+def _continue_truncated(
+    client: OpenAI, model: str, messages: list[dict], text: str, max_tokens: int,
+) -> tuple[str, dict]:
+    """One bounded continuation attempt when a plain-text response was cut
+    off by max_tokens (finish_reason == "length") — asks the model to
+    continue exactly where it left off, rather than silently returning a
+    response truncated mid-sentence. Not applied to structured-output
+    truncation (a cut-off JSON structure can't be sensibly text-continued;
+    narrate() falls back to a fresh legacy call in that case instead).
+    """
+    continuation_messages = messages + [
+        {"role": "assistant", "content": text},
+        {"role": "user", "content": (
+            "Continue exactly where you left off — do not repeat anything already "
+            "written, do not restart, do not summarize. Just continue the sentence "
+            "or scene naturally from the exact cutoff point."
+        )},
+    ]
+    try:
+        response = client.chat.completions.create(
+            model=model, max_tokens=max_tokens, messages=continuation_messages,
+        )
+        usage = response.usage
+        tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
+        more = (response.choices[0].message.content or "").strip()
+        return (text + " " + more).strip() if more else text, tokens
+    except Exception:
+        return text, {"in": 0, "out": 0}
+
+
 def narrate(
     client: OpenAI,
     model: str,
@@ -91,9 +121,10 @@ def narrate(
     recent_turns: list[dict],
     canon: str = "",
     cache: bool = False,
-    max_tokens: int = 1536,
+    max_tokens: int = 2200,
     structured: bool = True,
     regeneration_note: str = "",
+    world_facts: list[dict] | None = None,
 ) -> tuple[str, dict]:
     # ── Stable prefix (cache target) — identical every turn ───────────────────
     stable_parts = [f"# SOUL\n{soul}"]
@@ -102,6 +133,18 @@ def narrate(
             "# CHARACTER CANON (immutable reference — never contradict these facts)\n"
             + canon
         )
+    if world_facts:
+        # Globally known facts, not scoped to any one character — always
+        # included in full (never retrieval-trimmed/pre-narration-filtered;
+        # expected to stay small). Lives in the STABLE prefix, not the
+        # volatile per-turn context: these change rarely (append-only, only
+        # when something canon-level happens), unlike scene/present-chars
+        # which change every turn — so this is what prompt caching is for.
+        # Putting it in the volatile section would mean paying for the full,
+        # ever-growing list as fresh uncached input tokens on every single
+        # turn, forever, which defeats the point of it staying small/cheap.
+        wf_block = "\n".join(f"- {f['content']}" for f in world_facts)
+        stable_parts.append(f"# WORLD CANON FACTS (known to everyone, regardless of presence)\n{wf_block}")
     stable_system = "\n\n".join(stable_parts)
 
     # ── Volatile context — placed in the live user turn, never cached ─────────
@@ -170,10 +213,16 @@ def narrate(
             )
             usage = response.usage
             tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
+            # A response cut off by max_tokens (finish_reason == "length") is
+            # untrustworthy here even if it happens to parse — a truncated
+            # JSON structure can't be sensibly text-continued the way plain
+            # prose can, so fall through to the legacy path below instead of
+            # returning a silently-incomplete structured result.
+            finish_reason = getattr(response.choices[0], "finish_reason", None)
             parsed = json.loads(response.choices[0].message.content or "{}")
             segments = parsed.get("segments") or []
             text = _segments_to_tagged_text(segments)
-            if text:
+            if text and finish_reason != "length":
                 return text.strip(), tokens
         except Exception:
             pass  # provider doesn't support structured output, or model returned
@@ -186,4 +235,12 @@ def narrate(
     )
     usage = response.usage
     tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
-    return (response.choices[0].message.content or "").strip(), tokens
+    text = (response.choices[0].message.content or "").strip()
+    finish_reason = getattr(response.choices[0], "finish_reason", None)
+    if finish_reason == "length" and text:
+        # Cut off mid-sentence/mid-scene — one bounded continuation rather
+        # than silently returning a truncated response and breaking immersion.
+        text, more_tokens = _continue_truncated(client, model, messages, text, max_tokens)
+        tokens["in"] += more_tokens["in"]
+        tokens["out"] += more_tokens["out"]
+    return text, tokens

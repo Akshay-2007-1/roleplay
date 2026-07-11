@@ -5,7 +5,7 @@ from pathlib import Path
 from loader import (
     parse_frontmatter, dump_frontmatter, ensure_record_exists,
     parse_game_datetime, format_game_datetime, format_game_timestamp, advance_game_datetime,
-    build_identity_table,
+    build_identity_table, append_world_fact,
 )
 from paths import get_root
 
@@ -252,6 +252,17 @@ def apply_delta(delta: dict, source_turn: int = 0) -> list[str]:
         path = get_root() / "Imp_dates.md"
         _write(path, _read(path).rstrip() + f"\n- {entry}\n")
         changed.append("Imp_dates.md")
+
+    # ── World Canon Facts — globally true, not scoped to any one character ─────
+    for wf in (delta.get("world_facts_add") or []):
+        if not isinstance(wf, dict):
+            continue
+        content = _s(wf.get("content"))
+        if not content:
+            continue
+        importance = _float(wf.get("importance"), 0.7)
+        append_world_fact(content, importance, source_turn, timestamp=ts)
+        changed.append("world_facts.json")
 
     # ── Char_Pres.md — add/remove/mentioned characters ─────────────────────────
     adds_raw = [_s(s) for s in (delta.get("char_pres_add") or []) if _s(s)]

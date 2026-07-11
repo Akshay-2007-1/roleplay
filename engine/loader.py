@@ -1,5 +1,7 @@
 """File loading and frontmatter utilities — all I/O relative to the active project root."""
+import json
 import re
+import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -270,6 +272,47 @@ def read_event_log_for_viewer(path: str, viewer_key: str) -> list[dict]:
             if viewer_key in allowed:
                 out.append(mem)
     return out
+
+
+def world_facts_path() -> Path:
+    return get_root() / "world_facts.json"
+
+
+def read_world_facts() -> list[dict]:
+    """World Canon Facts: things globally true and known by everyone,
+    regardless of who was present when they became true (e.g. "the semester
+    has advanced to Year 2") — as opposed to Event Log entries, which are
+    always scoped to one character's own witnessed history. Reuses the same
+    Memory Object shape (id/content/timestamp/importance/source_turn) minus
+    visibility, since that field doesn't apply here by definition.
+
+    Dynamic read/write, project-scoped, never retrieval-trimmed (expected to
+    stay small/foundational — always included in full in the narrator's
+    context, unlike Event Log entries).
+    """
+    path = world_facts_path()
+    if not path.is_file():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
+def append_world_fact(content: str, importance: float, source_turn: int, timestamp: str | None = None) -> str:
+    """Append a new World Canon Fact. Returns the minted id."""
+    facts = read_world_facts()
+    fact_id = str(uuid.uuid4())
+    facts.append({
+        "id": fact_id,
+        "content": content,
+        "timestamp": timestamp,
+        "importance": max(0.0, min(1.0, importance)),
+        "source_turn": source_turn,
+    })
+    world_facts_path().write_text(json.dumps(facts, indent=2, ensure_ascii=False), encoding="utf-8")
+    return fact_id
 
 
 def ensure_character_exists(path: str, name: str | None = None) -> None:
