@@ -6,4 +6,5 @@ __pycache__/
 .chroma_db/
 dialogue_log.jsonl
 test_transcript.jsonl
+cost_meter.json
 *.tmp

@@ -511,10 +511,12 @@ class Engine:
         self.recent_turns: list[dict] = [{"role": m["role"], "content": m["content"]} for m in self.full_log[-4:]]
         # Serialize turns so a double-send can't race on full_log / file writes.
         self._turn_lock = threading.Lock()
-        # Cumulative session meter (resets on process restart; reset endpoints zero it).
-        self.session_tokens: dict = {"in": 0, "out": 0}
-        self.session_cost: float = 0.0
-        self.session_turns: int = 0
+        # Cumulative cost/budget meter — persisted per-project (cost_meter.json),
+        # not just in-memory, so it survives restarts and switching projects and
+        # back shows that project's own true cumulative spend, not conflated with
+        # whichever project happened to be active most recently. Explicit reset
+        # endpoints still zero it (and the zeroed state gets persisted too).
+        self.session_tokens, self.session_cost, self.session_turns = self._load_cost_meter()
         # Extra extractor-side tokens spent inside a turn (bio enrichment, memory
         # compression). Reset at the start of each turn, folded into the meter.
         self._extra_tokens: dict = {"in": 0, "out": 0}
@@ -843,11 +845,13 @@ class Engine:
             "cost_usd": round(turn_cost, 6),
         }
 
-        # Accumulate the session meter.
+        # Accumulate the session meter and persist it — this project's true
+        # cumulative spend, surviving restarts and other-project switches.
         self.session_tokens["in"]  += tokens["in"]
         self.session_tokens["out"] += tokens["out"]
         self.session_cost += turn_cost
         self.session_turns += 1
+        self._save_cost_meter()
         tokens["session"] = self._session_meter()
 
         # Patch final token totals and file changes into the log entry, then re-save
@@ -879,7 +883,30 @@ class Engine:
             "out":  self.session_tokens["out"],
             "cost_usd": round(self.session_cost, 6),
             "turns": self.session_turns,
+            "project": self.project,
         }
+
+    def _cost_meter_path(self) -> Path:
+        return get_root() / "cost_meter.json"
+
+    def _load_cost_meter(self) -> tuple[dict, float, int]:
+        path = self._cost_meter_path()
+        if path.is_file():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                return (
+                    {"in": int(data.get("in", 0)), "out": int(data.get("out", 0))},
+                    float(data.get("cost_usd", 0.0)),
+                    int(data.get("turns", 0)),
+                )
+            except (OSError, json.JSONDecodeError, TypeError, ValueError):
+                pass
+        return {"in": 0, "out": 0}, 0.0, 0
+
+    def _save_cost_meter(self) -> None:
+        self._cost_meter_path().write_text(
+            json.dumps(self._session_meter(), indent=2), encoding="utf-8"
+        )
 
     def get_state(self) -> dict:
         """Merged stats per character key (trust + cash unified), plus scene."""
@@ -922,6 +949,7 @@ class Engine:
         self.session_tokens = {"in": 0, "out": 0}
         self.session_cost = 0.0
         self.session_turns = 0
+        self._save_cost_meter()
 
     def get_history(self) -> list[dict]:
         """Return full_log as frontend-ready message list with segments."""
