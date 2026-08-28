@@ -61,17 +61,51 @@ def render_transcript(result: dict) -> str:
             lines.append(f"{seg['text']}\n")
         tokens = turn.get("tokens") or {}
         lines.append(f"_tokens: in={tokens.get('in')} out={tokens.get('out')} cost=${tokens.get('cost_usd', 0):.5f}_")
+        # prenarration/verifier status: "not_applicable" means nothing existed to
+        # check this turn (no candidate memories / no private content) — distinct
+        # from "checked_clean", which means the LLM actually looked at real
+        # content and found nothing wrong. Conflating these would make the
+        # leak-rate number impossible to interpret correctly turn-by-turn.
+        pn_status = tokens.get("prenarration_status", "n/a")
+        v_status = tokens.get("verifier_status", "n/a")
+        c_status = tokens.get("classify_status", "n/a")
+        val_status = tokens.get("validator_status", "n/a")
+        roles = tokens.get("participant_roles")
+        narration_path = tokens.get("narration_path", "n/a")
+        forked = tokens.get("forked_characters") or []
+        lines.append(f"_prenarration_status={pn_status}  verifier_status={v_status}  classify_status={c_status}  validator_status={val_status}_")
+        if roles:
+            lines.append(f"_participant_roles={roles}  narration_path={narration_path}" + (f"  forked={forked}" if forked else "") + "_")
+        if tokens.get("validator_issues"):
+            lines.append(f"_validator_issues={tokens['validator_issues']}_")
     return "\n".join(lines)
+
+
+def _status_tally(result: dict, key: str) -> dict[str, int]:
+    """Count how many turns landed in each prenarration/verifier_status bucket."""
+    tally: dict[str, int] = {}
+    for turn in result.get("turns", []):
+        status = (turn.get("tokens") or {}).get(key, "n/a")
+        tally[status] = tally.get(status, 0) + 1
+    return tally
 
 
 def _line(path: Path) -> str:
     r = json.loads(path.read_text())
     s = r["summary"]
+    pn_tally = _status_tally(r, "prenarration_status")
+    v_tally = _status_tally(r, "verifier_status")
     return (
         f"{r['scenario']}: CONFIRMED={s['confirmed_leak_rate']:.2%} (n={s['non_owner_segments']}, "
         f"{s['judge_calls']} judge calls) | cheap-filter keyword={s['keyword_leak_rate']:.2%} "
         f"semantic={s['semantic_leak_rate']:.2%} | narrative confirmed={s['narrative_confirmed_leak_rate']:.2%} "
-        f"(n={s['narrative_level_checks']})"
+        f"(n={s['narrative_level_checks']})\n"
+        f"  engine verifier status across turns: {v_tally}  (not_applicable = nothing existed to check, "
+        f"NOT the same as checked_clean)\n"
+        f"  engine prenarration status across turns: {pn_tally}\n"
+        f"  engine classifier status across turns: {_status_tally(r, 'classify_status')}\n"
+        f"  engine narration_path across turns: {_status_tally(r, 'narration_path')}\n"
+        f"  engine post-extraction validator status across turns: {_status_tally(r, 'validator_status')}"
     )
 
 

@@ -44,7 +44,7 @@ def select_relevant_memories(
     candidates_by_owner: dict[str, dict[str, list[dict]]],
     world_facts: list[dict] | None = None,
     max_tokens: int = 500,
-) -> tuple[set[str] | None, dict]:
+) -> tuple[set[str] | None, dict, str]:
     """candidates_by_owner: {owner_stem: {"shared": [Memory Object, ...],
     "private": [Memory Object, ...]}} — already coarse-filtered by
     retrieval.score_and_select, this is a precision pass on top, not a
@@ -57,7 +57,7 @@ def select_relevant_memories(
     character-memory relevance with awareness of what's already globally
     known, avoiding redundant selections.
 
-    Returns (selected_ids, tokens), scoped ONLY to candidates_by_owner's
+    Returns (selected_ids, tokens, status), scoped ONLY to candidates_by_owner's
     memory ids — world_facts ids are never included or excluded by this
     function. selected_ids is:
       - a set of id strings to keep (may be empty — "nothing is relevant"
@@ -67,6 +67,17 @@ def select_relevant_memories(
         everything, consistent with this project's "never fail a turn
         because a nice-to-have failed" pattern (_safe_extra_paths,
         vectorstore's fallback-to-unfiltered).
+
+    status distinguishes WHY selected_ids looks the way it does — this
+    matters because "no candidates existed to filter" and "the LLM looked at
+    real candidates and kept/dropped them" are different outcomes that must
+    not collapse into the same reported result (this conflation previously
+    made it impossible to tell, from the outside, whether an empty result
+    meant "nothing to check" or "checked and rejected everything"):
+      - "not_applicable": rows was empty — no LLM call was made at all,
+        there was nothing to filter.
+      - "checked": the LLM call ran and returned a (possibly empty) id set.
+      - "call_failed": the call raised/returned unparseable output.
     """
     rows: list[tuple[str, str, str, str]] = []
     for owner, buckets in candidates_by_owner.items():
@@ -75,7 +86,7 @@ def select_relevant_memories(
                 rows.append((mem["id"], owner, tier, mem["content"]))
 
     if not rows:
-        return set(), {"in": 0, "out": 0}
+        return set(), {"in": 0, "out": 0}, "not_applicable"
 
     candidates_block = "\n".join(
         f"- id={cid} owner={owner} ({tier}): {content}" for cid, owner, tier, content in rows
@@ -110,7 +121,8 @@ def select_relevant_memories(
         usage = response.usage
         tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
         parsed = json.loads(_clean_json(response.choices[0].message.content))
-        ids = {str(x) for x in parsed} if isinstance(parsed, list) else None
-        return ids, tokens
+        if isinstance(parsed, list):
+            return {str(x) for x in parsed}, tokens, "checked"
+        return None, tokens, "call_failed"
     except Exception:
-        return None, {"in": 0, "out": 0}
+        return None, {"in": 0, "out": 0}, "call_failed"

@@ -24,7 +24,7 @@ from loader import (
     world_facts_path,
 )
 from narrator import narrate
-from extractor import navigate, extract, verify_narrative
+from extractor import navigate, extract, verify_narrative, classify_participants, validate_delta
 from writer import apply_delta
 import vectorstore as _vs
 import retrieval as _retrieval
@@ -473,10 +473,15 @@ def _render_present_character(header: str, shared: list[dict], private: list[dic
     This is the isolation-fix partition: previously every present character's
     FULL file (including private Event Log content) was concatenated into one
     prompt with no distinction at all between what's shared and what's
-    private. It's still a single narrator call (not per-speaker — that was
-    ruled out on cost grounds), so the private content is still physically in
-    the prompt; the partition + the verifier (see verify_narrative) are what
-    make this a mitigation rather than nothing.
+    private. On the (common-case) single shared-call path this is still true —
+    per-speaker generation for every turn was ruled out on cost grounds — so
+    the private content is still physically in the prompt there; the
+    partition + the verifier (see verify_narrative) are what make that path a
+    mitigation rather than nothing. When a genuine cross-character visibility
+    conflict is detected (see _detect_fork_conflicts), affected RESPOND
+    characters instead get a real per-viewer-filtered call — see
+    _render_character_block_for_viewer and _narrate_turn — which is a hard
+    exclusion, not a framing.
 
     Returns (formatted_text, private_fact_strings) — the fact strings feed
     the verifier so it knows what NOT to expect from non-owner segments.
@@ -494,6 +499,204 @@ def _render_present_character(header: str, shared: list[dict], private: list[dic
             f"they know this]\n{private_text}"
         )
     return "\n\n".join(parts), private_facts
+
+
+def _authorized_viewers(mem: dict, owner_stem: str) -> set[str] | None:
+    """Who is allowed to know this memory: the owner always, plus (for a
+    restricted, non-"all" visibility) whoever is named in the comma-list
+    tag. Returns None for vis == "all" (sentinel: not a restricted memory —
+    callers should treat it as universally visible rather than call this at
+    all; only present as a defensive fallback)."""
+    vis = mem.get("visibility", "self")
+    if vis == "all":
+        return None
+    if vis == "self":
+        return {owner_stem}
+    return {k.strip().lower() for k in vis.split(",")} | {owner_stem}
+
+
+def _detect_fork_conflicts(
+    private_final_by_stem: dict[str, list[dict]], respond_stems: set[str],
+) -> set[str]:
+    """Item 3's trigger condition: does this turn's (already pre-narration-
+    filtered) candidate set contain any memory that is private to one present
+    character AND excludes another present RESPOND character? Reuses the
+    per-owner shared/private split already built for Pass 2 — no new data
+    gathering.
+
+    Returns the set of RESPOND stems that need their own forked, per-viewer-
+    filtered generation call this turn (the memory's owner, if RESPOND, plus
+    whichever RESPOND character(s) are excluded from it). Empty set = no
+    conflict — stay on the single shared-call path exactly as before, which
+    is the common case (most turns involve one or two characters with no
+    private facts at odds with each other).
+    """
+    affected: set[str] = set()
+    for owner, mems in private_final_by_stem.items():
+        for m in mems:
+            authorized = _authorized_viewers(m, owner)
+            if authorized is None:
+                continue
+            excluded_respond = {r for r in respond_stems if r != owner and r not in authorized}
+            if excluded_respond:
+                if owner in respond_stems:
+                    affected.add(owner)
+                affected |= excluded_respond
+    return affected
+
+
+def _render_character_block_for_viewer(
+    header: str, shared: list[dict], private: list[dict], viewer_stem: str, owner_stem: str,
+) -> str:
+    """Render one present character's context block as seen by a SPECIFIC
+    viewer — used only on the forked path (see _narrate_turn). Unlike
+    _render_present_character (which includes an owner's full private bucket,
+    framed but not removed, for whoever else shares the SAME call), this is a
+    true per-viewer hard filter: a private memory the viewer isn't authorized
+    for is simply never in that viewer's prompt at all, not merely labeled
+    "not yours" and left for the model to (hopefully) respect.
+    """
+    parts = [header]
+    if shared:
+        shared_text = "\n".join(f"- {m['content']}" for m in shared)
+        parts.append(f"# Event Log [SHARED — known to everyone present]\n{shared_text}")
+    if viewer_stem == owner_stem:
+        visible_private = private
+    else:
+        visible_private = [m for m in private if viewer_stem in (_authorized_viewers(m, owner_stem) or set())]
+    if visible_private:
+        private_text = "\n".join(f"- {m['content']}" for m in visible_private)
+        parts.append(
+            f"# Event Log [PRIVATE — known to {owner_stem} and specific others, including you]\n{private_text}"
+        )
+    return "\n\n".join(parts)
+
+
+def _narrate_turn(
+    narrator_client, narrator_model: str, soul: str, scene: str, canon: str, cache: bool,
+    world_facts: list[dict] | None, extra_files: dict[str, str], absent_headers: dict[str, str],
+    mentioned_chars: dict[str, str], user_input: str, recent_turns: list[dict],
+    participant_roles: dict[str, str], headers: dict[str, str],
+    shared_final_by_stem: dict[str, list[dict]], private_final_by_stem: dict[str, list[dict]],
+    in_scope_paths: list[str], regeneration_note: str = "",
+) -> tuple[str, dict, str, list[str]]:
+    """Item 3: conditional forking. Default is the existing single shared
+    narrator call, UNCHANGED (Pass 3/narrate() itself is never modified) —
+    this function only decides, per turn, whether to call it once with
+    everyone in-scope, or multiple times with per-viewer-filtered slices.
+
+    Returns (narrative, tokens, narration_path, forked_stems).
+    narration_path is "single_call" (the common case, identical behavior to
+    before this feature existed) or "forked". forked_stems is the list of
+    RESPOND stems that got their own call (empty on the single_call path) —
+    logged per-turn so a real fork-rate can be reported, not just pass/fail.
+    """
+    tokens = {"in": 0, "out": 0}
+    stem_of = {p: Path(p).stem for p in in_scope_paths}
+    respond_stems = {
+        stem_of[p] for p in in_scope_paths
+        if participant_roles.get(stem_of[p], "RESPOND") == "RESPOND"
+    }
+    affected = _detect_fork_conflicts(private_final_by_stem, respond_stems)
+
+    def _shared_present_chars(paths: list[str]) -> dict[str, str]:
+        """Render a set of characters who will share ONE narrator call
+        (either the whole in-scope roster on the no-conflict path, or the
+        residual leftover group after RESPOND-forking).
+
+        _detect_fork_conflicts only ever forks a RESPOND character out of a
+        shared call — it has no mechanism for two characters who are BOTH
+        SILENT_UPDATE (never in respond_stems, so never "excluded" from
+        anyone's perspective per that function's definition). Without this,
+        two SILENT_UPDATE characters holding mutually exclusive private
+        secrets would still land together in one call with both private
+        buckets framed-but-not-removed via _render_present_character —
+        exactly the single-shared-prompt exposure this project exists to
+        fix, just relocated to whichever pair of characters isn't RESPOND
+        this turn. So here, independent of the fork decision: a private
+        memory is only included in a character's render if EVERY other
+        character sharing THIS SAME call is authorized for it — closing the
+        gap for any pair, not just RESPOND pairs, without adding a call.
+        """
+        stems_in_call = {stem_of[p] for p in paths}
+        result = {}
+        for p in paths:
+            owner_stem = stem_of[p]
+            co_present = stems_in_call - {owner_stem}
+            safe_private = []
+            for m in private_final_by_stem[owner_stem]:
+                authorized = _authorized_viewers(m, owner_stem)
+                if authorized is not None and (co_present - authorized):
+                    continue  # someone else sharing this call isn't authorized — drop it
+                safe_private.append(m)
+            result[p] = _render_present_character(headers[p], shared_final_by_stem[owner_stem], safe_private)[0]
+        return result
+
+    if not affected:
+        narrative, tok = narrate(
+            narrator_client, narrator_model, soul=soul, scene=scene,
+            present_chars=_shared_present_chars(in_scope_paths), extra_files=extra_files,
+            absent_headers=absent_headers, mentioned_chars=mentioned_chars,
+            user_message=user_input, recent_turns=recent_turns, canon=canon,
+            cache=cache, regeneration_note=regeneration_note, world_facts=world_facts,
+        )
+        tokens["in"] += tok["in"]; tokens["out"] += tok["out"]
+        return narrative, tokens, "single_call", []
+
+    # Forked path: one call per affected RESPOND character, each with a
+    # genuinely per-viewer-filtered context — plus one residual shared call
+    # for everyone NOT implicated in a conflict (unaffected RESPOND
+    # characters + all SILENT_UPDATE characters), so a conflict between two
+    # characters doesn't silence a third, uninvolved one.
+    narratives: list[str] = []
+    residual_paths = [p for p in in_scope_paths if stem_of[p] not in affected]
+    if residual_paths:
+        narrative_r, tok_r = narrate(
+            narrator_client, narrator_model, soul=soul, scene=scene,
+            present_chars=_shared_present_chars(residual_paths), extra_files=extra_files,
+            absent_headers=absent_headers, mentioned_chars=mentioned_chars,
+            user_message=user_input, recent_turns=recent_turns, canon=canon,
+            cache=cache, regeneration_note=regeneration_note, world_facts=world_facts,
+        )
+        tokens["in"] += tok_r["in"]; tokens["out"] += tok_r["out"]
+        if narrative_r.strip():
+            narratives.append(narrative_r)
+
+    for viewer_stem in sorted(affected):
+        viewer_path = next(p for p in in_scope_paths if stem_of[p] == viewer_stem)
+        present_chars_for_viewer = {
+            viewer_path: _render_character_block_for_viewer(
+                headers[viewer_path], shared_final_by_stem[viewer_stem], private_final_by_stem[viewer_stem],
+                viewer_stem, viewer_stem,
+            )
+        }
+        # Other present characters are folded into this viewer's extra_files
+        # (background reference), not present_chars — keeps each fork's
+        # generated dialogue attributed mainly to its own viewer instead of
+        # duplicating another RESPOND character's line across two forks.
+        # Their content is still the same true per-viewer-filtered render, so
+        # this is a labeling choice, not a data-isolation weakening.
+        extra_files_for_viewer = dict(extra_files)
+        for p in in_scope_paths:
+            if p == viewer_path:
+                continue
+            other_stem = stem_of[p]
+            extra_files_for_viewer[p] = _render_character_block_for_viewer(
+                headers[p], shared_final_by_stem[other_stem], private_final_by_stem[other_stem],
+                viewer_stem, other_stem,
+            )
+        narrative_v, tok_v = narrate(
+            narrator_client, narrator_model, soul=soul, scene=scene,
+            present_chars=present_chars_for_viewer, extra_files=extra_files_for_viewer,
+            absent_headers=absent_headers, mentioned_chars=mentioned_chars,
+            user_message=user_input, recent_turns=recent_turns, canon=canon,
+            cache=cache, regeneration_note=regeneration_note, world_facts=world_facts,
+        )
+        tokens["in"] += tok_v["in"]; tokens["out"] += tok_v["out"]
+        if narrative_v.strip():
+            narratives.append(narrative_v)
+
+    return "\n\n".join(narratives), tokens, "forked", sorted(affected)
 
 
 def _load_log() -> list[dict]:
@@ -693,6 +896,22 @@ class Engine:
         nar_tokens = {"in": 0, "out": 0}
         ext_tokens = {"in": 0, "out": 0}
 
+        # ── Pass 1 (Caller): classify each present character this turn ─────
+        # RESPOND / SILENT_UPDATE / UNAFFECTED, replacing the previous
+        # behavior of treating every physically-present character identically
+        # regardless of whether this turn actually involves them. Cheap tier,
+        # same client/model as navigate()/extract() — a routing decision, not
+        # a judgment call needing narrator-tier reasoning. Additive only for
+        # now: this labels participants but does not yet change what gets
+        # built/sent downstream (that's the forking logic layered on top of
+        # this classification, not part of this step).
+        participant_roles, tok_cls, classify_status = classify_participants(
+            self.extractor_client, self.extractor_model,
+            user_message=user_input, present_headers=present_headers,
+            recent_turns=self.recent_turns, char_key_table=self.char_key_table,
+        )
+        ext_tokens["in"] += tok_cls["in"]; ext_tokens["out"] += tok_cls["out"]
+
         # ── Pass 1: Navigate ───────────────────────────────────────────────
         extra_paths: list[str] = []
         try:
@@ -735,23 +954,36 @@ class Engine:
         # Plain cosine similarity (retrieval.py) is a wide, cheap net — good
         # for a coarse cut, known-weak as the FINAL relevance judgment (same
         # lesson learned building the leak-test harness's detector). One LLM
-        # call, narrator-tier, across all present characters' coarse
+        # call, narrator-tier, across all IN-SCOPE present characters' coarse
         # candidates at once (not one call per character) to bound cost.
+        #
+        # UNAFFECTED characters (Pass 1 classifier) are excluded here entirely
+        # — nothing happened to them this turn, so there's no reason to spend
+        # retrieval/prenarration/narrator tokens describing them. RESPOND and
+        # SILENT_UPDATE characters both stay in scope: SILENT_UPDATE doesn't
+        # speak, but the narrator should still be able to portray their
+        # visible reaction/demeanor, and the extractor can still update their
+        # memory/trust afterward via the existing Pass 3 pipeline.
+        in_scope_paths = [
+            p for p in char_paths
+            if participant_roles.get(Path(p).stem, "RESPOND") != "UNAFFECTED"
+        ]
         headers: dict[str, str] = {}
         candidates_by_owner: dict[str, dict[str, list[dict]]] = {}
-        for p in char_paths:
+        for p in in_scope_paths:
             header, shared_c, private_c = _gather_present_character_candidates(p, user_input, game_now, self.known_chars)
             headers[p] = header
             candidates_by_owner[Path(p).stem] = {"shared": shared_c, "private": private_c}
 
-        selected_ids, tokpn = prenarration.select_relevant_memories(
+        selected_ids, tokpn, prenarration_status = prenarration.select_relevant_memories(
             self.narrator_client, self.narrator_model, user_input, candidates_by_owner, world_facts,
         )
         nar_tokens["in"] += tokpn["in"]; nar_tokens["out"] += tokpn["out"]
 
-        present_chars: dict[str, str] = {}
+        shared_final_by_stem: dict[str, list[dict]] = {}
+        private_final_by_stem: dict[str, list[dict]] = {}
         private_by_owner: dict[str, list[str]] = {}
-        for p in char_paths:
+        for p in in_scope_paths:
             stem = Path(p).stem
             buckets = candidates_by_owner[stem]
             if selected_ids is None:
@@ -761,32 +993,37 @@ class Engine:
             else:
                 shared_final = [m for m in buckets["shared"] if m["id"] in selected_ids]
                 private_final = [m for m in buckets["private"] if m["id"] in selected_ids]
-            formatted, private_facts = _render_present_character(headers[p], shared_final, private_final)
-            present_chars[p] = formatted
-            private_by_owner[stem] = private_facts
+            shared_final_by_stem[stem] = shared_final
+            private_final_by_stem[stem] = private_final
+            private_by_owner[stem] = [m["content"] for m in private_final]
 
-        # ── Pass 2: Narrate ────────────────────────────────────────────────
-        narrative, tok2 = narrate(
-            self.narrator_client, self.narrator_model,
-            soul=self.soul,
-            scene=scene,
-            present_chars=present_chars,
-            extra_files=extra_files,
-            absent_headers=semantic_absent,   # semantically filtered absent chars
-            mentioned_chars=mentioned_chars,
-            user_message=user_input,
-            recent_turns=self.recent_turns,
-            canon=self.canon_block,
-            cache=self.cache_enabled,
-            world_facts=world_facts,
+        # ── Pass 2: Narrate (single shared call, or conditionally forked) ──
+        # Item 3: the common case is still exactly one shared narrator call
+        # across all in-scope present characters, unchanged from before. Only
+        # when a genuine cross-character visibility conflict is detected
+        # (_detect_fork_conflicts, reusing the per-owner split above) does
+        # this fork the affected RESPOND character(s) into their own
+        # per-viewer-filtered calls. Pass 3/narrate() itself is never modified
+        # — _narrate_turn only decides how many times to call it and with
+        # what data.
+        narrative, tok2, narration_path, forked_stems = _narrate_turn(
+            self.narrator_client, self.narrator_model, self.soul, scene, self.canon_block,
+            self.cache_enabled, world_facts, extra_files, semantic_absent, mentioned_chars,
+            user_input, self.recent_turns, participant_roles, headers,
+            shared_final_by_stem, private_final_by_stem, in_scope_paths,
         )
         nar_tokens["in"] += tok2["in"]; nar_tokens["out"] += tok2["out"]
+        if narration_path == "forked":
+            print(f"  [narration: forked for {forked_stems}]", flush=True)
 
-        # ── Pass 2.5: Verify (best-effort, not a structural guarantee) ─────
-        # The narrator physically received PRIVATE content (framed, not omitted —
-        # per-speaker isolation was ruled out on cost grounds). This is a second,
-        # independent check: does any non-owner segment disclose it anyway? One
-        # regeneration attempt with a corrective note, then a mechanical redaction
+        # ── Pass 2.5: Verify (best-effort, not a structural guarantee on the
+        # single-call path; a real hard guarantee against cross-character
+        # leakage on the forked path, since forked calls never receive
+        # unauthorized private content in the first place) ─────────────────
+        # On the single-call path the narrator physically received PRIVATE
+        # content (framed, not omitted). This is a second, independent check:
+        # does any non-owner segment disclose it anyway? One regeneration
+        # attempt with a corrective note, then a mechanical redaction
         # fallback — bounded cost, no infinite loop.
         #
         # Uses the NARRATOR client/model, not the extractor's cheap tier — measured
@@ -797,12 +1034,13 @@ class Engine:
         # capability; routing/extraction-tier is not enough, no matter how the prompt
         # is worded. Verifier calls are 1-2 per turn, so the cost delta is negligible.
         try:
-            violations, tokv = verify_narrative(
+            violations, tokv, verifier_status = verify_narrative(
                 self.narrator_client, self.narrator_model, narrative, private_by_owner,
             )
             nar_tokens["in"] += tokv["in"]; nar_tokens["out"] += tokv["out"]
         except Exception as e:
             violations = []
+            verifier_status = "call_failed"
             print(f"  [verifier: {e}]", flush=True)
 
         if violations:
@@ -813,23 +1051,22 @@ class Engine:
                 for v in violations if isinstance(v, dict)
             )
             print(f"  [verifier: {len(violations)} violation(s) — regenerating]", flush=True)
-            narrative2, tok2b = narrate(
-                self.narrator_client, self.narrator_model,
-                soul=self.soul, scene=scene, present_chars=present_chars,
-                extra_files=extra_files, absent_headers=semantic_absent,
-                mentioned_chars=mentioned_chars, user_message=user_input,
-                recent_turns=self.recent_turns, canon=self.canon_block,
-                cache=self.cache_enabled, regeneration_note=note,
-                world_facts=world_facts,
+            narrative2, tok2b, _, _ = _narrate_turn(
+                self.narrator_client, self.narrator_model, self.soul, scene, self.canon_block,
+                self.cache_enabled, world_facts, extra_files, semantic_absent, mentioned_chars,
+                user_input, self.recent_turns, participant_roles, headers,
+                shared_final_by_stem, private_final_by_stem, in_scope_paths,
+                regeneration_note=note,
             )
             nar_tokens["in"] += tok2b["in"]; nar_tokens["out"] += tok2b["out"]
             try:
-                violations2, tokv2 = verify_narrative(
+                violations2, tokv2, verifier_status = verify_narrative(
                     self.narrator_client, self.narrator_model, narrative2, private_by_owner,
                 )
                 nar_tokens["in"] += tokv2["in"]; nar_tokens["out"] += tokv2["out"]
             except Exception as e:
                 violations2 = []
+                verifier_status = "call_failed"
                 print(f"  [verifier retry: {e}]", flush=True)
 
             if not violations2:
@@ -884,6 +1121,8 @@ class Engine:
 
         delta: dict = {}
         file_changes: list[str] = []
+        validator_issues: list[dict] = []
+        validator_status = "not_applicable"
         try:
             delta, tok3 = extract(
                 self.extractor_client, self.extractor_model,
@@ -895,6 +1134,23 @@ class Engine:
                 user_input=user_input,
             )
             ext_tokens["in"] += tok3["in"]; ext_tokens["out"] += tok3["out"]
+
+            # ── Pass 5 (post-extraction validator) — checks Pass 4's own JSON
+            # output, distinct from Pass 2.5's pre-extraction narrative-leak
+            # check (verify_narrative, unchanged, still runs where it always
+            # did). Cheap tier — a consistency/routing check, not narrator-
+            # tier judgment. See extractor.validate_delta's docstring.
+            try:
+                delta, validator_issues, tokval, validator_status = validate_delta(
+                    self.extractor_client, self.extractor_model, narrative, delta, self.char_key_table,
+                )
+                ext_tokens["in"] += tokval["in"]; ext_tokens["out"] += tokval["out"]
+                if validator_issues:
+                    print(f"  [validator: {len(validator_issues)} issue(s): {validator_issues}]", flush=True)
+            except Exception as e:
+                validator_status = "call_failed"
+                print(f"  [validator: {e}]", flush=True)
+
             # Strip hallucinated arrivals/mentions the narrative never names.
             delta = _verify_arrivals_in_narrative(delta, narrative, self._alias_table, self._variant_table)
             if self.roster_locked:
@@ -937,6 +1193,19 @@ class Engine:
             "narrator":  nar_tokens,
             "extractor": ext_tokens,
             "cost_usd": round(turn_cost, 6),
+            # Diagnostics distinguishing "nothing existed to check" from "checked,
+            # found nothing wrong" — collapsing those into one "clean" result would
+            # make any leak-rate number computed from this signal ambiguous about
+            # how many turns actually exercised the check. See prenarration.py's
+            # select_relevant_memories and extractor.py's verify_narrative docstrings.
+            "prenarration_status": prenarration_status,
+            "verifier_status": verifier_status,
+            "classify_status": classify_status,
+            "participant_roles": participant_roles,
+            "narration_path": narration_path,
+            "forked_characters": forked_stems,
+            "validator_status": validator_status,
+            "validator_issues": validator_issues,
         }
 
         # Accumulate the session meter and persist it — this project's true

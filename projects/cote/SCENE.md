@@ -1,7 +1,7 @@
 ---
 location: First-year corridor, near Class D entrance
 time: Afternoon, Day 3 of semester
-game_datetime: "2024-04-09 14:00"
+game_datetime: "2024-04-09 14:55"
 active_flags: []
 ---
 

@@ -113,12 +113,106 @@ def navigate(
     return (parsed if isinstance(parsed, list) else []), tokens
 
 
+_VALID_ROLES = {"RESPOND", "SILENT_UPDATE", "UNAFFECTED"}
+
+
+def classify_participants(
+    client: OpenAI,
+    model: str,
+    user_message: str,
+    present_headers: dict[str, str],
+    recent_turns: list[dict] | None = None,
+    char_key_table: str = "",
+) -> tuple[dict[str, str], dict, str]:
+    """Pass 1 (Caller): classify every physically-present character for THIS
+    turn into exactly one of RESPOND / SILENT_UPDATE / UNAFFECTED, given the
+    player's message and recent context. Cheap tier (same client/model as
+    navigate()/extract()) — this is a routing decision, not a judgment call
+    that needs narrator-tier reasoning.
+
+    This does not decide who is "present" (that's still Char_Pres.md/
+    parse_char_pres — a physical-presence fact, not a per-turn judgment); it
+    only decides, among the already-present roster, who this turn actually
+    involves.
+
+    Returns (roles, tokens, status). roles is {char_key: "RESPOND"|
+    "SILENT_UPDATE"|"UNAFFECTED"} for every path key in present_headers.
+    Any key the model omits, or any value outside the three labels, defaults
+    to "RESPOND" — erring toward inclusion rather than silently dropping a
+    character who should have spoken, consistent with this project's
+    fail-safe pattern elsewhere (_safe_extra_paths, prenarration's
+    fall-back-to-unfiltered). status is "checked" on a successful call,
+    "not_applicable" if there were no present characters to classify at all,
+    or "call_failed" if the call raised/returned unparseable output (all
+    present characters default to RESPOND in that case, i.e. today's
+    pre-classifier behavior).
+    """
+    if not present_headers:
+        return {}, {"in": 0, "out": 0}, "not_applicable"
+
+    stems = {p: p.rsplit("/", 1)[-1].removesuffix(".md") for p in present_headers}
+    default_roles = {stem: "RESPOND" for stem in stems.values()}
+
+    present_block = "\n\n".join(f"### {stems[p]}\n{h}" for p, h in present_headers.items())
+    history_block = ""
+    if recent_turns:
+        history_block = "\n\n".join(
+            f"{'Player' if t.get('role') == 'user' else 'Narrative'}: {t.get('content', '')}"
+            for t in recent_turns
+        )
+
+    system = (
+        "You are a turn-participation classifier for a roleplay engine. Given the player's "
+        "message (and recent conversation for continuity), classify EVERY physically-present "
+        "character listed below into exactly one of:\n"
+        "- RESPOND: this character would naturally speak, act, or think aloud THIS turn — "
+        "directly addressed, part of the active exchange, or would plausibly insert themselves.\n"
+        "- SILENT_UPDATE: present and may notice/be affected by this turn (so their memory can "
+        "still be updated afterward), but would NOT naturally speak or act this specific turn.\n"
+        "- UNAFFECTED: present but this turn doesn't involve or affect them at all.\n"
+        "When uncertain, or when only one or two characters are present, prefer RESPOND — this "
+        "is a participation filter for larger casts, not a way to silence someone who might "
+        "plausibly speak.\n\n"
+        + (f"{char_key_table}\n\n" if char_key_table else "")
+        + 'Output ONLY a raw JSON object: {"char_key": "RESPOND"|"SILENT_UPDATE"|"UNAFFECTED", ...} '
+        "with one entry per present character listed below, using their exact stem keys. "
+        "No markdown, no explanation."
+    )
+    user_content = (
+        (f"RECENT CONTEXT:\n{history_block}\n\n" if history_block else "")
+        + f"PLAYER MESSAGE:\n{user_message}\n\nPRESENT CHARACTERS:\n{present_block}"
+    )
+
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            max_tokens=200,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user_content},
+            ],
+        )
+        usage = response.usage
+        tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
+        parsed = json.loads(_clean_json(response.choices[0].message.content))
+        if not isinstance(parsed, dict):
+            return default_roles, tokens, "call_failed"
+        roles = dict(default_roles)
+        for stem in default_roles:
+            val = parsed.get(stem)
+            if isinstance(val, str) and val.strip().upper() in _VALID_ROLES:
+                roles[stem] = val.strip().upper()
+        return roles, tokens, "checked"
+    except Exception:
+        return default_roles, {"in": 0, "out": 0}, "call_failed"
+
+
 def verify_narrative(
     client: OpenAI,
     model: str,
     narrative: str,
     private_by_owner: dict[str, list[str]],
-) -> tuple[list[dict], dict]:
+) -> tuple[list[dict], dict, str]:
     """Pass 2.5 (verifier): check the generated narrative for private-fact
     leaks. This is a best-effort mitigation, NOT a structural guarantee — the
     narrator physically received the private content (framed as PRIVATE in
@@ -129,11 +223,25 @@ def verify_narrative(
     for present characters only (absent characters' private facts are never
     in the prompt in the first place, so nothing to check there).
 
-    Returns (violations, tokens). violations is [] if clean, else a list of
-    {"owner": ..., "fact": ..., "evidence": "short quote from the narrative"}.
+    Returns (violations, tokens, status). violations is [] if clean, else a
+    list of {"owner": ..., "fact": ..., "evidence": "short quote from the
+    narrative"}.
+
+    status distinguishes WHY violations is empty — "nothing existed to leak"
+    and "the model checked real private content and found no leak" are
+    different outcomes and must not be reported as the same "clean" result
+    (this conflation previously made every leak-rate number computed from
+    this signal ambiguous about how many turns actually exercised the check):
+      - "not_applicable": no present character had any private-visibility
+        memory this turn, so no LLM call was made — there was nothing to
+        check for a leak of.
+      - "checked_clean": the LLM call ran against real private content and
+        found no violations.
+      - "checked_violation": the LLM call ran and found >=1 violation.
+      - "call_failed": the call raised/returned unparseable output.
     """
     if not any(private_by_owner.values()):
-        return [], {"in": 0, "out": 0}
+        return [], {"in": 0, "out": 0}, "not_applicable"
 
     facts_block = "\n".join(
         f"- owner={owner}: {fact}"
@@ -164,7 +272,8 @@ def verify_narrative(
     usage = response.usage
     tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
     parsed = json.loads(_clean_json(response.choices[0].message.content))
-    return (parsed if isinstance(parsed, list) else []), tokens
+    violations = parsed if isinstance(parsed, list) else []
+    return violations, tokens, ("checked_violation" if violations else "checked_clean")
 
 
 def extract(
@@ -315,3 +424,107 @@ def extract(
     parsed = json.loads(_clean_json(response.choices[0].message.content))
     # Delta must be an object. A list/scalar from a cheap model → empty delta (no-op).
     return (parsed if isinstance(parsed, dict) else {}), tokens
+
+
+def validate_delta(
+    client: OpenAI,
+    model: str,
+    narrative: str,
+    delta: dict,
+    char_key_table: str = "",
+) -> tuple[dict, list[dict], dict, str]:
+    """Post-extraction validator — a genuine, distinct check of Pass 4's
+    (extract()'s) own JSON output, not a rename of the existing pre-extraction
+    narrative-leak check (verify_narrative, which still runs where it always
+    did, one step earlier, checking different content — the narrative text
+    against present characters' private facts, before extraction even
+    happens). This call checks the *extracted delta itself*, after the fact.
+
+    Cheap tier (same client/model as navigate()/extract()) — this is a
+    consistency/routing check, not narrator-tier judgment.
+
+    Checks two things per character entry in delta["characters"] that has a
+    new_standalone_event:
+      1. event_visibility plausibility — does the tag make sense given the
+         event's own content? (an internal/private thought tagged "all", or
+         something said openly in front of everyone tagged "self", is a
+         mismatch worth catching before it's written to the Event Log, since
+         a wrong visibility tag directly undermines the isolation mechanism
+         items 1-3 depend on.)
+      2. narrative-vs-delta consistency — does the extracted event actually
+         reflect what happened in the narrative, or does it contradict or
+         fabricate something not present there?
+
+    Only (1) is auto-corrected in the returned delta — mechanical and safe
+    (just overwriting a tag string; writer.py's own _normalize_visibility
+    still has the final say on restricting an explicit list to present
+    characters). (2) is flagged only, not auto-fixed: correcting a narrative
+    contradiction would mean re-running Pass 4 itself, which is out of scope
+    here — Pass 3/4 are not touched by this change. Flagging it means it's at
+    least visible for review instead of silently unexamined.
+
+    Returns (corrected_delta, issues, tokens, status). issues is a list of
+    {"char_key", "check", "detail"} dicts (check is "visibility_mismatch" or
+    "narrative_contradiction"). status is "not_applicable" (no character
+    events in delta to check — most turns with no new_standalone_event at
+    all), "checked_clean", "checked_issues", or "call_failed".
+    """
+    events = {
+        char_key: cd for char_key, cd in (delta.get("characters") or {}).items()
+        if isinstance(cd, dict) and cd.get("new_standalone_event")
+    }
+    if not events:
+        return delta, [], {"in": 0, "out": 0}, "not_applicable"
+
+    events_block = "\n".join(
+        f'- char_key={ck}: event="{cd.get("new_standalone_event")}" '
+        f'visibility={cd.get("event_visibility", "all")} trust_delta={cd.get("trust_delta")}'
+        for ck, cd in events.items()
+    )
+    system = (
+        "You are a consistency validator for a roleplay engine's state-extraction step. You are "
+        "given the generated narrative for this turn and the events another model just extracted "
+        "from it, per character. Check each extracted event for two SEPARATE issues:\n"
+        "1. visibility_mismatch: the event's own content implies a different visibility than the "
+        "tag it was given — e.g. an internal thought or something confided privately tagged "
+        '"all", or something said/done openly in front of everyone tagged "self" or a restricted '
+        "list. Only flag a CLEAR mismatch, not a borderline judgment call.\n"
+        "2. narrative_contradiction: the extracted event describes something that did not happen "
+        "in the narrative, or contradicts what the narrative actually shows (fabrication, wrong "
+        "attribution, reversed outcome).\n\n"
+        + (f"{char_key_table}\n\n" if char_key_table else "")
+        + "Output ONLY a raw JSON array, one entry per issue found (omit characters with no "
+        'issues): [{"char_key": "...", "check": "visibility_mismatch"|"narrative_contradiction", '
+        '"detail": "short explanation", "corrected_visibility": "all"|"self"|"k1,k2"}]. '
+        '"corrected_visibility" is REQUIRED for visibility_mismatch (your best-guess correct tag) '
+        "and must be omitted for narrative_contradiction. Output [] if everything checks out. "
+        "No markdown, no explanation."
+    )
+    user_content = f"NARRATIVE:\n{narrative}\n\nEXTRACTED EVENTS:\n{events_block}"
+
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            max_tokens=400,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user_content},
+            ],
+        )
+        usage = response.usage
+        tokens = {"in": getattr(usage, "prompt_tokens", 0), "out": getattr(usage, "completion_tokens", 0)}
+        parsed = json.loads(_clean_json(response.choices[0].message.content))
+        issues = parsed if isinstance(parsed, list) else []
+    except Exception:
+        return delta, [], {"in": 0, "out": 0}, "call_failed"
+
+    for issue in issues:
+        if not isinstance(issue, dict) or issue.get("check") != "visibility_mismatch":
+            continue
+        char_key = issue.get("char_key")
+        corrected = issue.get("corrected_visibility")
+        cd = (delta.get("characters") or {}).get(char_key)
+        if isinstance(cd, dict) and isinstance(corrected, str) and corrected.strip():
+            cd["event_visibility"] = corrected.strip()
+
+    return delta, issues, tokens, ("checked_issues" if issues else "checked_clean")
