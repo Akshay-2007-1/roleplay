@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "masm-memory-core"
-version = "0.1.0"
+version = "0.2.0"
 description = "Evidence-linked, scoped and persistent memory for independent agents"
 readme = "README.md"
 requires-python = ">=3.11"

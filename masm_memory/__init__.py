@@ -1,5 +1,5 @@
 """Project-independent MASM persistent memory core."""
 
-from .society_memory import AgentMemory, Memory, MemoryHit, MemoryStore, RetrievalParams, SocietyMemory
+from .society_memory import AgentMemory, MarkdownExport, Memory, MemoryHit, MemoryStore, RetrievalParams, SocietyMemory
 
-__all__ = ["AgentMemory", "Memory", "MemoryHit", "MemoryStore", "RetrievalParams", "SocietyMemory"]
+__all__ = ["AgentMemory", "MarkdownExport", "Memory", "MemoryHit", "MemoryStore", "RetrievalParams", "SocietyMemory"]

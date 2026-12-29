@@ -6,7 +6,7 @@ All world state lives in `.md` files. The LLM never sees full conversation histo
 
 ## Reusable Memory Core
 
-The standalone [`masm_memory`](masm_memory/README.md) package implements durable, individually scoped observations, dialogue, knowledge slots, reflections and ranked memory retrieval for any agent project. It can be installed independently (`python -m pip install ./masm_memory`) or imported from a pinned checkout. The existing Markdown-backed roleplay engine retains its current storage path; future projects can use this core directly.
+The standalone [`masm_memory`](masm_memory/README.md) package implements durable, individually scoped observations, dialogue, knowledge slots, reflections, ranked memory retrieval and scoped human-readable Markdown projections for any agent project. It can be installed independently (`python -m pip install ./masm_memory`) or imported from a pinned checkout. The existing Markdown-backed roleplay engine retains its current storage path; future projects can use this core directly.
 
 ## Quick Start
 ```bash

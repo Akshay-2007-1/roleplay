@@ -51,6 +51,43 @@ For reliable replay, use stable unique event keys within each world ID, with the
 
 The dispatcher defines actual visibility and delivery and is the trusted boundary. This library validates source ownership and observation scope, while the caller must validate the content of factual claims against the observed source. Model-generated conclusions are recorded as beliefs or reflections rather than authoritative application state.
 
+## Human-readable Markdown memory layout
+
+SQLite holds durable event IDs, scoped knowledge, supersession, reflection checkpoints and retrieval indexes. The Markdown files are deterministic, regenerable views of these records. Agent or observer applications can generate them on demand, inspect the files, and change current facts through the validated API with source evidence. Do not import arbitrary edits to the views as authoritative events. Keep human-only annotations in a separate file such as `personal-notes.md`; exports update only the managed projection files.
+
+```python
+projection = agent.export_markdown("memory_views", history_limit=500)
+print(projection.directory)
+context, rendered_ids = agent.render_markdown_context_with_ids(
+    "What does this worker know about replenishment?",
+    now=120.0,
+    max_chars=3000,
+)
+# Pass context to the planner and validate any model citations against rendered_ids.
+```
+
+Each agent/world pair gets its own readable, collision-resistant directory. Human-oriented files use stable names and anchor headings linked by memory and event ID.
+
+```text
+memory_views/
+  agent-<safe-name>-<digest>/
+    world-<safe-name>-<digest>/
+      README.md       Scope, counts and manifest hashes
+      identity.md     Persistent configured identity
+      knowledge.md    Current facts, inferred beliefs and supersession history
+      episodes.md     Witnessed episodes and native skill trials
+      dialogue.md     Attributed dialogue memories
+      reflections.md  Inferences with links to source memories
+      skills.md       Personal generalized skill experiences
+      events.md       Delivered events and literal raw evidence for this world
+```
+
+Every file retains stable memory or event IDs, epistemic status, relevant timestamps and evidence links. Dialogue is represented as attributed, literal text; the event file includes the exact delivered utterance, with fences that also handle text containing Markdown or HTML. It contains only events the bound agent witnessed in that world. Generalized skill records may refer to earlier-world event IDs without exposing that world's raw locations.
+
+The default historical limit is 500 records per group; active knowledge and identity stay complete, and visible events cited by exported records are included beyond the recent-event window. Pass `history_limit=None` for a complete projection. Output bytes remain stable while their database snapshot is unchanged. Each file is replaced atomically; the manifest is written last to detect incomplete snapshots or manual changes. A store instance serializes its exports. Designate a single exporter for a shared output root if separate processes use the database.
+
+The planning API uses the existing recency, importance and relevance retrieval rather than reading the whole Markdown directory. `render_markdown_context()` returns only text. `render_markdown_context_with_ids()` returns the text and exactly the IDs rendered in that text, which is the trusted set for validating reflection citations. Each rendered memory includes its evidence IDs and retrieved memories include score components. The whole Markdown result fits the requested character budget, including headers and metadata; an oversized record is omitted rather than truncated, and omitted records are not touched. Use a separate provider-specific token budget at prompt assembly. Emit historical statements as attributed evidence, and validate decisions against live observations.
+
 ## Scoring and scope
 
 The default score is recency + normalized importance + relevance. Recency decays exponentially from the last access, with a default decay of 0.004 per caller-clock hour. Retrieval uses indexed lexical FTS5 candidates plus recent and important memories, or optional exact cosine search for stored dense vectors. The bounded-context interface is based on character count and record count, with caller-controlled prompt assembly and actual model token budgets.
