@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "masm-memory-core"
+version = "0.1.0"
+description = "Evidence-linked, scoped and persistent memory for independent agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+vectors = ["numpy>=1.26"]
+
+[tool.setuptools]
+packages = ["masm_memory"]
+package-dir = {masm_memory = "."}
