@@ -184,3 +184,40 @@ The benchmark uses synthetic events and deterministic numeric vectors (for actua
 - [Generative Agents, Park et al., §4.1–4.3](https://arxiv.org/html/2304.03442v2#S4) describes Smallville's observations, retrieval, planning and reflection.
 - [MASM roleplay architecture](../CLAUDE.md) informs bounded recent context, persistent background, and witnessed interactions.
 - [MemoryLab](https://github.com/Akshay-2007-1/memorylab) informs the compatible ranking, factual supersession, provenance and separate numerical retrieval evaluation.
+
+## Open commitments and requests
+
+`CommitmentLedger(agent)` extends the bound AgentMemory's same SQLite database without changing the existing memory API. Its declarations are world- and owner-scoped, exact quotes preserve the original speech, and pending items remain durable even when normal recency-ranked recall drops their source. The speaker's undertaking is a reported commitment. A request is separately identifiable and does not establish agreement or a reciprocal promise.
+
+```python
+from masm_memory import CommitmentLedger, MemoryStore
+
+with MemoryStore("worker.sqlite3", owner_agent_id="worker") as store:
+    agent = store.agent("worker", "project")
+    received = store.record_dialogue(
+        "project", "receipt:1", "partner",
+        "I'll send a report if I find a replacement part.",
+        ["worker"], occurred_at=10.0,
+        delivery_metadata={"receiver": "worker", "delivery": "received"},
+    )
+    commitments = CommitmentLedger(agent)
+    record = commitments.declare(
+        "commitment:1", counterpart="partner", relation="undertaking",
+        declaration_event_id=received,
+        declaration_quote="I'll send a report if I find a replacement part.",
+        action_text="send a report", condition_text="if I find a replacement part",
+        action_type="communication",
+    )
+    context, commitment_ids, memory_ids = commitments.render_markdown_context(
+        "A replacement part was discovered."
+    )
+    # The supplied evidence informs the agent's decision; retrieval never
+    # causes a message, modifies the commitment, or proves the condition occurred.
+    commitments.export_markdown("memory-projection")
+```
+
+The adapter chooses an extractive declaration from actual delivered dialogue. Action and condition fragments must be quoted verbatim; an explicit short affirmation may cite an earlier delivered request via `action_event_id` and `condition_event_id`. Own outgoing speech requires trusted recipient metadata; a local submission or private draft is insufficient. English declaration/withdrawal markers conservatively reject greetings and hesitant phrasing. Unclear semantics should stay in the normal dialogue stream.
+
+A pending entry closes only through `resolve(commitment_id, resolution_key, status=..., mode=..., evidence_event_id=..., evidence_quote=...)` and a later scoped event. `fulfilled` with `observed_action` requires actual action evidence by the responsible party; `delivered_action` applies only to communication commitments. The adapter must verify the evidence really implements the declared act. `abandoned` with `declared_change` requires an explicit withdrawal or change of intent from an authorized party. A reported physical accomplishment cannot alone certify a physical action. Resolutions are immutable and idempotent.
+
+`relevant_pending(query, event_id=..., counterpart=..., limit=..., semantic_relevance=...)` performs local lexical relevance over durable pending entries, optionally incorporating the caller's normalized semantic score. It does not call a model. `render_markdown_context(...)` supplies a size-bounded rendering and authentic commitment/source-memory IDs. `export_markdown(root)` writes a complete atomic `commitments.md` projection beside the normal per-agent/world memory files; the database remains canonical.
