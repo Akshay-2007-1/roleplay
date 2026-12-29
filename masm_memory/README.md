@@ -221,3 +221,35 @@ The adapter chooses an extractive declaration from actual delivered dialogue. Ac
 A pending entry closes only through `resolve(commitment_id, resolution_key, status=..., mode=..., evidence_event_id=..., evidence_quote=...)` and a later scoped event. `fulfilled` with `observed_action` requires actual action evidence by the responsible party; `delivered_action` applies only to communication commitments. The adapter must verify the evidence really implements the declared act. `abandoned` with `declared_change` requires an explicit withdrawal or change of intent from an authorized party. A reported physical accomplishment cannot alone certify a physical action. Resolutions are immutable and idempotent.
 
 `relevant_pending(query, event_id=..., counterpart=..., limit=..., semantic_relevance=...)` performs local lexical relevance over durable pending entries, optionally incorporating the caller's normalized semantic score. It does not call a model. `render_markdown_context(...)` supplies a size-bounded rendering and authentic commitment/source-memory IDs. `export_markdown(root)` writes a complete atomic `commitments.md` projection beside the normal per-agent/world memory files; the database remains canonical.
+
+## Spatial knowledge and travel outcomes
+
+`SpatialMemory(agent)` is an optional independent extension in the same scoped database. It accepts ordinary two- or three-dimensional Cartesian coordinates in a caller-defined space (for example, a room, geographic local frame or game dimension). Coordinates only compare inside the same world/space and coordinate convention.
+
+```python
+from masm_memory import MemoryStore, SpatialMemory
+
+with MemoryStore("scout.sqlite3", owner_agent_id="scout") as store:
+    agent = store.agent("scout", "project")
+    spatial = SpatialMemory(agent)
+    eid = store.record_observation(
+        "project", "sensor:1", "Observed fruit at this location.",
+        ["scout"], actor="scout", occurred_at=10.0,
+        payload={"space": "surface", "position": [24, 7]},
+    )
+    place = spatial.record_place(
+        "location:1", place_key="grove-1", label="Fruit grove",
+        description="An observed food source", space="surface",
+        coordinates=(24, 7), coordinate_role="observation_location",
+        source_event_id=eid, evidence_quote="Observed fruit at this location.",
+        coordinate_path=("position",), importance=8,
+    )
+    remembered = spatial.recall_places("food", space="surface", position=(20, 7))
+    spatial.export_markdown("memory-projection")
+```
+
+Observed positions must match a cited, structured coordinate field of a real observation (or verified skill event). Use coordinate role `landmark` for actually measured target positions and `observation_location` for the vantage point where something was observed. The adapter identifies the space and role from its actual sensory data. For `epistemic="reported"`, coordinates must be explicitly quoted from scoped delivered speech from another party. Labels and descriptions are the caller's evidence-linked interpretation; the exact evidence is retained. A report is unconfirmed, even if its coordinates are precise. A newer report cannot invalidate an earlier observation; an observed absence can mark a place obsolete. `place_history(place_key)` retains every revision.
+
+`record_travel(...)` stores an actual attempt against known place revisions. Cite an observed outcome and measured endpoint coordinate path, and include measured start plus origin revision/path for a directed route. For a standalone visit omit the origin. Actual arrival must match destination space and tolerance; declared intention or delivered speech cannot certify movement. `travel_cost` is caller-measured in an explicit unit. Arrivals and actual failures update a Beta(1,1) posterior; interrupted/partial outcomes remain evidence without modifying binary arrival counts. Reverse routes and different cost units remain separate. Revalidation of the same anchored position preserves historical route evidence; relocated or obsolete endpoints make earlier routes stale. No untraversed path is invented.
+
+`recall_places` and `recall_routes` rank current evidence by lexical or caller-supplied normalized semantic relevance, distance, recency, importance, and applicable confidence. `render_markdown_context(...)` returns a bounded text projection and authentic place, travel-attempt, and source-memory IDs. `export_markdown(root)` regenerates complete scoped `places.md` and `routes.md` beside MASM memory. These records support planning at decision times, not motion control, obstacle avoidance or combat ticks. Current navigability and actual travel costs remain the responsibility of the caller's sensors and navigation tools.
