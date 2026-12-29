@@ -1,7 +1,9 @@
 """Mechanism-level memory tests. No model APIs, simulated game, or external data."""
 import hashlib
 import os
+import sqlite3
 import tempfile
+from contextlib import closing
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -266,6 +268,95 @@ class SocietyMemoryTests(unittest.TestCase):
         paired = self.mika.render_markdown_context_with_ids("landmark",params=params,recent=0,max_chars=700,now=30,touch=False)
         self.assertEqual(plain,paired[0])
         self.assertEqual(paired[1],ids)
+
+    def test_private_deliberation_evidence_scope_idempotence_and_projection(self):
+        source_event = self.observation("wood-source","Mika found woodland",when=1)
+        source = self.mika.memories_for_event(source_event)[0]
+        ada_event = self.observation("other-agent","Ada found metal",witnesses=("Ada",),when=1)
+        ada_source = self.ada.memories_for_event(ada_event)[0]
+        previous = self.store.record_observation("desert","distant","Previous world's coordinates",["Mika"],occurred_at=1)
+        previous_source = self.store.agent("Mika","desert").memories_for_event(previous)[0]
+        skill_event = self.store.record_skill_outcome("desert","skill","Mika",goal="tools",strategy="mine",outcome="verified",biome="desert",details={},occurred_at=2)
+        skill_source = next(m for m in self.mika.memories_for_event(skill_event) if m.kind=="skill_experience")
+
+        private = self.mika.record_deliberation("plan-1",decision="Gather wood secretly",intention="Craft an axe",
+                                                rationale="Wood and learned tools can help",source_memory_ids=[source.id,skill_source.id],occurred_at=5)
+        plan = self.mika.memories_for_event(private)[0]
+        self.assertEqual((plan.kind,plan.epistemic),("deliberation","inferred"))
+        self.assertEqual(plan.source_ids,tuple(sorted((source.id,skill_source.id))))
+        self.assertEqual(self.mika.event(private)["payload"]["intention"],"Craft an axe")
+        self.assertEqual(private,self.store.record_deliberation("forest","plan-1","Mika",decision="Gather wood secretly",intention="Craft an axe",
+                                                               rationale="Wood and learned tools can help",source_memory_ids=[skill_source.id,source.id],occurred_at=5))
+        self.assertEqual(len(self.mika.memories_for_event(private)),1)
+        with self.assertRaises(ValueError):
+            self.mika.record_deliberation("plan-1",decision="A different plan",source_memory_ids=[source.id],occurred_at=5)
+        with self.assertRaises(ValueError):
+            self.mika.record_deliberation("foreign-agent",decision="Guess",source_memory_ids=[ada_source.id])
+        with self.assertRaises(ValueError):
+            self.mika.record_deliberation("foreign-world",decision="Guess",source_memory_ids=[previous_source.id])
+        with self.assertRaises(ValueError):
+            self.mika.remember_fact("inventory.axe","Axe has been crafted",[private])
+        self.assertIsNone(self.ada.event(private))
+        self.assertIsNone(self.ada.get_memory(plan.id))
+        self.assertIsNone(self.store.agent("Mika","desert").event(private))
+        self.assertFalse(any(e["id"]==private for e in self.store.observer_events("forest")))
+        audited = next(e for e in self.store.observer_events("forest",include_private=True) if e["id"]==private)
+        self.assertEqual(audited["audience"],["Mika"])
+        self.assertTrue(any(m.id==plan.id for m in self.mika.context("craft axe",now=6)["recent"]))
+        prompt,ids = self.mika.render_markdown_context_with_ids("Gather wood secretly",now=6,max_chars=1800,touch=False)
+        self.assertIn(plan.id,ids)
+        self.assertIn("deliberation; inferred",prompt)
+
+        root = Path(self.temp.name)/"exports"
+        projection = self.mika.export_markdown(root)
+        plans = (projection.directory/"deliberations.md").read_text(encoding="utf-8")
+        self.assertIn("Gather wood secretly",plans)
+        self.assertIn(f"[Memory {source.id}](episodes.md#memory-{source.id})",plans)
+        self.assertIn(f"[Event {private}](deliberations.md#event-{private})",plans)
+        for filename in ("events.md","dialogue.md","episodes.md"):
+            self.assertNotIn("Gather wood secretly",(projection.directory/filename).read_text(encoding="utf-8"))
+        other_projection = self.ada.export_markdown(root)
+        self.assertFalse(any("Gather wood secretly" in path.read_text(encoding="utf-8") for path in other_projection.files))
+        batch,cursor = self.mika.reflection_candidates()
+        self.assertTrue(any(m.id==plan.id for m in batch))
+        self.mika.record_reflection("I should follow the declared plan after gathering resources",[plan.id],through_memory_id=cursor)
+
+    def test_separate_character_database_files(self):
+        with SocietyMemory(Path(self.temp.name)/"personal-ada.sqlite3") as independent:
+            independent.record_deliberation("forest","ada-plan","Ada",decision="Trade mushrooms")
+            self.mika.record_deliberation("mika-plan",decision="Explore the forest")
+            self.assertTrue(independent.agent("Ada","forest").recall("mushrooms",touch=False))
+            self.assertEqual(independent.agent("Mika","forest").recall("explore",touch=False),[])
+            self.assertEqual(self.ada.recall("mushrooms",touch=False),[])
+
+    def test_personal_owner_database_keeps_only_the_owners_memory(self):
+        path = Path(self.temp.name)/"ada-only.sqlite3"
+        with SocietyMemory(path,owner_agent_id="Ada") as personal:
+            event = personal.record_dialogue("forest","received","Mika","Let's trade",["Ada","Bob"],
+                                             delivery_metadata={"receiver":"Ada","channel":"public"})
+            self.assertEqual(personal.owner_agent_id,"Ada")
+            self.assertTrue(personal.agent("Ada","forest").memories_for_event(event))
+            with self.assertRaises(ValueError):
+                personal.agent("Mika","forest")
+            with self.assertRaises(ValueError):
+                personal.record_observation("forest","unreceived","Other observation",["Mika"])
+            with self.assertRaises(ValueError):
+                personal.record_dialogue("forest","wrong-receipt","Mika","Let's trade",["Ada","Bob"],
+                                         delivery_metadata={"receiver":"Bob"})
+            with self.assertRaises(ValueError):
+                personal.record_deliberation("forest","foreign","Mika",decision="Go west")
+        with closing(sqlite3.connect(path)) as db:
+            memory_owners = db.execute("SELECT DISTINCT agent_id FROM memories").fetchall()
+            audience = db.execute("SELECT DISTINCT agent_id FROM event_audience").fetchall()
+            self.assertEqual(memory_owners,[("Ada",)])
+            self.assertEqual(audience,[("Ada",)])
+        with SocietyMemory(path) as reopened:
+            self.assertEqual(reopened.owner_agent_id,"Ada")
+            self.assertEqual(reopened.agent("Ada","forest").event(event)["payload"]["delivery"]["receiver"],"Ada")
+        with self.assertRaises(ValueError):
+            SocietyMemory(path,owner_agent_id="Mika")
+        with self.assertRaises(ValueError):
+            SocietyMemory(self.path,owner_agent_id="Mika")
 
 
 if __name__ == "__main__":

@@ -42,14 +42,57 @@ For reliable replay, use stable unique event keys within each world ID, with the
 
 - `record_observation` records evidence actually observed by the supplied agent IDs. Payloads can contain project-specific structured state.
 - `record_dialogue` records exact delivered utterances and the actual recipient IDs, alongside the speaker. After native delivery acknowledgement, callers may supply `delivery_metadata` with fields such as sender, receiver, channel, message ID, session identity and domain tick. Its verified sender/receiver labels must match the event audience, and receipt fields are stored under `payload['delivery']` beside the authoritative `payload['utterance']`. Replay requires the same receipt payload and audience. The observer can access receipt metadata; the agent's Markdown dialogue projection renders the exact utterance without broadcasting the audience list.
+- `record_deliberation` records a character's declared decision, intention and concise rationale summary, separately from verified actions and speech. It accepts only accessible source-memory IDs and stores an inferred, solo-audience event with immutable replay semantics.
 - `record_skill_outcome` records a completed externally verified task outcome and a location-free, personal transfer record. Its backwards-compatible `goal`, `strategy`, `biome` and `outcome` fields can represent stable task and context labels in any project. Raw details remain scoped to the producing world.
 - `store.agent(agent_id, world_id)` binds retrieval to one character and project scope. `remember_identity` stores pinned configured identity, `remember_fact` updates observed facts and retains their previous values, and `remember_belief` records subjective claims.
 - `recall` returns scored records. `context` provides bounded pinned, recent and recalled groups. Importance, recency, relevance and evidence IDs remain available for explanation and evaluation.
 - `reflection_due` and `reflection_candidates` let a scheduler snapshot recent memories when enough importance accumulates. A caller-generated reflection is stored by `record_reflection` with evidence IDs and the snapshot cursor. Reflections are explicitly inferred. Later events remain pending when reflection is asynchronous.
 - `add_embedding` may index a precomputed normalized vector for a memory. Pass the query vector and its embedding model to recall. The core scans exact cosine candidates for the bound agent and context, using NumPy when available.
-- `observer_events` is the trusted observer's append-order event feed with raw payload, game tick and audience. Give ordinary decision-making code the agent-bound interface.
+- `observer_events` is the trusted observer's append-order event feed with raw payload, game tick and audience. It excludes private deliberations by default; `include_private=True` is reserved for an explicitly authorized personal audit. Give ordinary decision-making code the agent-bound interface.
 
 The dispatcher defines actual visibility and delivery and is the trusted boundary. This library validates source ownership and observation scope, while the caller must validate the content of factual claims against the observed source. Model-generated conclusions are recorded as beliefs or reflections rather than authoritative application state.
+
+## Per-character databases and private deliberations
+
+A world or project can use physically independent SQLite databases for each character. Create a new database with its durable owner binding. Events must be received by that owner; only the owner's memory and audience row are retained in the file. Reopening it preserves that binding and rejects a different owner. Existing unowned databases keep the shared-store behavior.
+
+```text
+runtime/
+  personal/
+    mika.sqlite3
+    ada.sqlite3
+  observer/
+    public-events.sqlite3
+  memory_views/
+    agent-<safe-name>-<digest>/
+      world-<safe-name>-<digest>/
+```
+
+```python
+with MemoryStore("runtime/personal/mika.sqlite3", owner_agent_id="Mika") as personal:
+    personal.record_observation(
+        "forest", "obs:1", "Mika found wood", ["Mika"], occurred_at=10.0,
+    )
+    mika = personal.agent("Mika", "forest")
+    prompt, visible_ids = mika.render_markdown_context_with_ids(
+        "Find tools", now=11.0, touch=True,
+    )
+    # Persist the actual structured decision returned by the planner.
+    mika.record_deliberation(
+        "decision:1",
+        decision="Collect wood",
+        intention="Craft an axe",
+        rationale="Wood is available nearby",
+        source_memory_ids=visible_ids,
+        occurred_at=12.0,
+    )
+    # A later skill trial or observation separately verifies what happened.
+    mika.export_markdown("runtime/memory_views")
+```
+
+The deliberation event records only declared choices, intended actions and an optional concise rationale summary supplied by the controller or model. This is inferred information, so it cannot itself promote a factual slot. Its actor and only audience are the deciding character. It can inform subsequent recall, recent context and evidence-linked reflections. Validate model citations against the actual IDs returned by the rendered context; the store then independently validates agent and world scope. Source memory IDs are local to their originating database, while stable event keys or message IDs can associate the same verified event across separate character files.
+
+To process private dialogue in individual databases, dispatch independently verified receipts to actual owners. The owner store retains only its owner row, and the exact speaker and utterance remain attributed. A recipient's receipt metadata must identify that recipient. For a distinct trusted observer archive, open an unowned database at a separate path and ingest only genuinely public world events. Private deliberations should remain in personal stores; the observer's ordinary feed additionally excludes them. Do not give the planner unrestricted access to the observer archive.
 
 ## Human-readable Markdown memory layout
 
@@ -77,12 +120,13 @@ memory_views/
       knowledge.md    Current facts, inferred beliefs and supersession history
       episodes.md     Witnessed episodes and native skill trials
       dialogue.md     Attributed dialogue memories
+      deliberations.md Private decisions, intentions and evidence
       reflections.md  Inferences with links to source memories
       skills.md       Personal generalized skill experiences
       events.md       Delivered events and literal raw evidence for this world
 ```
 
-Every file retains stable memory or event IDs, epistemic status, relevant timestamps and evidence links. Dialogue is represented as attributed, literal text; the event file includes the exact delivered utterance, with fences that also handle text containing Markdown or HTML. It contains only events the bound agent witnessed in that world. Generalized skill records may refer to earlier-world event IDs without exposing that world's raw locations.
+Every file retains stable memory or event IDs, epistemic status, relevant timestamps and evidence links. Dialogue is represented as attributed, literal text; the event file includes the exact delivered utterance, with fences that also handle text containing Markdown or HTML. It contains only events the bound agent witnessed in that world. Private declared decisions have their own `deliberations.md` evidence section; they are excluded from the witnessed raw `events.md` projection. Generalized skill records may refer to earlier-world event IDs without exposing that world's raw locations.
 
 The default historical limit is 500 records per group; active knowledge and identity stay complete, and visible events cited by exported records are included beyond the recent-event window. Pass `history_limit=None` for a complete projection. Output bytes remain stable while their database snapshot is unchanged. Each file is replaced atomically; the manifest is written last to detect incomplete snapshots or manual changes. A store instance serializes its exports. Designate a single exporter for a shared output root if separate processes use the database.
 

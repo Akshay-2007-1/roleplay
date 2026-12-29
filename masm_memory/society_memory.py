@@ -31,6 +31,10 @@ _WORDS = re.compile(r"[^\W_]+", re.UNICODE)
 _STOPWORDS = frozenset("a an the is are was were of to and in on for with at by from that this i you it".split())
 _SKILL_LABEL = re.compile(r"[a-zA-Z0-9_:/.-]{1,120}\Z")
 _SCHEMA = """
+CREATE TABLE IF NOT EXISTS store_metadata (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY,
     world_id TEXT NOT NULL CHECK (world_id <> ''),
@@ -270,12 +274,12 @@ def _prompt_memory(memory: Memory, hit: MemoryHit | None = None) -> str:
     return f"### Memory {memory.id}\n{metadata}\n\n" + _literal_markdown(memory.text) + "\n"
 
 
-def _project_memory(memory: Memory, locations: dict[int,str], event_ids: set[int]) -> str:
+def _project_memory(memory: Memory, locations: dict[int,str], event_locations: dict[int,str]) -> str:
     def memory_link(mid: int) -> str:
         filename = locations.get(mid)
         return f"[Memory {mid}]({filename}#memory-{mid})" if filename else f"Memory {mid} (outside this projection)"
 
-    evidence = [f"[Event {eid}](events.md#event-{eid})" if eid in event_ids else f"Event {eid} (outside this projection)" for eid in memory.event_ids]
+    evidence = [f"[Event {eid}]({event_locations[eid]}#event-{eid})" if eid in event_locations else f"Event {eid} (outside this projection)" for eid in memory.event_ids]
     evidence.extend(memory_link(mid) for mid in memory.source_ids)
     lines = [f"### Memory {memory.id}",
              f"- Kind `{memory.kind}` · epistemic status `{memory.epistemic}` · {'world' if memory.scope_world else 'general'} scope",
@@ -305,7 +309,8 @@ def _project_event(row: sqlite3.Row) -> str:
         # Store the exact delivered utterance as a literal in addition to the
         # attributed memory summary. Do not expose the referee's audience list.
         return "\n".join(lines) + "\n\nExact delivered utterance\n\n" + _literal_markdown(payload["utterance"]) + "\n"
-    output = "\n".join(lines) + "\n\n" + _literal_markdown(row["text"]) + "\n"
+    annotation = "Private declared decision, inferred status\n\n" if row["kind"] == "deliberation" else ""
+    output = "\n".join(lines) + "\n\n" + annotation + _literal_markdown(row["text"]) + "\n"
     if payload:
         output += "Structured evidence\n\n" + _literal_markdown(json.dumps(payload,ensure_ascii=False,indent=2),"json") + "\n"
     return output
@@ -315,10 +320,15 @@ class SocietyMemory:
     """Local SQLite database and trusted event-ingestion boundary.
 
     Reuse one instance, or open one per process against the same WAL database.
-    Public agent reads go through agent(), never through unrestricted SQL.
+    For physical per-character isolation, create a dedicated database with
+    owner_agent_id. The first owner binding is durable. An unowned shared or
+    observer store retains the original multi-agent behavior.
+    Agent reads go through agent(), never through unrestricted SQL.
     """
 
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, *, owner_agent_id: str | None = None):
+        if owner_agent_id is not None:
+            _nonempty(owner_agent_id,"owner_agent_id")
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self._db = sqlite3.connect(str(path), timeout=10, check_same_thread=False, isolation_level=None)
@@ -329,6 +339,29 @@ class SocietyMemory:
         self._db.execute("PRAGMA journal_mode=WAL")
         self._db.execute("PRAGMA busy_timeout=10000")
         self._db.executescript(_SCHEMA)
+        try:
+            with self._write() as db:
+                binding = db.execute("SELECT value FROM store_metadata WHERE key='owner_agent_id'").fetchone()
+                if binding:
+                    configured = binding["value"] or None
+                    if owner_agent_id is not None and configured != owner_agent_id:
+                        raise ValueError("Store is already bound to a different owner or shared mode")
+                else:
+                    configured = owner_agent_id
+                    if configured is not None:
+                        foreign = db.execute("SELECT 1 FROM memories WHERE agent_id<>? LIMIT 1",(configured,)).fetchone()
+                        foreign_audience = db.execute("SELECT 1 FROM event_audience WHERE agent_id<>? LIMIT 1",(configured,)).fetchone()
+                        if foreign or foreign_audience:
+                            raise ValueError("A personal store cannot adopt records belonging to another character")
+                    db.execute("INSERT INTO store_metadata VALUES('owner_agent_id',?)", (configured or "",))
+                self._owner_agent_id = configured
+        except BaseException:
+            self._db.close()
+            raise
+
+    @property
+    def owner_agent_id(self) -> str | None:
+        return self._owner_agent_id
 
     def close(self):
         with self._lock:
@@ -381,6 +414,12 @@ class SocietyMemory:
         people = sorted({_nonempty(a, "witness") for a in witnesses})
         if not people:
             raise ValueError("An event must have at least one delivery or witness")
+        if self.owner_agent_id is not None:
+            if self.owner_agent_id not in people:
+                raise ValueError("An event must be delivered to the owner of a personal memory store")
+            # Retain just the owner's observation/receipt and memory in their
+            # physical database. The separate referee archive owns public events.
+            people = [self.owner_agent_id]
         stamp = _timestamp(occurred_at)
         priority = _importance(importance)
         body = json.dumps(payload or {}, sort_keys=True, ensure_ascii=False, allow_nan=False)
@@ -394,7 +433,7 @@ class SocietyMemory:
         eid = int(db.execute("""INSERT INTO events(world_id,event_key,kind,actor,text,occurred_at,game_tick,importance,payload)
             VALUES(?,?,?,?,?,?,?,?,?)""", (world_id,event_key,kind,actor,text,stamp,game_tick,priority,body)).lastrowid)
         db.executemany("INSERT INTO event_audience VALUES(?,?)", [(eid, a) for a in people])
-        epistemic = "reported" if kind == "dialogue" else "observed"
+        epistemic = {"dialogue":"reported","deliberation":"inferred"}.get(kind,"observed")
         for agent in people:
             self._add_memory(db,agent,world_id,kind,epistemic,text,priority,stamp,event_ids=(eid,))
         return eid, True
@@ -438,11 +477,57 @@ class SocietyMemory:
             for field in ("receiver","recipient"):
                 if field in delivery and delivery[field] not in audience:
                     raise ValueError("Receipt receiver must be a verified audience member")
+                if (field in delivery and self.owner_agent_id is not None and
+                        self.owner_agent_id != speaker and delivery[field] != self.owner_agent_id):
+                    raise ValueError("A personal store can record its owner's receipt, not another recipient's receipt")
             if delivery:
                 payload["delivery"] = delivery
         with self._write() as db:
             return self._ingest(db,world_id,event_key,"dialogue",f"{speaker} said: {utterance}",
                                 audience,speaker,occurred_at,game_tick,importance,payload)[0]
+
+    def record_deliberation(self, world_id: str, event_key: str, agent_id: str, *,
+                            decision: str, intention: str | None = None, rationale: str | None = None,
+                            source_memory_ids: Sequence[int] = (), occurred_at: float | None = None,
+                            game_tick: int | None = None, importance: float = 5) -> int:
+        """Record an actual private decision, explicit intent and optional concise rationale.
+
+        This is a model or controller's declared choice, not a verified action or
+        hidden reasoning trace. Only the deciding character receives the event.
+        Source IDs must be memories accessible to the character in its current
+        world or general scope. An empty source list is allowed for a decision
+        based solely on live state; its epistemic status remains inferred.
+        """
+        _nonempty(agent_id,"agent_id")
+        _nonempty(world_id,"world_id")
+        _nonempty(decision,"decision")
+        if intention is not None:
+            _nonempty(intention,"intention")
+        if rationale is not None:
+            _nonempty(rationale,"rationale")
+        sources = tuple(source_memory_ids)
+        if any(type(mid) is not int or mid <= 0 for mid in sources):
+            raise ValueError("Deliberation evidence must be positive memory IDs")
+        ids = tuple(sorted(set(sources)))
+        parts = [f"Decision: {decision}"]
+        if intention is not None:
+            parts.append(f"Intention: {intention}")
+        if rationale is not None:
+            parts.append(f"Rationale summary: {rationale}")
+        payload = {"decision":decision,"intention":intention,"rationale":rationale,"source_memory_ids":list(ids)}
+        with self._write() as db:
+            if ids:
+                count = db.execute(f"""SELECT count(*) FROM memories WHERE agent_id=? AND scope_world IN ('',?)
+                    AND id IN ({','.join('?' for _ in ids)})""", (agent_id,world_id,*ids)).fetchone()[0]
+                if count != len(ids):
+                    raise ValueError("Deliberation evidence is outside this agent's current world or general memory")
+            eid,created = self._ingest(db,world_id,event_key,"deliberation","\n".join(parts),(agent_id,),agent_id,
+                                       occurred_at,game_tick,importance,payload)
+            if created and ids:
+                mid = db.execute("""SELECT m.id FROM memories m JOIN memory_events e ON e.memory_id=m.id
+                    WHERE e.event_id=? AND m.agent_id=? AND m.kind='deliberation'""", (eid,agent_id)).fetchone()[0]
+                db.executemany("INSERT INTO memory_sources VALUES(?,?)", [(mid,sid) for sid in ids])
+            return eid
 
     def record_skill_outcome(self, world_id: str, event_key: str, agent_id: str, *, goal: str,
                              strategy: str, outcome: str, biome: str, details: dict,
@@ -463,17 +548,21 @@ class SocietyMemory:
                 self._add_memory(db,agent_id,"","skill_experience","observed",statement,importance,stamp,event_ids=(eid,))
             return eid
 
-    def observer_events(self, world_id: str, *, after_id: int = 0, limit: int = 1000) -> list[dict]:
+    def observer_events(self, world_id: str, *, after_id: int = 0, limit: int = 1000,
+                        include_private: bool = False) -> list[dict]:
         """Trusted referee's append-order timeline, with game timestamps and real recipients.
 
         Use the last returned event ID as the cursor. Gameplay agents should use
-        their bound AgentMemory view instead of this observer interface.
+        their bound AgentMemory view instead of this observer interface. Private
+        deliberations are excluded by default; include_private is for an explicitly
+        authorized audit of a character's private store, separate from public logs.
         """
         _nonempty(world_id,"world_id")
         if after_id < 0 or not 1 <= limit <= 1000:
             raise ValueError("Invalid event page")
         with self._lock:
-            rows = self._db.execute("SELECT * FROM events WHERE world_id=? AND id>? ORDER BY id LIMIT ?", (world_id,after_id,limit)).fetchall()
+            privacy_filter = "" if include_private else " AND kind<>'deliberation'"
+            rows = self._db.execute(f"SELECT * FROM events WHERE world_id=? AND id>?{privacy_filter} ORDER BY id LIMIT ?", (world_id,after_id,limit)).fetchall()
             if not rows:
                 return []
             ids = tuple(r["id"] for r in rows)
@@ -487,7 +576,18 @@ class AgentMemory:
     """A bound agent's view of its memories in a particular scenario or world."""
 
     def __init__(self, store: SocietyMemory, agent_id: str, world_id: str):
+        if store.owner_agent_id is not None and store.owner_agent_id != agent_id:
+            raise ValueError("Cannot bind another character to a personal memory store")
         self._store, self.agent_id, self.world_id = store, agent_id, world_id
+
+    def record_deliberation(self, event_key: str, *, decision: str, intention: str | None = None,
+                            rationale: str | None = None, source_memory_ids: Sequence[int] = (),
+                            occurred_at: float | None = None, game_tick: int | None = None,
+                            importance: float = 5) -> int:
+        """Record this bound character's private decision summary and evidence."""
+        return self._store.record_deliberation(self.world_id,event_key,self.agent_id,decision=decision,intention=intention,
+                                                rationale=rationale,source_memory_ids=source_memory_ids,
+                                                occurred_at=occurred_at,game_tick=game_tick,importance=importance)
 
     def _check_event_sources(self, db, sources: Sequence[int], factual: bool = False):
         if not sources:
@@ -495,8 +595,8 @@ class AgentMemory:
         ids = tuple(dict.fromkeys(sources))
         rows = db.execute(f"""SELECT e.id,e.kind FROM events e JOIN event_audience a ON a.event_id=e.id
             WHERE a.agent_id=? AND e.world_id=? AND e.id IN ({','.join('?' for _ in ids)})""", (self.agent_id,self.world_id,*ids)).fetchall()
-        if len(rows) != len(ids) or (factual and any(r["kind"] == "dialogue" for r in rows)):
-            raise ValueError("Source events must be visible to this agent in its world; a spoken claim can only support a belief")
+        if len(rows) != len(ids) or (factual and any(r["kind"] not in {"observation","skill_outcome"} for r in rows)):
+            raise ValueError("Source events must be visible to this agent in its world; a factual update requires an observed event")
 
     def remember_fact(self, slot: str, text: str, source_event_ids: Sequence[int], *,
                       occurred_at: float | None = None, importance: float = 7, pinned: bool = False) -> int:
@@ -553,12 +653,12 @@ class AgentMemory:
                 AND id IN ({','.join('?' for _ in ids)})""", (self.agent_id,self.world_id,*ids)).fetchall()
             if len(rows) != len(ids):
                 raise ValueError("Reflection evidence is outside this agent's world or memory")
-            raw_candidates = [r["id"] for r in rows if r["scope_world"] == self.world_id and r["kind"] in {"observation","dialogue","skill_outcome"}]
+            raw_candidates = [r["id"] for r in rows if r["scope_world"] == self.world_id and r["kind"] in {"observation","dialogue","skill_outcome","deliberation"}]
             if through_memory_id is None:
                 through_memory_id = max(raw_candidates,default=None)
             if through_memory_id is not None:
                 endpoint = db.execute("""SELECT id FROM memories WHERE agent_id=? AND scope_world=? AND id=?
-                    AND kind IN ('observation','dialogue','skill_outcome')""", (self.agent_id,self.world_id,through_memory_id)).fetchone()
+                    AND kind IN ('observation','dialogue','skill_outcome','deliberation')""", (self.agent_id,self.world_id,through_memory_id)).fetchone()
                 if not endpoint or (raw_candidates and through_memory_id < max(raw_candidates)):
                     raise ValueError("Reflection checkpoint must cover its own-world evidence")
                 db.execute("""INSERT INTO reflection_checkpoints VALUES(?,?,?) ON CONFLICT(agent_id,scope_world)
@@ -572,13 +672,13 @@ class AgentMemory:
         with self._store._lock:
             db = self._store._db
             value = db.execute("""SELECT coalesce(sum(importance),0) FROM memories WHERE agent_id=? AND scope_world=?
-                AND kind IN ('observation','dialogue','skill_outcome') AND id > coalesce((SELECT processed_through FROM reflection_checkpoints
+                AND kind IN ('observation','dialogue','skill_outcome','deliberation') AND id > coalesce((SELECT processed_through FROM reflection_checkpoints
                     WHERE agent_id=? AND scope_world=?),0)""",
                                (self.agent_id,self.world_id,self.agent_id,self.world_id)).fetchone()[0]
             return value >= threshold
 
     def reflection_candidates(self, limit: int = 40) -> tuple[list[Memory], int | None]:
-        """Snapshot unreflected observations; pass its cursor when committing the reflection.
+        """Snapshot unreflected witnessed events and private deliberations; pass its cursor when committing the reflection.
 
         New events received while a model is reflecting remain pending for the
         next batch because committing a reflection advances only to this cursor.
@@ -588,7 +688,7 @@ class AgentMemory:
         with self._store._lock:
             db = self._store._db
             memories = self._hydrate(db,db.execute("""SELECT * FROM memories WHERE agent_id=? AND scope_world=?
-                 AND kind IN ('observation','dialogue','skill_outcome') AND id > coalesce((SELECT processed_through FROM reflection_checkpoints
+                 AND kind IN ('observation','dialogue','skill_outcome','deliberation') AND id > coalesce((SELECT processed_through FROM reflection_checkpoints
                     WHERE agent_id=? AND scope_world=?),0) ORDER BY id LIMIT ?""", (self.agent_id,self.world_id,self.agent_id,self.world_id,limit)))
             return memories, memories[-1].id if memories else None
 
@@ -733,7 +833,7 @@ class AgentMemory:
             pins = self._hydrate(db,db.execute("""SELECT * FROM memories WHERE agent_id=? AND scope_world IN ('',?)
                 AND pinned=1 AND superseded_by IS NULL ORDER BY created_at,id LIMIT 50""", (self.agent_id,self.world_id)))
             window = self._hydrate(db,db.execute("""SELECT * FROM memories WHERE agent_id=? AND scope_world=? AND kind IN
-                ('observation','dialogue','skill_outcome') AND superseded_by IS NULL ORDER BY created_at DESC,id DESC LIMIT ?""",
+                ('observation','dialogue','skill_outcome','deliberation') AND superseded_by IS NULL ORDER BY created_at DESC,id DESC LIMIT ?""",
                                                  (self.agent_id,self.world_id,recent)))
         hits = self.recall(query,now=now,params=params,touch=False,query_vector=query_vector,embedding_model=embedding_model)
         return pins,window,hits
@@ -796,7 +896,7 @@ class AgentMemory:
             return "",()
         pins,window,hits = self._context_candidates(query,now,params,recent,query_vector,embedding_model)
         groups = (("Pinned identity and knowledge",[(m,None) for m in pins]),
-                  ("Recent witnessed events",[(m,None) for m in window]),
+                  ("Recent events and private decisions",[(m,None) for m in window]),
                   ("Recalled experiences",[(h.memory,h) for h in hits]))
         parts = [header]
         used = len(header)
@@ -817,7 +917,7 @@ class AgentMemory:
                 reserved += len(section)
             if accepted:
                 # Select most recent first, but present the recent window chronologically.
-                if title == "Recent witnessed events":
+                if title == "Recent events and private decisions":
                     accepted.reverse()
                 parts.extend([heading,*(section for _,section in accepted)])
                 rendered_ids.extend(mid for mid,_ in accepted)
@@ -850,6 +950,7 @@ class AgentMemory:
             ("knowledge.md","Superseded knowledge","kind IN ('fact','belief') AND superseded_by IS NOT NULL",True),
             ("episodes.md","Observed episodes and skill outcomes","kind IN ('observation','skill_outcome') AND scope_world<>''",True),
             ("dialogue.md","Attributed delivered dialogue","kind='dialogue' AND scope_world<>''",True),
+            ("deliberations.md","Private decisions and intentions","kind='deliberation' AND scope_world<>''",True),
             ("reflections.md","Evidence-linked reflections","kind='reflection' AND scope_world<>''",True),
             ("skills.md","Personal generalized skill experiences","kind='skill_experience' AND scope_world=''",True),
         )
@@ -871,8 +972,9 @@ class AgentMemory:
                     selected.append((filename,title,total,memories))
                 event_filter = "e.world_id=? AND a.agent_id=?"
                 event_args = (self.world_id,self.agent_id)
-                event_count = db.execute(f"SELECT count(*) FROM events e JOIN event_audience a ON a.event_id=e.id WHERE {event_filter}",event_args).fetchone()[0]
-                query = f"SELECT e.* FROM events e JOIN event_audience a ON a.event_id=e.id WHERE {event_filter} ORDER BY e.occurred_at DESC,e.id DESC"
+                event_count = db.execute(f"SELECT count(*) FROM events e JOIN event_audience a ON a.event_id=e.id WHERE {event_filter} AND e.kind<>'deliberation'",event_args).fetchone()[0]
+                private_count = db.execute(f"SELECT count(*) FROM events e JOIN event_audience a ON a.event_id=e.id WHERE {event_filter} AND e.kind='deliberation'",event_args).fetchone()[0]
+                query = f"SELECT e.* FROM events e JOIN event_audience a ON a.event_id=e.id WHERE {event_filter} AND e.kind<>'deliberation' ORDER BY e.occurred_at DESC,e.id DESC"
                 rows = db.execute(query+" LIMIT ?",(*event_args,history_limit)) if history_limit is not None else db.execute(query,event_args)
                 event_rows.update((r["id"],r) for r in rows)
                 referenced = sorted({eid for _,_,_,memories in selected for memory in memories for eid in memory.event_ids} - event_rows.keys())
@@ -887,22 +989,28 @@ class AgentMemory:
                 raise
 
         location = {memory.id:filename for filename,_,_,memories in selected for memory in memories}
+        event_locations = {eid:("deliberations.md" if row["kind"] == "deliberation" else "events.md") for eid,row in event_rows.items()}
         documents: dict[str,str] = {}
         totals = []
         for filename,title,total,memories in selected:
             if filename not in documents:
                 documents[filename] = f"# {filename.removesuffix('.md').capitalize()}\n\nGenerated from this agent's scoped database records.\n\n"
             body = f"## {title}\n\nIncluded {len(memories)} of {total} records.\n\n"
-            body += "".join(_project_memory(memory,location,event_rows.keys()) for memory in memories)
+            body += "".join(_project_memory(memory,location,event_locations) for memory in memories)
             documents[filename] += body
             totals.append((title,filename,len(memories),total))
-        documents["events.md"] = (f"# Witnessed event evidence\n\nIncluded {len(event_rows)} of {event_count} visible events, including referenced evidence.\n\n" +
-                                   "".join(_project_event(row) for row in sorted(event_rows.values(),key=lambda r:(r["occurred_at"],r["id"]))))
+        ordinary = sorted((row for row in event_rows.values() if row["kind"] != "deliberation"),key=lambda r:(r["occurred_at"],r["id"]))
+        private = sorted((row for row in event_rows.values() if row["kind"] == "deliberation"),key=lambda r:(r["occurred_at"],r["id"]))
+        documents["events.md"] = (f"# Witnessed event evidence\n\nIncluded {len(ordinary)} of {event_count} visible events, including referenced evidence.\n\n" +
+                                   "".join(_project_event(row) for row in ordinary))
+        documents["deliberations.md"] += (f"## Private deliberation evidence\n\nIncluded {len(private)} of {private_count} declared decision events.\n\n" +
+                                            "".join(_project_event(row) for row in private))
         manifest = "# Agent memory projection\n\nSQLite is the durable memory source. These files form a readable snapshot and may be regenerated. Update validated facts through the memory API. Keep human-only annotations in a separate file.\n\n"
         manifest += _literal_markdown(json.dumps({"agent_id":self.agent_id,"world_id":self.world_id,"history_limit":history_limit},ensure_ascii=False,indent=2),"json") + "\n"
         manifest += "| Section | File | Included | Total |\n| --- | --- | ---: | ---: |\n"
         manifest += "".join(f"| {title} | [{filename}]({filename}) | {included} | {total} |\n" for title,filename,included,total in totals)
-        manifest += f"| Witnessed events | [events.md](events.md) | {len(event_rows)} | {event_count} |\n\n"
+        manifest += f"| Witnessed events | [events.md](events.md) | {len(ordinary)} | {event_count} |\n"
+        manifest += f"| Private decision evidence | [deliberations.md](deliberations.md) | {len(private)} | {private_count} |\n\n"
         manifest += "## Snapshot file hashes\n\nThe manifest is replaced after all other files. Verify these hashes to detect edited or partially updated snapshots.\n\n| File | SHA-256 |\n| --- | --- |\n"
         data = {name:body.encode("utf-8") for name,body in documents.items()}
         for name,contents in data.items():
