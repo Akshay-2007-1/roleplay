@@ -269,6 +269,56 @@ class SocietyMemoryTests(unittest.TestCase):
         self.assertEqual(plain,paired[0])
         self.assertEqual(paired[1],ids)
 
+    def test_bounded_markdown_reserves_relevant_old_evidence_before_large_persona_and_recents(self):
+        self.mika.remember_identity("role","Resourceful explorer with many interests. " * 36,occurred_at=0)
+        eid=self.observation("wanted","Find the reserve iron tools in the hidden amethyst chest by the basalt bridge.",when=1)
+        wanted=self.mika.memories_for_event(eid)[0]
+        for n in range(8):
+            self.observation(f"recent-{n}", "Recent unrelated dangerous hostile sighting. " * 9,when=100000+n)
+        wrong=self.store.record_observation("desert","wrong-world","Reserve iron tools in hidden amethyst chest by basalt bridge.",
+                                            ["Mika"],occurred_at=100009)
+        query="Where are the reserve iron tools in the hidden amethyst chest by the basalt bridge?"
+        params=RetrievalParams(alpha=.5,beta=.5,gamma=1,k=8)
+        for budget,recent in ((2800,4),(2400,4),(1200,6),(800,6)):
+            with self.subTest(budget=budget):
+                text,ids=self.mika.render_markdown_context_with_ids(query,params=params,now=100010,
+                    recent=recent,max_chars=budget,touch=False)
+                self.assertLessEqual(len(text),budget)
+                self.assertIn(wanted.id,ids)
+                self.assertIn("hidden amethyst chest",text)
+                self.assertEqual(len(ids),len(set(ids)))
+                self.assertNotIn(f"events={wrong}\n",text)
+        self.assertEqual(self.mika.get_memory(wanted.id).last_accessed,1)
+        self.mika.render_markdown_context_with_ids(query,params=params,now=100011,max_chars=800,touch=True)
+        self.assertEqual(self.mika.get_memory(wanted.id).last_accessed,100011)
+
+    def test_two_fitting_relevant_records_survive_competing_recent_context(self):
+        self.mika.remember_identity("role", "Character background. " * 70, occurred_at=0)
+        first = self.observation("barter-old", "Flint took my axe during our barter and never delivered the agreed payment.", when=1)
+        second = self.observation("barter-other", "I considered a barter agreement at a merchant stall, but no exchange was made.", when=2)
+        expected = {self.mika.memories_for_event(event)[0].id for event in (first, second)}
+        for n in range(6):
+            self.observation(f"recent-filler-{n}", "Unrelated terrain observation. " * 20, when=100000+n)
+        for budget in (900, 1100, 2800):
+            text, ids = self.mika.render_markdown_context_with_ids("barter agreement payment axe", now=100010,
+                                                                  recent=6, max_chars=budget, touch=False)
+            self.assertLessEqual(len(text), budget)
+            self.assertTrue(expected.issubset(ids))
+
+    def test_tight_budget_can_omit_scores_without_truncating_reserved_evidence(self):
+        statement="Hidden reserve iron at the basalt bridge."
+        eid=self.observation("short","Hidden reserve iron at the basalt bridge.",when=1)
+        wanted=self.mika.memories_for_event(eid)[0]
+        for n in range(6):
+            self.observation(f"recent-{n}", "Unrelated trail observation. " * 30,when=500+n)
+        text,ids=self.mika.render_markdown_context_with_ids(statement,now=1000,recent=6,max_chars=340,touch=False)
+        self.assertIn(wanted.id,ids)
+        self.assertIn(statement,text)
+        self.assertIn(f"events={eid}",text)
+        self.assertIn("created=1.000000",text)
+        self.assertNotIn("relevance=",text)
+        self.assertLessEqual(len(text),340)
+
     def test_private_deliberation_evidence_scope_idempotence_and_projection(self):
         source_event = self.observation("wood-source","Mika found woodland",when=1)
         source = self.mika.memories_for_event(source_event)[0]

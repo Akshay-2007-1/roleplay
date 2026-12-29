@@ -884,8 +884,13 @@ class AgentMemory:
 
         The entire result, including headings, evidence IDs and score components,
         fits max_chars. This is a character limit, rather than model tokens. A
-        record that cannot fit is omitted as a whole; only rendered memories
-        receive an access-time update. Observation text stays literal evidence.
+        record that cannot fit is omitted as a whole. When relevance participates
+        in ranking, reserve space for up to two strong relevant results that fit
+        among the bounded recall hits before filling identity and recent groups.
+        At tight budgets the reserved results may omit numerical ranking diagnostics
+        while preserving its full text, factual status, timestamp and provenance.
+        Only rendered memories receive an access-time update. Observation text
+        stays literal evidence.
         The separate ID tuple is authoritative for validating model citations;
         it is generated from selected memory objects, never parsed from text.
         """
@@ -898,30 +903,60 @@ class AgentMemory:
         groups = (("Pinned identity and knowledge",[(m,None) for m in pins]),
                   ("Recent events and private decisions",[(m,None) for m in window]),
                   ("Recalled experiences",[(h.memory,h) for h in hits]))
-        parts = [header]
         used = len(header)
         seen: set[int] = set()
-        rendered_ids = []
-        for title,candidates in groups:
-            heading = f"## {title}\n\n"
-            accepted = []
-            reserved = len(heading)
+        headings = [f"## {title}\n\n" for title,_ in groups]
+        selected = [{} for _ in groups]
+
+        def accept(group_index, memory, hit, *, compact=False):
+            nonlocal used
+            if memory.id in seen:
+                return False
+            section = _prompt_memory(memory,None if compact else hit)
+            cost = len(section) + (0 if selected[group_index] else len(headings[group_index]))
+            if used + cost > max_chars:
+                return False
+            selected[group_index][memory.id] = section
+            seen.add(memory.id)
+            used += cost
+            return True
+
+        # A large persona and recent observations can otherwise consume the
+        # budget before any older relevant evidence is considered. Preserve the
+        # ranking candidate set, citations, and display groups while giving two
+        # query-relevant results a chance to fit. A plausible distractor should
+        # not consume the entire allocation for historical evidence.
+        if params.gamma > 0:
+            placement = {}
+            for index,(_,candidates) in enumerate(groups):
+                for memory,hit in candidates:
+                    placement.setdefault(memory.id,(index,memory,hit))
+            reserved_count = 0
+            for hit in sorted(hits,key=lambda h:(h.relevance,h.score),reverse=True):
+                if hit.relevance <= 0:
+                    break
+                candidate = placement[hit.memory.id]
+                if accept(*candidate) or (candidate[2] is not None and accept(*candidate,compact=True)):
+                    reserved_count += 1
+                    if reserved_count >= 2:
+                        break
+
+        for index,(_,candidates) in enumerate(groups):
             for memory,hit in candidates:
-                if memory.id in seen:
-                    continue
-                section = _prompt_memory(memory,hit)
-                if used + reserved + len(section) > max_chars:
-                    continue
-                accepted.append((memory.id,section))
-                seen.add(memory.id)
-                reserved += len(section)
+                accept(index,memory,hit)
+
+        parts = [header]
+        rendered_ids = []
+        for index,(title,candidates) in enumerate(groups):
+            # Present the reservation in its normal ordered group.
+            accepted = [(memory.id,selected[index][memory.id])
+                        for memory,_ in candidates if memory.id in selected[index]]
             if accepted:
                 # Select most recent first, but present the recent window chronologically.
                 if title == "Recent events and private decisions":
                     accepted.reverse()
-                parts.extend([heading,*(section for _,section in accepted)])
+                parts.extend([headings[index],*(section for _,section in accepted)])
                 rendered_ids.extend(mid for mid,_ in accepted)
-                used += reserved
         if touch:
             self._touch_memories(seen,now)
         return "".join(parts),tuple(rendered_ids)
