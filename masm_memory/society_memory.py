@@ -408,19 +408,41 @@ class SocietyMemory:
 
     def record_dialogue(self, world_id: str, event_key: str, speaker: str, utterance: str,
                         delivered_to: Iterable[str], *, occurred_at: float | None = None,
-                        game_tick: int | None = None, importance: float = 4) -> int:
+                        game_tick: int | None = None, importance: float = 4,
+                        delivery_metadata: dict | None = None) -> int:
         """Persist the exact emitted utterance once for the speaker and actual recipients.
 
         Call after delivery acknowledgement, with no drafted or unreceived text.
         The statement is a report attributed to its speaker, not a verified fact.
+        Optional verified receipt metadata is stored separately from the utterance.
+        Its sender and receiver, when present, must match the trusted audience.
+        Replays require an identical receipt payload, as for other immutable events.
         """
         speaker = _nonempty(speaker,"speaker")
         utterance = _nonempty(utterance,"utterance")
         if isinstance(delivered_to,str):
             raise ValueError("Pass a collection of recipient IDs")
+        recipients = tuple(delivered_to)
+        audience = (speaker,*recipients)
+        payload = {"utterance":utterance}
+        if delivery_metadata is not None:
+            if not isinstance(delivery_metadata,dict):
+                raise ValueError("Delivery metadata must be a dictionary")
+            delivery = dict(delivery_metadata)
+            if "utterance" in delivery:
+                if delivery.pop("utterance") != utterance:
+                    raise ValueError("Receipt utterance must agree with the authoritative utterance")
+            for field in ("sender","speaker"):
+                if field in delivery and delivery[field] != speaker:
+                    raise ValueError("Receipt sender must match the speaker")
+            for field in ("receiver","recipient"):
+                if field in delivery and delivery[field] not in audience:
+                    raise ValueError("Receipt receiver must be a verified audience member")
+            if delivery:
+                payload["delivery"] = delivery
         with self._write() as db:
             return self._ingest(db,world_id,event_key,"dialogue",f"{speaker} said: {utterance}",
-                                (speaker,*delivered_to),speaker,occurred_at,game_tick,importance,{"utterance":utterance})[0]
+                                audience,speaker,occurred_at,game_tick,importance,payload)[0]
 
     def record_skill_outcome(self, world_id: str, event_key: str, agent_id: str, *, goal: str,
                              strategy: str, outcome: str, biome: str, details: dict,

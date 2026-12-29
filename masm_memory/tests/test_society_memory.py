@@ -59,6 +59,24 @@ class SocietyMemoryTests(unittest.TestCase):
         self.assertIsNone(desert.event(eid))
         self.assertEqual(self.ada.recall("farm",touch=False),[])
 
+    def test_verified_dialogue_receipt_metadata_is_scoped_and_idempotent(self):
+        receipt = {"sender":"Mika","receiver":"Ada","channel":"whisper","message_id":"signed-1","tick":30}
+        event = self.store.record_dialogue("forest","receipt-1","Mika","Secret plan",["Ada"],occurred_at=5,delivery_metadata=receipt)
+        payload = self.ada.event(event)["payload"]
+        self.assertEqual(payload["utterance"],"Secret plan")
+        self.assertEqual(payload["delivery"],receipt)
+        self.assertIsNone(self.store.agent("Eve","forest").event(event))
+        self.assertEqual(self.store.observer_events("forest")[0]["payload"]["delivery"],receipt)
+        same = self.store.record_dialogue("forest","receipt-1","Mika","Secret plan",["Ada"],occurred_at=5,delivery_metadata=dict(reversed(list(receipt.items()))))
+        self.assertEqual(event,same)
+        with self.assertRaises(ValueError):
+            self.store.record_dialogue("forest","receipt-1","Mika","Secret plan",["Ada"],occurred_at=5,delivery_metadata={**receipt,"message_id":"changed"})
+        with self.assertRaises(ValueError):
+            self.store.record_dialogue("forest","receipt-2","Mika","Secret plan",["Ada"],delivery_metadata={**receipt,"receiver":"Eve"})
+        with self.assertRaises(ValueError):
+            self.store.record_dialogue("forest","receipt-3","Mika","Secret plan",["Ada"],delivery_metadata={"utterance":"different"})
+        self.assertEqual(len(self.ada.recall("secret",touch=False)),1)
+
     def test_fact_updates_and_out_of_order_delivery(self):
         first = self.observation("inv1","Inventory contained 2 bread",when=10)
         old = self.mika.remember_fact("inventory.bread","I have 2 bread",[first],occurred_at=10,pinned=True)
