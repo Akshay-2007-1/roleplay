@@ -94,6 +94,45 @@ The deliberation event records only declared choices, intended actions and an op
 
 To process private dialogue in individual databases, dispatch independently verified receipts to actual owners. The owner store retains only its owner row, and the exact speaker and utterance remain attributed. A recipient's receipt metadata must identify that recipient. For a distinct trusted observer archive, open an unowned database at a separate path and ingest only genuinely public world events. Private deliberations should remain in personal stores; the observer's ordinary feed additionally excludes them. Do not give the planner unrestricted access to the observer archive.
 
+## Global knowledge and hierarchical groups
+
+`WorldMemory` is a trusted, optional event router. Its state database maintains an active roster, immutable dispatch IDs and current group affiliations. It routes actual observations and acknowledged deliveries into the owner's personal databases. Register individually owner-bound stores and keep any observer archive separate.
+
+```python
+from masm_memory import MemoryStore, WorldMemory
+
+with MemoryStore("runtime/personal/mika.sqlite3", owner_agent_id="Mika") as mika, \
+     MemoryStore("runtime/personal/ada.sqlite3", owner_agent_id="Ada") as ada, \
+     MemoryStore("runtime/observer.sqlite3") as observer:
+    with WorldMemory("runtime/world-routing.sqlite3", "forest",
+                     {"Mika": mika, "Ada": ada}, observer_store=observer) as world:
+        world.set_active_roster(["Mika", "Ada"])
+        world.record_observation("saw-ore", "Ore was spotted", ["Mika"])
+        world.record_dialogue("broadcast", "Mika", "The bridge is open", ["Ada"],
+                              share_globally=True)
+        world.create_group("formed", "miners", "Miners", ["Mika", "Ada"])
+        world.create_group("formed-sub", "scouts", "Scouts", ["Mika"],
+                           parent_id="miners")
+        print(world.affiliations("Mika"))
+        world.export_global_markdown("runtime/world_public")
+```
+
+An event enters global memory only when all three conditions hold.
+
+1. The trusted caller explicitly marks it `share_globally=True` after confirming a public/worldwide occurrence.
+2. At least two characters are active.
+3. Every member of the active roster at that occurrence is in the actual informed audience.
+
+The default flag is false. Partial-routed events always remain outside global history, including intended broadcasts that did not reach everyone. Actual witness/recipient details remain intact in their owner-bound personal memories and the independent observer archive. Global history preserves the exact shared event text and its actor, timestamp, domain tick and delivery-roster evidence; per-recipient receipt metadata and unshared raw details remain with personal/observer records. Each capture uses a stable event key. A recoverable partial dispatch can be replayed idempotently, with the original roster and eligibility preserved even if the roster later changes.
+
+The atomic `global.md` export is a complete historical timeline of events proven worldwide at their occurrence. It includes a current-shared index, so a newly active character cannot silently gain old public knowledge. `currently_shared_events()` returns the global records actually known by the entire current roster and `global_events_for(agent_id)` returns only those actually delivered to that character. Planner memory remains individually scoped. Give the trusted coordinator file and complete historical export to the observer, not directly to an agent.
+
+Call `create_group`, `join_group` and `leave_group` only after actual acceptance or departure. Each group has a stable ID and optional immutable parent group. Subgroup members must already belong to their parent; a parent departure requires leaving its subgroups first. The affected characters always receive their own membership event, and other witnesses are included only when they actually received it. An agent's own current affiliation lookup exposes its memberships and parent links. Membership never grants retroactive access to prior group events or conversations. The private coordinator state tracks affiliations; it is not an unrestricted agent-visible directory. No private deliberation is routed to global memory.
+
+```bash
+python -m unittest discover -s masm_memory/tests -v
+```
+
 ## Human-readable Markdown memory layout
 
 SQLite holds durable event IDs, scoped knowledge, supersession, reflection checkpoints and retrieval indexes. The Markdown files are deterministic, regenerable views of these records. Agent or observer applications can generate them on demand, inspect the files, and change current facts through the validated API with source evidence. Do not import arbitrary edits to the views as authoritative events. Keep human-only annotations in a separate file such as `personal-notes.md`; exports update only the managed projection files.
