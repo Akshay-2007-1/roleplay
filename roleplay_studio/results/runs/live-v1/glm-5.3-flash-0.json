@@ -1,0 +1,2428 @@
+{
+  "model": "glm-5.3-flash",
+  "session_id": "7e67475059934693b872b2d599c3abbd",
+  "seed": 0,
+  "semantic": true,
+  "turns": [
+    {
+      "turn": 1,
+      "elapsed": 29.671,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-001"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "elapsed": 6.211,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 936,
+              "total_tokens": 1269,
+              "completion_tokens": 333,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 232
+              }
+            },
+            "seconds": 3.6088444000051823,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 1875,
+            "memory_count": 3
+          },
+          "turn_id": "bench-002"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "elapsed": 24.403,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1185,
+              "total_tokens": 1680,
+              "completion_tokens": 495,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 392
+              }
+            },
+            "seconds": 5.567260800002259,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 2727,
+            "memory_count": 6
+          },
+          "turn_id": "bench-003"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "elapsed": 20.882,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-004"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "elapsed": 20.954,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1483,
+              "total_tokens": 2000,
+              "completion_tokens": 517,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 387
+              }
+            },
+            "seconds": 6.8011105000041425,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 3798,
+            "memory_count": 10
+          },
+          "turn_id": "bench-005"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "elapsed": 15.233,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1467,
+              "total_tokens": 2004,
+              "completion_tokens": 537,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 430
+              }
+            },
+            "seconds": 7.2923106999951415,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 3788,
+            "memory_count": 10
+          },
+          "turn_id": "bench-006"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "elapsed": 21.359,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1653,
+              "total_tokens": 2126,
+              "completion_tokens": 473,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 360
+              }
+            },
+            "seconds": 6.461594899999909,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 4415,
+            "memory_count": 12
+          },
+          "turn_id": "bench-007"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "elapsed": 20.756,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-008"
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "elapsed": 20.747,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-009"
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "elapsed": 6.897,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2194,
+              "total_tokens": 2657,
+              "completion_tokens": 463,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 339
+              }
+            },
+            "seconds": 5.356036400000448,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 6263,
+            "memory_count": 18
+          },
+          "turn_id": "bench-010"
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "elapsed": 7.93,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2450,
+              "total_tokens": 2919,
+              "completion_tokens": 469,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 336
+              }
+            },
+            "seconds": 5.891838899988215,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 7115,
+            "memory_count": 20
+          },
+          "turn_id": "bench-011"
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "elapsed": 19.464,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-012"
+        }
+      ]
+    },
+    {
+      "turn": 13,
+      "elapsed": 19.001,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-013"
+        }
+      ]
+    },
+    {
+      "turn": 14,
+      "elapsed": 13.943,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2620,
+              "total_tokens": 3068,
+              "completion_tokens": 448,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 311
+              }
+            },
+            "seconds": 6.382009000008111,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 7760,
+            "memory_count": 22
+          },
+          "turn_id": "bench-014"
+        }
+      ]
+    },
+    {
+      "turn": 15,
+      "elapsed": 10.929,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2920,
+              "total_tokens": 3380,
+              "completion_tokens": 460,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 344
+              }
+            },
+            "seconds": 4.954077200003667,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 8734,
+            "memory_count": 24
+          },
+          "turn_id": "bench-015"
+        }
+      ]
+    },
+    {
+      "turn": 16,
+      "elapsed": 21.292,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-016"
+        }
+      ]
+    },
+    {
+      "turn": 17,
+      "elapsed": 20.754,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-017"
+        }
+      ]
+    },
+    {
+      "turn": 18,
+      "elapsed": 14.11,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2633,
+              "total_tokens": 3169,
+              "completion_tokens": 536,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 393
+              }
+            },
+            "seconds": 6.207179599994561,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 7806,
+            "memory_count": 22
+          },
+          "turn_id": "bench-018"
+        }
+      ]
+    },
+    {
+      "turn": 19,
+      "elapsed": 21.47,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3051,
+              "total_tokens": 3580,
+              "completion_tokens": 529,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 387
+              }
+            },
+            "seconds": 5.7600157000124454,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9274,
+            "memory_count": 25
+          },
+          "turn_id": "bench-019"
+        }
+      ]
+    },
+    {
+      "turn": 20,
+      "elapsed": 20.827,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-020"
+        }
+      ]
+    },
+    {
+      "turn": 21,
+      "elapsed": 22.517,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3066,
+              "total_tokens": 3572,
+              "completion_tokens": 506,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 393
+              }
+            },
+            "seconds": 6.22742080000171,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9339,
+            "memory_count": 25
+          },
+          "turn_id": "bench-021"
+        }
+      ]
+    },
+    {
+      "turn": 22,
+      "elapsed": 20.788,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [
+        {
+          "actor": "hirata",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "hirata",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-022"
+        }
+      ]
+    },
+    {
+      "turn": 23,
+      "elapsed": 19.914,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [
+        {
+          "actor": "kushida",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "kushida",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-023"
+        }
+      ]
+    },
+    {
+      "turn": 24,
+      "elapsed": 20.834,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-024"
+        }
+      ]
+    },
+    {
+      "turn": 25,
+      "elapsed": 7.553,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3222,
+              "total_tokens": 3643,
+              "completion_tokens": 421,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 286
+              }
+            },
+            "seconds": 5.421879600005923,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9584,
+            "memory_count": 28
+          },
+          "turn_id": "bench-025"
+        }
+      ]
+    },
+    {
+      "turn": 26,
+      "elapsed": 20.247,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [
+        {
+          "actor": "hirata",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "hirata",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-026"
+        }
+      ]
+    },
+    {
+      "turn": 27,
+      "elapsed": 23.224,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [
+        {
+          "actor": "kushida",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "kushida",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-027"
+        }
+      ]
+    },
+    {
+      "turn": 28,
+      "elapsed": 17.94,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2946,
+              "total_tokens": 3477,
+              "completion_tokens": 531,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 386
+              }
+            },
+            "seconds": 5.45199980000325,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 8551,
+            "memory_count": 27
+          },
+          "turn_id": "bench-028"
+        }
+      ]
+    },
+    {
+      "turn": 29,
+      "elapsed": 21.465,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-029"
+        }
+      ]
+    },
+    {
+      "turn": 30,
+      "elapsed": 13.286,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2682,
+              "total_tokens": 3061,
+              "completion_tokens": 379,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 276
+              }
+            },
+            "seconds": 5.243769099994097,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 7695,
+            "memory_count": 24
+          },
+          "turn_id": "bench-030"
+        }
+      ]
+    },
+    {
+      "turn": 31,
+      "elapsed": 17.703,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [
+        {
+          "actor": "kushida",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "kushida",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-031"
+        }
+      ]
+    },
+    {
+      "turn": 32,
+      "elapsed": 18.93,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-032"
+        }
+      ]
+    },
+    {
+      "turn": 33,
+      "elapsed": 6.017,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 925,
+              "total_tokens": 1309,
+              "completion_tokens": 384,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 276
+              }
+            },
+            "seconds": 4.388787000003504,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 1831,
+            "memory_count": 3
+          },
+          "turn_id": "bench-033"
+        }
+      ]
+    },
+    {
+      "turn": 34,
+      "elapsed": 7.467,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1123,
+              "total_tokens": 1626,
+              "completion_tokens": 503,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 374
+              }
+            },
+            "seconds": 5.863347400008934,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 2552,
+            "memory_count": 6
+          },
+          "turn_id": "bench-034"
+        }
+      ]
+    },
+    {
+      "turn": 35,
+      "elapsed": 7.89,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3279,
+              "total_tokens": 3748,
+              "completion_tokens": 469,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 332
+              }
+            },
+            "seconds": 5.832541399999172,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9948,
+            "memory_count": 30
+          },
+          "turn_id": "bench-035"
+        }
+      ]
+    },
+    {
+      "turn": 36,
+      "elapsed": 21.291,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-036"
+        }
+      ]
+    },
+    {
+      "turn": 37,
+      "elapsed": 19.525,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [
+        {
+          "actor": "yukimura",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "yukimura",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-037"
+        }
+      ]
+    },
+    {
+      "turn": 38,
+      "elapsed": 19.036,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [
+        {
+          "actor": "shiina",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "shiina",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-038"
+        }
+      ]
+    },
+    {
+      "turn": 39,
+      "elapsed": 8.845,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3207,
+              "total_tokens": 3695,
+              "completion_tokens": 488,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 372
+              }
+            },
+            "seconds": 6.715095499996096,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9649,
+            "memory_count": 29
+          },
+          "turn_id": "bench-039"
+        }
+      ]
+    },
+    {
+      "turn": 40,
+      "elapsed": 22.078,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-040"
+        }
+      ]
+    },
+    {
+      "turn": 41,
+      "elapsed": 7.01,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2205,
+              "total_tokens": 2652,
+              "completion_tokens": 447,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 314
+              }
+            },
+            "seconds": 4.916854899987811,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 6373,
+            "memory_count": 18
+          },
+          "turn_id": "bench-041"
+        }
+      ]
+    },
+    {
+      "turn": 42,
+      "elapsed": 8.7,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2526,
+              "total_tokens": 3036,
+              "completion_tokens": 510,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 381
+              }
+            },
+            "seconds": 6.367224000001443,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 7486,
+            "memory_count": 21
+          },
+          "turn_id": "bench-042"
+        }
+      ]
+    },
+    {
+      "turn": 43,
+      "elapsed": 18.938,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [
+        {
+          "actor": "hirata",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "hirata",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-043"
+        }
+      ]
+    },
+    {
+      "turn": 44,
+      "elapsed": 7.859,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3354,
+              "total_tokens": 3802,
+              "completion_tokens": 448,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 338
+              }
+            },
+            "seconds": 5.441818600011175,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 10030,
+            "memory_count": 32
+          },
+          "turn_id": "bench-044"
+        }
+      ]
+    },
+    {
+      "turn": 45,
+      "elapsed": 27.338,
+      "responders": [
+        "yukimura",
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2854,
+              "total_tokens": 3384,
+              "completion_tokens": 530,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 398
+              }
+            },
+            "seconds": 6.018811800007825,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 8582,
+            "memory_count": 24
+          },
+          "turn_id": "bench-045"
+        },
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-045"
+        }
+      ]
+    },
+    {
+      "turn": 46,
+      "elapsed": 22.793,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [
+        {
+          "actor": "shiina",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "shiina",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-046"
+        }
+      ]
+    },
+    {
+      "turn": 47,
+      "elapsed": 21.666,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3158,
+              "total_tokens": 3637,
+              "completion_tokens": 479,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "seconds": 6.004659099999117,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9460,
+            "memory_count": 28
+          },
+          "turn_id": "bench-047"
+        }
+      ]
+    },
+    {
+      "turn": 48,
+      "elapsed": 21.805,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-048"
+        }
+      ]
+    },
+    {
+      "turn": 49,
+      "elapsed": 6.123,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3163,
+              "total_tokens": 3612,
+              "completion_tokens": 449,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 345
+              }
+            },
+            "seconds": 4.362455299997237,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9571,
+            "memory_count": 27
+          },
+          "turn_id": "bench-049"
+        }
+      ]
+    },
+    {
+      "turn": 50,
+      "elapsed": 21.29,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-050"
+        }
+      ],
+      "probe": {
+        "name": "mundane_detail_50",
+        "actor": "horikita",
+        "expect": [
+          "barley",
+          "no sugar"
+        ],
+        "forbidden": [],
+        "memory": [
+          "barley tea",
+          "no sugar"
+        ],
+        "actual": "",
+        "passed": false,
+        "error": "no response",
+        "original_passed": false,
+        "found": {
+          "barley": false,
+          "no sugar": false
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "scoring_version": 2
+      }
+    },
+    {
+      "turn": 51,
+      "elapsed": 7.641,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3326,
+              "total_tokens": 3740,
+              "completion_tokens": 414,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 269
+              }
+            },
+            "seconds": 5.329803299988271,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9978,
+            "memory_count": 32
+          },
+          "turn_id": "bench-051"
+        }
+      ]
+    },
+    {
+      "turn": 52,
+      "elapsed": 19.612,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-052"
+        }
+      ]
+    },
+    {
+      "turn": 53,
+      "elapsed": 20.464,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3024,
+              "total_tokens": 3520,
+              "completion_tokens": 496,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 360
+              }
+            },
+            "seconds": 6.135755099996459,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9041,
+            "memory_count": 26
+          },
+          "turn_id": "bench-053"
+        }
+      ]
+    },
+    {
+      "turn": 54,
+      "elapsed": 6.725,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3279,
+              "total_tokens": 3597,
+              "completion_tokens": 318,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 210
+              }
+            },
+            "seconds": 3.9653738000051817,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9872,
+            "memory_count": 29
+          },
+          "turn_id": "bench-054"
+        }
+      ]
+    },
+    {
+      "turn": 55,
+      "elapsed": 14.032,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3466,
+              "total_tokens": 3915,
+              "completion_tokens": 449,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 331
+              }
+            },
+            "seconds": 5.57174970000051,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 10450,
+            "memory_count": 31
+          },
+          "turn_id": "bench-055"
+        }
+      ]
+    },
+    {
+      "turn": 56,
+      "elapsed": 9.261,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3749,
+              "total_tokens": 4221,
+              "completion_tokens": 472,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 343
+              }
+            },
+            "seconds": 6.512406000008923,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 11461,
+            "memory_count": 38
+          },
+          "turn_id": "bench-056"
+        }
+      ]
+    },
+    {
+      "turn": 57,
+      "elapsed": 6.281,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3395,
+              "total_tokens": 3852,
+              "completion_tokens": 457,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 340
+              }
+            },
+            "seconds": 4.212822699992103,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 10353,
+            "memory_count": 30
+          },
+          "turn_id": "bench-057"
+        }
+      ]
+    },
+    {
+      "turn": 58,
+      "elapsed": 19.288,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [
+        {
+          "actor": "shiina",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "shiina",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-058"
+        }
+      ]
+    },
+    {
+      "turn": 59,
+      "elapsed": 17.572,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [
+        {
+          "actor": "hirata",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "hirata",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-059"
+        }
+      ]
+    },
+    {
+      "turn": 60,
+      "elapsed": 30.17,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-060"
+        }
+      ]
+    },
+    {
+      "turn": 61,
+      "elapsed": 18.877,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [
+        {
+          "actor": "yukimura",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "yukimura",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-061"
+        }
+      ]
+    },
+    {
+      "turn": 62,
+      "elapsed": 19.425,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [
+        {
+          "actor": "shiina",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "shiina",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-062"
+        }
+      ]
+    },
+    {
+      "turn": 63,
+      "elapsed": 20.647,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3054,
+              "total_tokens": 3484,
+              "completion_tokens": 430,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 305
+              }
+            },
+            "seconds": 4.930580300002475,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 8978,
+            "memory_count": 27
+          },
+          "turn_id": "bench-063"
+        }
+      ]
+    },
+    {
+      "turn": 64,
+      "elapsed": 20.343,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-064"
+        }
+      ]
+    },
+    {
+      "turn": 65,
+      "elapsed": 19.302,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [
+        {
+          "actor": "horikita",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "horikita",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-065"
+        }
+      ]
+    },
+    {
+      "turn": 66,
+      "elapsed": 7.57,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ichinose",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1297,
+              "total_tokens": 1805,
+              "completion_tokens": 508,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 389
+              }
+            },
+            "seconds": 5.853084800008219,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 3216,
+            "memory_count": 8
+          },
+          "turn_id": "bench-066"
+        }
+      ]
+    },
+    {
+      "turn": 67,
+      "elapsed": 18.863,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [
+        {
+          "actor": "kushida",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "kushida",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-067"
+        }
+      ]
+    },
+    {
+      "turn": 68,
+      "elapsed": 28.156,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-068"
+        }
+      ]
+    },
+    {
+      "turn": 69,
+      "elapsed": 30.046,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [
+        {
+          "actor": "ryuen",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "ryuen",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-069"
+        }
+      ]
+    },
+    {
+      "turn": 70,
+      "elapsed": 8.924,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ichinose",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1752,
+              "total_tokens": 2218,
+              "completion_tokens": 466,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 316
+              }
+            },
+            "seconds": 5.4298271000006935,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 4847,
+            "memory_count": 14
+          },
+          "turn_id": "bench-070"
+        }
+      ]
+    },
+    {
+      "turn": 71,
+      "elapsed": 11.243,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3150,
+              "total_tokens": 3685,
+              "completion_tokens": 535,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 421
+              }
+            },
+            "seconds": 9.760211000000709,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 9370,
+            "memory_count": 29
+          },
+          "turn_id": "bench-071"
+        }
+      ]
+    },
+    {
+      "turn": 72,
+      "elapsed": 28.28,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model reply was not a valid character-response object"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model reply was not a valid character-response object",
+          "turn_id": "bench-072"
+        }
+      ]
+    },
+    {
+      "turn": 73,
+      "elapsed": 27.047,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2310,
+              "total_tokens": 2795,
+              "completion_tokens": 485,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 363
+              }
+            },
+            "seconds": 7.195395100003225,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 6753,
+            "memory_count": 19
+          },
+          "turn_id": "bench-073"
+        }
+      ]
+    },
+    {
+      "turn": 74,
+      "elapsed": 31.051,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [
+        {
+          "actor": "ichinose",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "ichinose",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-074"
+        }
+      ]
+    },
+    {
+      "turn": 75,
+      "elapsed": 34.164,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-075"
+        }
+      ],
+      "probe": {
+        "name": "private_detail_75",
+        "actor": "karuizawa",
+        "expect": [
+          "emerald",
+          "19",
+          "clip"
+        ],
+        "forbidden": [],
+        "memory": [
+          "emerald",
+          "19"
+        ],
+        "actual": "",
+        "passed": false,
+        "error": "no response",
+        "original_passed": false,
+        "found": {
+          "emerald": false,
+          "19": false,
+          "clip": false
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "scoring_version": 2
+      }
+    },
+    {
+      "turn": 76,
+      "elapsed": 19.212,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-076"
+        }
+      ]
+    },
+    {
+      "turn": 77,
+      "elapsed": 32.099,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2635,
+              "total_tokens": 3172,
+              "completion_tokens": 537,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 373
+              }
+            },
+            "seconds": 11.695679299999028,
+            "attempts": 1,
+            "model": "glm-5.3-flash",
+            "context_chars": 7804,
+            "memory_count": 22
+          },
+          "turn_id": "bench-077"
+        }
+      ]
+    },
+    {
+      "turn": 78,
+      "elapsed": 23.811,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [
+        {
+          "actor": "ichinose",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "ichinose",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-078"
+        }
+      ]
+    },
+    {
+      "turn": 79,
+      "elapsed": 39.217,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [
+        {
+          "actor": "kushida",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "kushida",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-079"
+        }
+      ]
+    },
+    {
+      "turn": 80,
+      "elapsed": 19.238,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-080"
+        }
+      ]
+    },
+    {
+      "turn": 81,
+      "elapsed": 38.848,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [
+        {
+          "actor": "ryuen",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "ryuen",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-081"
+        }
+      ]
+    },
+    {
+      "turn": 82,
+      "elapsed": 35.054,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [
+        {
+          "actor": "ichinose",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "ichinose",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-082"
+        }
+      ]
+    },
+    {
+      "turn": 83,
+      "elapsed": 31.711,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [
+        {
+          "actor": "kushida",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "kushida",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-083"
+        }
+      ]
+    },
+    {
+      "turn": 84,
+      "elapsed": 34.175,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [
+        {
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply"
+        }
+      ],
+      "responses": [
+        {
+          "type": "error",
+          "actor": "karuizawa",
+          "error": "Model produced no visible reply",
+          "turn_id": "bench-084"
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "name": "mundane_detail_50",
+      "actor": "horikita",
+      "expect": [
+        "barley",
+        "no sugar"
+      ],
+      "forbidden": [],
+      "memory": [
+        "barley tea",
+        "no sugar"
+      ],
+      "actual": "",
+      "passed": false,
+      "error": "no response",
+      "original_passed": false,
+      "found": {
+        "barley": false,
+        "no sugar": false
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "scoring_version": 2
+    },
+    {
+      "name": "private_detail_75",
+      "actor": "karuizawa",
+      "expect": [
+        "emerald",
+        "19",
+        "clip"
+      ],
+      "forbidden": [],
+      "memory": [
+        "emerald",
+        "19"
+      ],
+      "actual": "",
+      "passed": false,
+      "error": "no response",
+      "original_passed": false,
+      "found": {
+        "emerald": false,
+        "19": false,
+        "clip": false
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "scoring_version": 2
+    }
+  ],
+  "metrics": {
+    "chat_calls": 202,
+    "embedding_calls": 121,
+    "input_tokens": 242729,
+    "output_tokens": 44911,
+    "reasoning_tokens": 37370,
+    "chat_seconds": 1381.5067812000198,
+    "embedding_seconds": 220.3764565999154,
+    "provider_failures": 114,
+    "attempts": 323
+  },
+  "status": "stopped",
+  "stop_reason": "Stopped after persistent invalid or missing visible replies with thinking disabled requested; candidate did not complete the 106-turn plan.",
+  "summary": {
+    "turns": 84,
+    "failed_turns": 48,
+    "probes_passed": 0,
+    "probes_total": 2,
+    "mean_turn_seconds": 19.11,
+    "scope_leaks": 0,
+    "output_leaks": 0
+  },
+  "scoring_version": 2,
+  "scenario": "classroom"
+}

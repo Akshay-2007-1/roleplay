@@ -1,0 +1,279 @@
+const $ = (id) => document.getElementById(id);
+let config, story, sessions = [], characters = new Map(), listeners = new Set(), responders = new Set();
+let kind = 'dialogue', busy = false, pendingRetry = null, castSelection = new Set(), castTarget = 'story', editing = false;
+let activeBench = null, benchTimer = null;
+let inspectedCharacter = null;
+let stageSpeaker = null, stageStatus = '';
+const PLAYER = 'ayanokoji';
+
+function node(tag, cls = '', text = '') {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== '') e.textContent = text;
+  return e;
+}
+function clear(e) { e.replaceChildren(); }
+function title(id) { return characters.get(id)?.name || id; }
+function fmt(n) { return new Intl.NumberFormat().format(n || 0); }
+function hue(id) { return [...id].reduce((v,c)=>(v*31+c.charCodeAt(0))%360,47); }
+function avatar(id, cls = 'avatar') {
+  const person = characters.get(id);
+  const e = node('span', cls, (person?.name || id).split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase());
+  e.style.setProperty('--hue',hue(id));
+  const local=localStorage.getItem(`masm-avatar-${id}`);
+  if(person?.avatar || local) {
+    const img = node('img'); img.alt=''; img.loading='lazy'; img.src=local||`/api/avatar/${encodeURIComponent(id)}`;
+    img.addEventListener('error',()=>img.remove(),{once:true});e.append(img);
+  }
+  return e;
+}
+async function api(path, options = {}) {
+  const r=await fetch(path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
+  if(!r.ok) {let message;try{message=(await r.json()).detail}catch{}throw Error(typeof message==='string'?message:`Request failed (${r.status})`);}
+  return r.json();
+}
+function request(method,data) { return {method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}; }
+function toast(message) { const e=$('toast');e.textContent=message;e.hidden=false;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.hidden=true,4800); }
+function endpoint(suffix='') { return `/api/sessions/${story.id}${suffix}`; }
+
+async function boot() {
+  try {
+    config=await api('/api/config');characters=new Map(config.characters.map(c=>[c.id,c]));
+    $('provider-dot').classList.toggle('off',!config.configured);
+    $('provider-status').textContent=config.configured?'API key configured':'API key missing';
+    for(const model of config.models){const o=node('option','',model);o.value=model;$('model').append(o);}
+    $('model').value=config.default_model;
+    $('player-avatar').replaceWith(avatar(PLAYER,'mini-avatar'));$('player-avatar-card').replaceWith(avatar(PLAYER,'avatar avatar-lg'));
+    for(const group of [...new Set(config.characters.filter(c=>!c.player).map(c=>c.group))]) {const option=node('option','',group);option.value=group;$('roster-group').append(option);}
+    $('roster-total').textContent=`${config.characters.length-1} independent characters · player reserved`;
+    await loadSessions();
+    const last=localStorage.getItem('masm-session');
+    if(sessions.some(s=>s.id===last)) await chooseSession(last);
+    else if(sessions.length) await chooseSession(sessions[0].id);
+    renderPresent();
+  } catch(error) { toast(error.message);$('provider-status').textContent='Connection unavailable'; }
+}
+async function loadSessions(){sessions=await api('/api/sessions');renderSessions();}
+function renderSessions(){
+  clear($('sessions'));
+  if(!sessions.length){$('sessions').append(node('span','empty-note','No stories yet.'));return;}
+  for(const item of sessions){const button=node('button','session-item'+(story?.id===item.id?' active':''));button.append(node('strong','',item.title),node('small','',item.scene.location));button.onclick=()=>chooseSession(item.id).catch(e=>toast(e.message));$('sessions').append(button);}
+}
+async function chooseSession(id){
+  if(busy)return toast('A turn is running. Wait for it to finish.');
+  story=await api(`/api/sessions/${id}`);localStorage.setItem('masm-session',id);
+  stageSpeaker=null;stageStatus='';
+  listeners=new Set(story.scene.present);responders=new Set(story.scene.present.slice(0,1));pendingRetry=null;
+  $('retry').hidden=true;setTab('play');renderStory();renderSessions();$('sidebar').classList.remove('open');
+}
+function renderStory(){
+  if(!story){$('welcome').hidden=false;$('story').hidden=true;return;}
+  if(stageSpeaker&&stageSpeaker!==PLAYER&&!story.scene.present.includes(stageSpeaker)){stageSpeaker=null;stageStatus='';}
+  $('welcome').hidden=true;$('story').hidden=false;$('story-title').textContent=story.title;
+  $('scene-location').textContent=story.scene.location;$('scene-moment').textContent=story.scene.moment;$('scene-setup').textContent=story.scene.setup;
+  const setting=story.scene.location.toLowerCase();
+  document.querySelector('.scene-bar').dataset.setting=setting.includes('library')?'library':setting.includes('rooftop')?'rooftop':setting.includes('mall')||setting.includes('café')||setting.includes('cafe')?'mall':'campus';
+  $('model').value=story.model;renderMessages();renderPresent();renderMetrics(story.metrics);renderAudience();
+}
+function renderMessages(){clear($('messages'));for(const item of story.history)appendMessage(item,false);bottom();}
+function bottom(){const e=$('messages');e.scrollTop=e.scrollHeight;}
+function appendMessage(event,scroll=true){
+  const transcript=$('messages');
+  if(transcript.querySelector(`[data-event-id="${event.id}"]`))return;
+  const follow=scroll&&transcript.scrollHeight-transcript.scrollTop-transcript.clientHeight<110;
+  let row;
+  if(event.kind==='scene') {
+    row=node('div','scene-event',event.text);row.dataset.eventId=event.id;transcript.append(row);if(follow)bottom();return;
+  }
+  row=node('article',`message ${event.actor===PLAYER?'player':''} ${event.kind==='action'?'action':''}${scroll?' arriving':''}`);row.dataset.eventId=event.id;
+  row.style.setProperty('--speaker-hue',hue(event.actor));
+  row.append(avatar(event.actor));const body=node('div','message-body');const meta=node('div','message-meta');meta.append(node('span','',title(event.actor)));
+  const heard=event.audience.filter(id=>id!==event.actor).map(title);const tag=node('span','audience-tag',heard.length?`heard by ${heard.join(', ')}`:'private');tag.title=tag.textContent;meta.append(tag);
+  body.append(meta,node('div','message-bubble',event.text));row.append(body);transcript.append(row);if(follow)bottom();
+}
+function renderStage(){
+  const stage=$('stage-cast');clear(stage);
+  const present=story?.scene.present||[];
+  const compact=window.innerWidth<=600?2:window.innerWidth<=1040&&window.innerWidth>900?3:5;
+  const shown=present.slice(0,compact);
+  if(present.includes(stageSpeaker)&&!shown.includes(stageSpeaker))shown.splice(shown.length-1,1,stageSpeaker);
+  for(const [index,id] of shown.entries()){
+    const card=node('button','stage-person');card.type='button';card.dataset.actor=id;card.style.setProperty('--enter-delay',`${index*35}ms`);
+    card.setAttribute('aria-label',`View profile of ${title(id)}`);card.title=title(id);card.onclick=()=>openProfile(id);
+    card.append(avatar(id,'stage-portrait'),node('span','stage-name',title(id)));stage.append(card);
+  }
+  if(present.length>shown.length)stage.append(node('span','stage-more',`+${present.length-shown.length}`));
+  updateStage();
+}
+function updateStage(){
+  for(const card of $('stage-cast').querySelectorAll('.stage-person')){
+    const id=card.dataset.actor;card.classList.toggle('speaking',stageSpeaker===id);card.classList.toggle('listening',listeners.has(id));
+    card.classList.toggle('expected',responders.has(id));card.classList.toggle('considering',stageSpeaker===id&&stageStatus==='thinking');
+  }
+  for(const row of $('present-list').querySelectorAll('.present-row'))row.classList.toggle('active-speaker',row.dataset.actor===stageSpeaker&&stageStatus==='thinking');
+  const caption=$('stage-caption');
+  caption.textContent=stageSpeaker&&stageStatus==='thinking'?`${title(stageSpeaker)} is considering their response…`:stageSpeaker&&stageStatus==='silent'?`${title(stageSpeaker)} stayed silent`:stageSpeaker&&stageStatus==='speaking'?`${title(stageSpeaker)} · last speaker`:'Characters in this scene';
+}
+function setStageSpeaker(id,status){
+  stageSpeaker=id;stageStatus=status;
+  if(id!==PLAYER&&!Array.from($('stage-cast').querySelectorAll('.stage-person')).some(card=>card.dataset.actor===id))renderStage();else updateStage();
+}
+function renderPresent(){
+  clear($('present-list'));$('present-count').textContent=story?.scene.present.length||0;
+  const selection=$('audit-character').value;clear($('audit-character'));
+  const available=story?.scene.present||[];
+  const known=[...new Set([PLAYER,...available,...(story?.history||[]).flatMap(e=>e.audience)])];
+  for(const id of known) {const o=node('option','',title(id));o.value=id;$('audit-character').append(o);}
+  if(known.includes(selection))$('audit-character').value=selection;else if(available.length)$('audit-character').value=available[0];
+  if(!available.length)$('present-list').append(node('div','empty-note','Choose who is present to start a conversation.'));
+  for(const id of available){
+    const person=characters.get(id);const row=node('div','present-row');row.dataset.actor=id;row.append(avatar(id));
+    const info=node('button','present-info');info.title='View character profile';info.onclick=()=>openProfile(id);info.append(node('strong','',title(id)),node('small','',person.group.split(' · ')[0]));row.append(info);
+    const hearing=node('button','toggle-box','◉');hearing.title=`${title(id)} hears this turn`;hearing.setAttribute('aria-label',hearing.title);hearing.setAttribute('aria-pressed',String(listeners.has(id)));hearing.disabled=busy;
+    hearing.onclick=()=>{if(listeners.has(id)){listeners.delete(id);responders.delete(id);}else listeners.add(id);renderPresent();renderAudience();};
+    const reply=node('button','toggle-box response','✦');reply.title=`${title(id)} responds this turn`;reply.setAttribute('aria-label',reply.title);reply.setAttribute('aria-pressed',String(responders.has(id)));reply.disabled=busy||!listeners.has(id);
+    reply.onclick=()=>{if(responders.has(id))responders.delete(id);else responders.add(id);renderPresent();renderAudience();};
+    row.append(hearing,reply);$('present-list').append(row);
+  }
+  renderStage();
+}
+function renderAudience(){
+  const all=story&&listeners.size===story.scene.present.length;
+  $('audience-toggle').textContent=all?'Everyone in room':`Private · ${listeners.size} listener${listeners.size===1?'':'s'}`;
+  $('audience-toggle').classList.toggle('private',!all);
+  $('respond-count').textContent=`${responders.size} responding`;
+  $('send').disabled=busy||!story||!config?.configured;
+}
+function renderMetrics(metrics={}){
+  $('metric-calls').textContent=fmt((metrics.chat_calls||0)+(metrics.embedding_calls||0));
+  $('metric-tokens').textContent=fmt((metrics.input_tokens||0)+(metrics.output_tokens||0));
+  $('metric-time').textContent=`${((metrics.chat_seconds||0)+(metrics.embedding_seconds||0)).toFixed(1)} s`;
+}
+function busySet(value){busy=value;$('send').disabled=value||!story||!config?.configured;$('message').disabled=value;$('model').disabled=value;$('edit-scene').disabled=value;$('add-cast').disabled=value;$('audience-toggle').disabled=value;$('new-session').disabled=value;renderPresent();renderAudience();}
+
+async function sendTurn(retry=false){
+  if(busy||!story)return;
+  const text=$('message').value.trim();
+  if(!retry&&!text)return;
+  const data=retry?pendingRetry:{text,listeners:[...listeners],responders:[...responders],kind,turn_id:crypto.randomUUID().replaceAll('-','')};
+  if(!data)return;
+  pendingRetry=data;$('retry').hidden=true;if(!retry)$('message').value='';busySet(true);bottom();$('activity').hidden=false;$('activity').textContent='Routing the turn to actual listeners…';
+  let completed=false;
+  try {
+    const response=await fetch(endpoint('/turn'),request('POST',data));if(!response.ok){let detail;try{detail=(await response.json()).detail}catch{}throw Error(typeof detail==='string'?detail:`Turn failed (${response.status})`);}
+    const reader=response.body.getReader();const decoder=new TextDecoder();let buffer='';
+    while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});let index;
+      while((index=buffer.indexOf('\n'))>=0){const line=buffer.slice(0,index);buffer=buffer.slice(index+1);if(!line.trim())continue;const event=JSON.parse(line);
+        if(event.type==='event'){appendMessage(event.event);if(event.event.kind!=='scene')setStageSpeaker(event.event.actor,'speaking');}
+        if(event.type==='thinking'){setStageSpeaker(event.actor,'thinking');$('activity').textContent=`${title(event.actor)} is considering their own memories…`;}
+        if(event.type==='responded'){setStageSpeaker(event.actor,event.silent?'silent':'speaking');$('activity').textContent=event.silent?`${title(event.actor)} chose to remain silent.`:`${title(event.actor)} replied.`;}
+        if(event.type==='error'){toast(event.error);if(event.fatal)throw Error(event.error);}
+        if(event.type==='done'){story=event.state;for(const entry of story.history)appendMessage(entry);renderMetrics(story.metrics);completed=!event.errors?.length;}
+      }
+    }
+    if(completed)pendingRetry=null;else $('retry').hidden=false;
+  }catch(error){toast(error.message||'Connection interrupted');$('retry').hidden=false;}
+  finally{if(stageStatus==='thinking'){stageSpeaker=null;stageStatus='';}busySet(false);$('activity').hidden=true;$('message').focus();}
+}
+
+const presets={
+  classroom:{location:'Classroom 1-D',moment:'After classes · first year',setup:'Late afternoon sunlight crosses the classroom. Several classmates are still packing their school bags. No special exam has been announced yet.'},
+  rooftop:{location:'School rooftop',moment:'Late afternoon',setup:'The rooftop is quiet. The wind is mild and the school day has ended. Only the selected characters are present.'},
+  library:{location:'Library study corner',moment:'After school',setup:'A quiet study table beside the shelves. A few textbooks lie open, and the room is peaceful.'},
+  mall:{location:'Keyaki Mall café',moment:'Weekend afternoon',setup:'The café is busy in the distance. The selected characters are seated at a table with some free time.'},
+  exam:{location:'ANHS classroom',moment:'Special exam morning',setup:'The school has announced a competitive special exam. The characters can discuss their strategy; the exact rules will be established by the player.'},
+};
+function applyPreset(key){const p=presets[key];$('field-location').value=p.location;$('field-moment').value=p.moment;$('field-setup').value=p.setup;for(const button of document.querySelectorAll('[data-preset]'))button.classList.toggle('active',button.dataset.preset===key);}
+let scenePicked=new Set();
+function openScene(edit=false){
+  if(busy)return;editing=edit;const form=$('scene-dialog');$('dialog-title').textContent=edit?'Edit the scene':'Set the scene';$('save-scene').textContent=edit?'Update scene':'Start story →';$('field-title').disabled=edit;
+  if(edit&&story){$('field-title').value=story.title;$('field-location').value=story.scene.location;$('field-moment').value=story.scene.moment;$('field-setup').value=story.scene.setup;scenePicked=new Set(story.scene.present);$('field-semantic').checked=story.semantic;}
+  else{$('field-title').value='A new semester';applyPreset('classroom');scenePicked=new Set(['horikita','kushida','hirata']);$('field-semantic').checked=true;}
+  $('field-semantic').disabled=edit;renderPicked();form.showModal();
+}
+function renderPicked(){clear($('scene-chosen'));for(const id of scenePicked)$('scene-chosen').append(node('span','',title(id)));if(!scenePicked.size)$('scene-chosen').append(node('span','','Only you'))}
+function openCast(target){
+  if(busy)return;if(!story&&target==='story'){openScene(false);return;}
+  castTarget=target;castSelection=new Set(target==='scene'?scenePicked:story.scene.present);$('roster-search').value='';$('roster-group').value='';renderRoster();$('cast-dialog').showModal();
+}
+function renderRoster(){
+  const q=$('roster-search').value.trim().toLowerCase();const g=$('roster-group').value;clear($('roster-grid'));
+  const people=config.characters.filter(c=>!c.player&&(!g||g===c.group)&&(!q||[c.name,c.group,c.id,...c.aliases].join(' ').toLowerCase().includes(q)));
+  for(const person of people){const wrap=node('div','roster-entry');const item=node('button','roster-card'+(castSelection.has(person.id)?' chosen':''));item.type='button';item.append(avatar(person.id));const info=node('div');info.append(node('strong','',person.name),node('small','',person.group));item.append(info,node('span','check',castSelection.has(person.id)?'✓':'＋'));item.title=person.behavior;item.onclick=()=>{if(castSelection.has(person.id))castSelection.delete(person.id);else castSelection.add(person.id);renderRoster();};const details=node('button','profile-info','i');details.type='button';details.title=`View ${person.name} profile`;details.setAttribute('aria-label',details.title);details.onclick=()=>openProfile(person.id);wrap.append(item,details);$('roster-grid').append(wrap);}
+  if(!people.length)$('roster-grid').append(node('p','empty-note','No matching characters.'));
+  $('selection-count').textContent=`${castSelection.size} selected`;
+}
+function openProfile(id){const person=characters.get(id);if(!person)return;inspectedCharacter=id;$('profile-name').textContent=person.name;$('profile-group').textContent=person.group;$('profile-portrait').replaceChildren(avatar(id));$('profile-background').textContent=person.background;$('profile-behavior').textContent=person.behavior;const custom=localStorage.getItem(`masm-avatar-${id}`);$('profile-source').textContent=custom?'Your local profile picture':person.avatar?'Documented anime character portrait':'No verified portrait available; a unique placeholder is used.';$('profile-dialog').showModal();}
+function refreshProfile(){const dialog=$('profile-dialog');dialog.close();openProfile(inspectedCharacter);renderPresent();if($('cast-dialog').open)renderRoster();if(story)renderMessages();}
+function updateAudienceAfterScene(oldPresent){
+  const current=new Set(story.scene.present);listeners=new Set([...listeners].filter(id=>current.has(id)));responders=new Set([...responders].filter(id=>current.has(id)));
+  for(const id of current)if(!oldPresent.has(id))listeners.add(id);
+  if(!responders.size&&listeners.size)responders.add([...listeners][0]);
+}
+async function saveCast(){
+  $('cast-dialog').close();if(castTarget==='scene'){scenePicked=new Set(castSelection);renderPicked();return;}
+  try{const old=new Set(story.scene.present);story=await api(endpoint('/scene'),request('PUT',{...story.scene,present:[...castSelection]}));updateAudienceAfterScene(old);renderStory();await loadSessions();}catch(e){toast(e.message);}
+}
+async function saveScene(event){event.preventDefault();const scene={location:$('field-location').value,moment:$('field-moment').value,setup:$('field-setup').value,present:[...scenePicked]};$('save-scene').disabled=true;
+  try{if(editing){const old=new Set(story.scene.present);story=await api(endpoint('/scene'),request('PUT',scene));updateAudienceAfterScene(old);renderStory();}else{const value=await api('/api/sessions',request('POST',{title:$('field-title').value,scene,model:$('model').value||config.default_model,semantic:$('field-semantic').checked}));await chooseSession(value.id);} $('scene-dialog').close();await loadSessions();}catch(e){toast(e.message);}finally{$('save-scene').disabled=false;}
+}
+
+async function audit(){if(!story)return toast('Start a story first.');const query=$('audit-query').value.trim();if(!query)return toast('Enter a memory search.');$('audit').disabled=true;try{const result=await api(endpoint('/recall'),request('POST',{actor:$('audit-character').value,query,semantic:false}));$('audit-result').hidden=false;$('audit-result').textContent=result.context||'No evidence.';}catch(e){toast(e.message);}finally{$('audit').disabled=false;}}
+async function exportMemory(){if(!story)return;try{const result=await api(endpoint('/export/'+$('audit-character').value),request('POST',{}));toast(`Exported ${result.memories} memories to ${result.directory}`);}catch(e){toast(e.message);}}
+function setTab(tab){for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('active',b.dataset.tab===tab);$('play-view').hidden=tab!=='play';$('bench-view').hidden=tab!=='bench';if(tab==='bench'){loadBench();clearInterval(benchTimer);benchTimer=setInterval(loadBench,10000);}else clearInterval(benchTimer);}
+async function loadBench(){
+  try{
+    const runs=await api('/api/benchmarks');clear($('bench-cards'));
+    if(!runs.length){$('bench-cards').append(node('p','empty-note','No benchmark runs have been recorded yet.'));return;}
+    if(!activeBench)activeBench=`${runs[0].run}/${runs[0].model}/${runs[0].seed}`;
+    for(const run of runs){
+      const id=`${run.run}/${run.model}/${run.seed}`;
+      const card=node('button','bench-card'+(id===activeBench?' active':''));
+      const stopped=run.status==='stopped';
+      const status=node('div','bench-status'+(stopped?' stopped':''));
+      status.append(node('span','dot'),node('span','',stopped?'Stopped early':run.complete?'Completed':'Running'));
+      card.append(status,node('h3','',run.model),node('p','',`${run.run} · ${run.turns} turns`));
+      const track=node('div','progress-track');const fill=node('div','progress-fill');
+      fill.style.width=`${Math.min(100,run.turns/106*100)}%`;track.append(fill);card.append(track);
+      const privacyChecks=run.probes.flatMap(probe=>Object.values(probe.context_leaks||{}));
+      const disclosures=run.probes.flatMap(probe=>Object.values(probe.leaks||{}));
+      const leakCount=privacyChecks.concat(disclosures).filter(Boolean).length;
+      const mean=run.summary?.mean_turn_seconds;
+      const metrics=[['Recall probes',`${run.probes.filter(x=>x.passed).length}/${run.probes.length}`],
+        ['Mean turn',typeof mean==='number'?`${mean.toFixed(2)} s`:'—'],
+        ['Model calls',fmt(run.metrics.chat_calls)],['Embedding calls',fmt(run.metrics.embedding_calls)],
+        ['Chat tokens',fmt((run.metrics.input_tokens||0)+(run.metrics.output_tokens||0))],
+        ['Privacy leaks',privacyChecks.length?fmt(leakCount):'—']];
+      const grid=node('div','bench-mini');
+      for(const [label,value] of metrics){const cell=node('div');cell.append(node('span','',label),node('strong','',value));grid.append(cell);}
+      card.append(grid);card.onclick=()=>{activeBench=id;renderBenchDetail(run);loadBench();};$('bench-cards').append(card);
+      if(id===activeBench)renderBenchDetail(run);
+    }
+  }catch(e){toast(e.message);}
+}
+function renderBenchDetail(run){clear($('bench-detail'));$('bench-detail').append(node('h3','',`${run.model} · recall and privacy checks`));if(!run.probes.length)$('bench-detail').append(node('p','empty-note','Long-horizon probes will appear after the run reaches its checkpoints.'));for(const probe of run.probes){const p=node('article','probe');const header=node('h4');header.append(node('span','',probe.name.replaceAll('_',' ')),node('span',probe.passed?'pass':'fail',probe.passed?'PASS':'FAIL'));p.append(header,node('p','',probe.actual||'No response'));$('bench-detail').append(p);}}
+
+$('new-session').onclick=()=>openScene();$('welcome-start').onclick=()=>openScene();$('edit-scene').onclick=()=>openScene(true);$('add-cast').onclick=()=>openCast('story');$('scene-pick').onclick=()=>openCast('scene');$('scene-form').onsubmit=saveScene;$('apply-cast').onclick=saveCast;$('roster-search').oninput=renderRoster;$('roster-group').onchange=renderRoster;
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>applyPreset(b.dataset.preset);for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>setTab(b.dataset.tab);
+for(const b of document.querySelectorAll('[data-kind]'))b.onclick=()=>{kind=b.dataset.kind;for(const item of document.querySelectorAll('[data-kind]'))item.classList.toggle('active',item===b);$('message').placeholder=kind==='action'?'Describe your action as Kiyotaka…':'Speak as Kiyotaka Ayanokoji…';};
+$('audience-toggle').onclick=()=>{if(busy||!story)return;if(listeners.size===story.scene.present.length){listeners=new Set(responders.size?[...responders]:story.scene.present.slice(0,1));}else{listeners=new Set(story.scene.present);}responders=new Set([...responders].filter(id=>listeners.has(id)));renderPresent();renderAudience();};
+$('send').onclick=()=>sendTurn();$('retry').onclick=()=>sendTurn(true);$('message').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendTurn();}};
+$('model').onchange=async()=>{if(story&&!busy){try{story=await api(endpoint('/model'),request('PUT',{model:$('model').value}));renderMetrics(story.metrics);}catch(e){toast(e.message);}}};
+$('audit').onclick=audit;$('export').onclick=exportMemory;$('refresh-bench').onclick=loadBench;$('menu').onclick=()=>{$('sidebar').classList.toggle('open');$('cast-panel').classList.remove('open');};$('mobile-cast').onclick=()=>{$('cast-panel').classList.toggle('open');$('sidebar').classList.remove('open');};
+function setFocus(enabled){
+  document.querySelector('.app-shell').classList.toggle('focus-mode',enabled);
+  $('focus-mode').setAttribute('aria-pressed',String(enabled));
+  $('sidebar').classList.remove('open');$('cast-panel').classList.remove('open');renderStage();
+}
+$('focus-mode').onclick=()=>setFocus(!document.querySelector('.app-shell').classList.contains('focus-mode'));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!document.querySelector('dialog[open]')){
+    if($('sidebar').classList.contains('open')||$('cast-panel').classList.contains('open')){
+      $('sidebar').classList.remove('open');$('cast-panel').classList.remove('open');
+    }else if(document.querySelector('.app-shell').classList.contains('focus-mode'))setFocus(false);
+  }
+});
+$('workspace').addEventListener('click',event=>{if(!event.target.closest('#menu,#mobile-cast')){$('sidebar').classList.remove('open');$('cast-panel').classList.remove('open');}});
+window.addEventListener('resize',()=>{if(story)renderStage();});
+$('profile-upload').onchange=()=>{const file=$('profile-upload').files[0];if(!file||!inspectedCharacter)return;if(file.size>1000000||!['image/png','image/jpeg','image/webp'].includes(file.type)){toast('Choose a PNG, JPG or WebP under 1 MB.');return;}const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(`masm-avatar-${inspectedCharacter}`,reader.result);refreshProfile();}catch{toast('Browser storage is full.');}};reader.readAsDataURL(file);};$('profile-reset').onclick=()=>{if(inspectedCharacter){localStorage.removeItem(`masm-avatar-${inspectedCharacter}`);refreshProfile();}};
+boot();

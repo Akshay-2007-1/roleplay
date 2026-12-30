@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#151a20" />
+  <title>MASM · Classroom of the Elite</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="brand"><span class="crest">M</span><span><strong>MASM</strong><small>ROLEPLAY STUDIO</small></span></a>
+      <div class="world-logo"><span class="world-kicker">Advanced Nurturing<br>High School</span><h2>Classroom<br><em>of the Elite</em></h2><div class="world-line"></div><span class="world-stamp" aria-hidden="true">高度育成</span></div>
+      <button class="primary new-button" id="new-session"><span>＋</span> New story</button>
+      <nav class="main-nav" aria-label="Workspace"><button class="nav-button active" data-tab="play"><span>◈</span> Roleplay</button><button class="nav-button" data-tab="bench"><span>⌁</span> Benchmark</button></nav>
+      <div class="sidebar-label">YOUR STORIES</div>
+      <div id="sessions" class="session-list"></div>
+      <div class="sidebar-footer"><div class="provider-indicator"><span class="dot" id="provider-dot"></span><div><strong>SoCLaas</strong><small id="provider-status">Checking connection</small></div></div><div class="version">MASM memory core 0.7</div></div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+      <header class="topbar"><div class="topbar-left"><button id="menu" class="icon-button mobile-only" aria-label="Menu">☰</button><div><div class="eyebrow">CLASSROOM OF THE ELITE</div><h1 id="story-title">Your next scene</h1></div></div><div class="topbar-right"><div class="status-chip"><span class="dot"></span> Memory active</div><label class="model-picker"><span>Model</span><select id="model"></select></label><button id="focus-mode" class="icon-button focus-button" aria-label="Toggle immersive mode" aria-pressed="false" title="Toggle immersive mode">⛶</button><button id="mobile-cast" class="icon-button mobile-only" aria-label="Cast">♧</button></div></header>
+
+      <section id="play-view" class="play-view">
+        <div id="welcome" class="welcome"><div class="welcome-art" aria-hidden="true"><div class="welcome-sun"></div><div class="welcome-window"></div><div class="welcome-floor"></div></div><div class="welcome-content"><div class="welcome-emblem">M</div><span class="eyebrow">A NEW CONTINUITY</span><h2>Every conversation<br><em>has consequences.</em></h2><p>Set the scene, choose who is there, and step into the story as Kiyotaka Ayanokoji.</p><button id="welcome-start" class="primary">Set the scene <span>→</span></button><div class="welcome-note"><span>◈</span> Characters remember what they actually heard.</div></div></div>
+        <section id="story" class="story" hidden>
+          <div class="scene-bar" data-setting="campus"><div class="stage-architecture" aria-hidden="true"></div><div class="scene-description"><div class="scene-heading"><span id="scene-moment"></span><strong id="scene-location"></strong></div><p id="scene-setup"></p><div class="stage-caption" id="stage-caption" aria-live="off">Characters in this scene</div></div><div id="stage-cast" class="stage-cast" aria-label="Characters present in the scene"></div><button id="edit-scene" class="secondary small">Edit scene</button></div>
+          <div id="messages" class="messages" role="log" aria-live="polite"></div>
+          <div id="activity" class="activity" hidden></div>
+          <div class="composer-wrap">
+            <div class="audience-bar"><div class="form-segments" role="group" aria-label="Message type"><button class="seg active" data-kind="dialogue">Say</button><button class="seg" data-kind="action">Act</button></div><button class="audience-chip" id="audience-toggle" title="Configure who hears this turn">Everyone in room</button><span class="respond-count" id="respond-count"></span></div>
+            <div class="composer"><textarea id="message" rows="3" placeholder="Speak as Kiyotaka Ayanokoji…"></textarea><div class="composer-bottom"><div class="composer-player"><span class="mini-avatar" id="player-avatar"></span><span>Playing as <strong>Kiyotaka Ayanokoji</strong></span></div><span id="composer-state" class="composer-state"></span><button id="send" class="primary send-button">Send <span>↑</span></button></div></div>
+            <div class="composer-footer"><span>Enter to send · Shift+Enter for a new line</span><button id="retry" class="text-button" hidden>Retry incomplete turn</button></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="bench-view" class="bench-view" hidden><div class="bench-heading"><div><div class="eyebrow">LIVE QUALIFICATION</div><h2>Model performance</h2><p>Actual roleplay turns, independently scoped recall and privacy probes.</p></div><button id="refresh-bench" class="secondary">Refresh results</button></div><div id="bench-cards" class="bench-cards"></div><div id="bench-detail" class="bench-detail"></div></section>
+    </main>
+
+    <aside class="cast-panel" id="cast-panel">
+      <div class="cast-head"><div><div class="eyebrow">PEOPLE IN THE ROOM</div><h2>Scene cast <span id="present-count" class="pill">0</span></h2></div><button id="add-cast" class="icon-button" title="Add or remove people" aria-label="Add characters">＋</button></div>
+      <div class="cast-legend"><span>Hears this turn</span><span>Responds</span></div>
+      <div id="present-list" class="present-list"></div>
+      <div class="cast-divider"></div>
+      <div class="player-card"><span id="player-avatar-card" class="avatar avatar-lg"></span><div><strong>Kiyotaka Ayanokoji</strong><small>You · Player</small></div><span class="player-lock">◆</span></div>
+      <div class="cast-divider"></div>
+      <section class="memory-panel"><div class="memory-head"><div><div class="eyebrow">DURABLE MEMORY</div><h3>Memory audit</h3></div><span class="memory-glyph">◇</span></div><p>Inspect the evidence available to a single character.</p><label for="audit-character">Character</label><select id="audit-character"></select><label for="audit-query">Search memory</label><input id="audit-query" placeholder="What was the locker code?" /><div class="audit-actions"><button id="audit" class="secondary">Recall</button><button id="export" class="text-button">Export .md</button></div><pre id="audit-result" class="audit-result" hidden></pre></section>
+      <div class="cast-metrics"><div><span>Model calls</span><strong id="metric-calls">0</strong></div><div><span>Tokens</span><strong id="metric-tokens">0</strong></div><div><span>Voice & memory</span><strong id="metric-time">0 s</strong></div></div>
+    </aside>
+  </div>
+
+  <dialog id="scene-dialog" class="modal"><form id="scene-form"><div class="modal-top"><div><div class="eyebrow">SHAPE YOUR CONTINUITY</div><h2 id="dialog-title">Set the scene</h2></div><button class="icon-button" type="button" data-close aria-label="Close">×</button></div><label>Story name<input id="field-title" maxlength="100" required value="A new semester" /></label><div class="preset-list"><button type="button" data-preset="classroom" class="preset active">Classroom</button><button type="button" data-preset="rooftop" class="preset">Rooftop</button><button type="button" data-preset="library" class="preset">Library</button><button type="button" data-preset="mall" class="preset">Keyaki Mall</button><button type="button" data-preset="exam" class="preset">Special exam</button></div><div class="form-grid"><label>Location<input id="field-location" maxlength="160" required /></label><label>Time / continuity<input id="field-moment" maxlength="120" required /></label></div><label>Scene visible to everyone present<textarea id="field-setup" rows="4" maxlength="3000" required></textarea></label><div class="modal-cast"><span>Present characters</span><button id="scene-pick" type="button" class="secondary small">Choose cast</button></div><div class="picked-cast" id="scene-chosen"></div><label class="switch-label"><input type="checkbox" id="field-semantic" checked /><span>Semantic memory retrieval <small>SoCLaas embeddings + MASM exact-word retrieval</small></span></label><div class="modal-actions"><button class="secondary" type="button" data-close>Cancel</button><button class="primary" type="submit" id="save-scene">Start story →</button></div></form></dialog>
+
+  <dialog id="cast-dialog" class="modal roster-modal"><div class="modal-top"><div><div class="eyebrow">CHARACTER DIRECTORY</div><h2>Choose the cast</h2><p id="roster-total"></p></div><button class="icon-button" type="button" data-close aria-label="Close">×</button></div><div class="roster-search"><input id="roster-search" placeholder="Search characters, names or classes…" /><select id="roster-group"><option value="">All classes</option></select></div><div id="roster-grid" class="roster-grid"></div><div class="modal-actions"><span id="selection-count"></span><button class="primary" id="apply-cast">Apply cast</button></div></dialog>
+  <dialog id="profile-dialog" class="modal profile-modal"><div class="modal-top"><div><div class="eyebrow">CHARACTER PROFILE</div><h2 id="profile-name"></h2><p id="profile-group"></p></div><button class="icon-button" type="button" data-close aria-label="Close">×</button></div><div id="profile-portrait" class="profile-portrait"></div><p id="profile-source" class="profile-source"></p><h3>Personal background</h3><p id="profile-background" class="profile-copy"></p><h3>Behavior direction</h3><p id="profile-behavior" class="profile-copy"></p><div class="modal-actions"><label class="secondary upload-label">Set local portrait<input id="profile-upload" type="file" accept="image/png,image/jpeg,image/webp" /></label><button id="profile-reset" class="text-button">Restore default</button></div></dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

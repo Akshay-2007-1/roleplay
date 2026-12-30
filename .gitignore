@@ -6,3 +6,7 @@ __pycache__/
 .chroma_db/
 dialogue_log.jsonl
 *.tmp
+runtime/
+official-cote-*.html
+official-anilist-*-reference.json
+official-anilist-reference.json

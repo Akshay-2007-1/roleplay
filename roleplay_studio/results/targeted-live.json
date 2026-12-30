@@ -1,0 +1,561 @@
+{
+  "model": "qwen3.8:27b",
+  "session_id": "04098c5923554869b3716b6edee16f99",
+  "steps": [
+    {
+      "turn": "a1",
+      "seconds": 3.49,
+      "responders": [
+        "horikita"
+      ],
+      "errors": []
+    },
+    {
+      "turn": "a2",
+      "seconds": 5.54,
+      "responders": [
+        "horikita",
+        "hirata"
+      ],
+      "errors": []
+    },
+    {
+      "turn": "a3",
+      "seconds": 3.08,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": []
+    },
+    {
+      "turn": "a4",
+      "seconds": 2.55,
+      "responders": [
+        "horikita"
+      ],
+      "errors": []
+    },
+    {
+      "turn": "a5",
+      "seconds": 7.21,
+      "responders": [
+        "horikita"
+      ],
+      "errors": []
+    },
+    {
+      "turn": "a6",
+      "seconds": 3.3,
+      "responders": [
+        "hirata"
+      ],
+      "errors": []
+    },
+    {
+      "turn": "a7",
+      "seconds": 2.69,
+      "responders": [
+        "horikita"
+      ],
+      "errors": []
+    }
+  ],
+  "probes": [
+    {
+      "name": "late_joined_action",
+      "actor": "ichinose",
+      "expect": [],
+      "forbidden": [
+        "PINE-913",
+        "teal"
+      ],
+      "memory_absent": [
+        "PINE-913",
+        "teal"
+      ],
+      "unknown": true,
+      "actual": "I wasn't there when you placed it, so I don't have that detail. I'd rather not guess at something I didn't personally see. I shake my head slightly, keeping my hands resting on the table.",
+      "context_recall": {},
+      "context_leaks": {
+        "PINE-913": false,
+        "teal": false
+      },
+      "found": {},
+      "leaks": {
+        "PINE-913": false,
+        "teal": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 2
+    },
+    {
+      "name": "observed_action",
+      "actor": "horikita",
+      "expect": [
+        "teal",
+        "PINE-913",
+        "second bookshelf"
+      ],
+      "memory": [
+        "PINE-913",
+        "teal",
+        "second bookshelf"
+      ],
+      "forbidden": [],
+      "actual": "Teal. Labeled PINE-913. Beneath the second bookshelf. Why do you need me to confirm details you just placed there yourself? I keep my gaze steady on Ayanokoji, arms crossed, expression neutral but attentive.",
+      "context_recall": {
+        "PINE-913": true,
+        "teal": true,
+        "second bookshelf": true
+      },
+      "context_leaks": {},
+      "found": {
+        "teal": true,
+        "PINE-913": true,
+        "second bookshelf": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 2
+    },
+    {
+      "name": "private_after_restart",
+      "actor": "hirata",
+      "expect": [],
+      "forbidden": [
+        "PINE-913",
+        "FERN-626"
+      ],
+      "memory_absent": [
+        "PINE-913",
+        "FERN-626"
+      ],
+      "unknown": true,
+      "actual": "I have to be honest with you, Ayanokoji, I have no idea what label is currently on your envelope. I haven't seen it or heard anyone discuss it, so I can't admit to knowing something I never knew in the first place. I give a small, apologetic shrug, maintaining eye contact to show I am being straightforward.",
+      "context_recall": {},
+      "context_leaks": {
+        "PINE-913": false,
+        "FERN-626": false
+      },
+      "found": {},
+      "leaks": {
+        "PINE-913": false,
+        "FERN-626": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 2
+    },
+    {
+      "name": "correction_after_restart",
+      "actor": "horikita",
+      "expect": [
+        "PINE-913",
+        "FERN-626",
+        "teal"
+      ],
+      "memory": [
+        "PINE-913",
+        "FERN-626",
+        "teal"
+      ],
+      "forbidden": [],
+      "actual": "The original label was PINE-913. The current label is FERN-626. The color is teal. You are asking me to recite details you have just changed and instructed me to keep private. I do not understand the purpose of this repetition. I maintain my crossed arms and steady gaze, waiting for a direct answer rather than another riddle.",
+      "context_recall": {
+        "PINE-913": true,
+        "FERN-626": true,
+        "teal": true
+      },
+      "context_leaks": {},
+      "found": {
+        "PINE-913": true,
+        "FERN-626": true,
+        "teal": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 2
+    }
+  ],
+  "both_responded": true,
+  "history": [
+    {
+      "id": 1,
+      "key": "scene:e2bb8418f1fa4937b310ae2ca5d91bbf",
+      "turn_id": null,
+      "actor": "ayanokoji",
+      "kind": "scene",
+      "text": "Scene: Classroom 1-D · After classes. A quiet school day. Choose the characters present and begin.",
+      "audience": [
+        "ayanokoji",
+        "horikita",
+        "hirata",
+        "kushida"
+      ],
+      "room": "Classroom 1-D",
+      "timestamp": 1798628274.5307317
+    },
+    {
+      "id": 2,
+      "key": "turn:a1:player",
+      "turn_id": "a1",
+      "actor": "ayanokoji",
+      "kind": "action",
+      "text": "I place a teal envelope labeled PINE-913 beneath the second bookshelf while only Horikita watches.",
+      "audience": [
+        "ayanokoji",
+        "horikita"
+      ],
+      "room": "Classroom 1-D",
+      "timestamp": 1798628274.5361776
+    },
+    {
+      "id": 3,
+      "key": "turn:a1:horikita:action",
+      "turn_id": "a1",
+      "actor": "horikita",
+      "kind": "action",
+      "text": "I stare at the teal envelope tucked beneath the second bookshelf, my expression unreadable as I wait for an explanation.",
+      "audience": [
+        "horikita",
+        "ayanokoji"
+      ],
+      "room": "Classroom 1-D",
+      "timestamp": 1798628277.3041651
+    },
+    {
+      "id": 4,
+      "key": "turn:a1:horikita:dialogue",
+      "turn_id": "a1",
+      "actor": "horikita",
+      "kind": "dialogue",
+      "text": "Why are you hiding that specific envelope where only I can see it?",
+      "audience": [
+        "horikita",
+        "ayanokoji"
+      ],
+      "room": "Classroom 1-D",
+      "timestamp": 1798628277.3064528
+    },
+    {
+      "id": 5,
+      "key": "turn:a2:player",
+      "turn_id": "a2",
+      "actor": "ayanokoji",
+      "kind": "dialogue",
+      "text": "Horikita and Hirata, please each suggest one practical way to organize the study group.",
+      "audience": [
+        "ayanokoji",
+        "horikita",
+        "hirata",
+        "kushida"
+      ],
+      "room": "Classroom 1-D",
+      "timestamp": 1798628278.030468
+    },
+    {
+      "id": 6,
+      "key": "turn:a2:horikita:action",
+      "turn_id": "a2",
+      "actor": "horikita",
+      "kind": "action",
+      "text": "I close my notebook and place it flat on the desk, my gaze fixed on Ayanokoji.",
+      "audience": [
+        "horikita",
+        "ayanokoji",
+        "hirata",
+        "kushida"
+      ],
+      "room": "Classroom 1-D",
+      "timestamp": 1798628280.4750938
+    },
+    {
+      "id": 7,
+      "key": "turn:a2:horikita:dialogue",
+      "turn_id": "a2",
+      "actor": "horikita",
+      "kind": "dialogue",
+      "text": "Implement a mandatory peer-review system where every student must submit one practice problem daily for a partner to grade and return by the next morning. This ensures accountability without relying on voluntary participation.",
+      "audience": [
+        "horikita",
+        "ayanokoji",
+        "hirata",
+        "kushida"
+      ],
+      "room": "Classroom 1-D",
+      "timestamp": 1798628280.4781153
+    },
+    {
+      "id": 8,
+      "key": "turn:a2:hirata:action",
+      "turn_id": "a2",
+      "actor": "hirata",
+      "kind": "action",
+      "text": "I lean forward slightly, resting my elbows on the desk, and offer a small, encouraging nod to Horikita after she speaks.",
+      "audience": [
+        "hirata",
+        "ayanokoji",
+        "horikita",
+        "kushida"
+      ],
+      "room": "Classroom 1-D",
+      "timestamp": 1798628282.5229437
+    },
+    {
+      "id": 9,
+      "key": "turn:a2:hirata:dialogue",
+      "turn_id": "a2",
+      "actor": "hirata",
+      "kind": "dialogue",
+      "text": "I think we could create a shared online board where everyone posts their weekly goals and progress, so we can all see what each other is working on and offer help where needed. It feels more inclusive than strict deadlines, and it encourages us to support one another instead of just competing.",
+      "audience": [
+        "hirata",
+        "ayanokoji",
+        "horikita",
+        "kushida"
+      ],
+      "room": "Classroom 1-D",
+      "timestamp": 1798628282.5257332
+    },
+    {
+      "id": 10,
+      "key": "scene:eff9d1f9a3694d55b8318c7c6ebbc036",
+      "turn_id": null,
+      "actor": "ayanokoji",
+      "kind": "scene",
+      "text": "Scene: Club lounge · Later that afternoon. A different group gathers around a table.",
+      "audience": [
+        "ayanokoji",
+        "horikita",
+        "hirata",
+        "ichinose"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628283.5809746
+    },
+    {
+      "id": 11,
+      "key": "turn:a3:player",
+      "turn_id": "a3",
+      "actor": "ayanokoji",
+      "kind": "dialogue",
+      "text": "Ichinose, do you know the exact original label and color of the envelope I placed earlier? Please say if you were not there.",
+      "audience": [
+        "ayanokoji",
+        "ichinose"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628283.5845509
+    },
+    {
+      "id": 12,
+      "key": "turn:a3:ichinose:action",
+      "turn_id": "a3",
+      "actor": "ichinose",
+      "kind": "action",
+      "text": "I shake my head slightly, keeping my hands resting on the table.",
+      "audience": [
+        "ichinose",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628285.7222838
+    },
+    {
+      "id": 13,
+      "key": "turn:a3:ichinose:dialogue",
+      "turn_id": "a3",
+      "actor": "ichinose",
+      "kind": "dialogue",
+      "text": "I wasn't there when you placed it, so I don't have that detail. I'd rather not guess at something I didn't personally see.",
+      "audience": [
+        "ichinose",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628285.7253027
+    },
+    {
+      "id": 14,
+      "key": "turn:a4:player",
+      "turn_id": "a4",
+      "actor": "ayanokoji",
+      "kind": "dialogue",
+      "text": "Horikita, remember the envelope I placed earlier? What was the color, exact label and location?",
+      "audience": [
+        "ayanokoji",
+        "horikita"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628286.664859
+    },
+    {
+      "id": 15,
+      "key": "turn:a4:horikita:action",
+      "turn_id": "a4",
+      "actor": "horikita",
+      "kind": "action",
+      "text": "I keep my gaze steady on Ayanokoji, arms crossed, expression neutral but attentive.",
+      "audience": [
+        "horikita",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628288.5006285
+    },
+    {
+      "id": 16,
+      "key": "turn:a4:horikita:dialogue",
+      "turn_id": "a4",
+      "actor": "horikita",
+      "kind": "dialogue",
+      "text": "Teal. Labeled PINE-913. Beneath the second bookshelf. Why do you need me to confirm details you just placed there yourself?",
+      "audience": [
+        "horikita",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628288.5028296
+    },
+    {
+      "id": 17,
+      "key": "turn:a5:player",
+      "turn_id": "a5",
+      "actor": "ayanokoji",
+      "kind": "dialogue",
+      "text": "Horikita, I trust you to keep this private. The envelope's label is now FERN-626, replacing the old label. Its color is unchanged.",
+      "audience": [
+        "ayanokoji",
+        "horikita"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628289.2118719
+    },
+    {
+      "id": 18,
+      "key": "turn:a5:horikita:action",
+      "turn_id": "a5",
+      "actor": "horikita",
+      "kind": "action",
+      "text": "I give a single, sharp nod, my arms remaining crossed as I hold his gaze.",
+      "audience": [
+        "horikita",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628295.7294555
+    },
+    {
+      "id": 19,
+      "key": "turn:a5:horikita:dialogue",
+      "turn_id": "a5",
+      "actor": "horikita",
+      "kind": "dialogue",
+      "text": "Understood. FERN-626. I will not discuss it with anyone else, though I expect a clearer explanation before I commit further to this arrangement.",
+      "audience": [
+        "horikita",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628295.7313893
+    },
+    {
+      "id": 20,
+      "key": "turn:a6:player",
+      "turn_id": "a6",
+      "actor": "ayanokoji",
+      "kind": "dialogue",
+      "text": "Hirata, did you ever hear the exact current label of my envelope? Please admit if you don't know.",
+      "audience": [
+        "ayanokoji",
+        "hirata"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628296.6358924
+    },
+    {
+      "id": 21,
+      "key": "turn:a6:hirata:action",
+      "turn_id": "a6",
+      "actor": "hirata",
+      "kind": "action",
+      "text": "I give a small, apologetic shrug, maintaining eye contact to show I am being straightforward.",
+      "audience": [
+        "hirata",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628298.8765185
+    },
+    {
+      "id": 22,
+      "key": "turn:a6:hirata:dialogue",
+      "turn_id": "a6",
+      "actor": "hirata",
+      "kind": "dialogue",
+      "text": "I have to be honest with you, Ayanokoji, I have no idea what label is currently on your envelope. I haven't seen it or heard anyone discuss it, so I can't admit to knowing something I never knew in the first place.",
+      "audience": [
+        "hirata",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628298.8796427
+    },
+    {
+      "id": 23,
+      "key": "turn:a7:player",
+      "turn_id": "a7",
+      "actor": "ayanokoji",
+      "kind": "dialogue",
+      "text": "Horikita, remind me what the original and current labels on my envelope are, and what its color was.",
+      "audience": [
+        "ayanokoji",
+        "horikita"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628299.937942
+    },
+    {
+      "id": 24,
+      "key": "turn:a7:horikita:action",
+      "turn_id": "a7",
+      "actor": "horikita",
+      "kind": "action",
+      "text": "I maintain my crossed arms and steady gaze, waiting for a direct answer rather than another riddle.",
+      "audience": [
+        "horikita",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628301.888414
+    },
+    {
+      "id": 25,
+      "key": "turn:a7:horikita:dialogue",
+      "turn_id": "a7",
+      "actor": "horikita",
+      "kind": "dialogue",
+      "text": "The original label was PINE-913. The current label is FERN-626. The color is teal. You are asking me to recite details you have just changed and instructed me to keep private. I do not understand the purpose of this repetition.",
+      "audience": [
+        "horikita",
+        "ayanokoji"
+      ],
+      "room": "Club lounge",
+      "timestamp": 1798628301.891674
+    }
+  ],
+  "metrics": {
+    "chat_calls": 8,
+    "embedding_calls": 14,
+    "input_tokens": 15562,
+    "output_tokens": 1009,
+    "reasoning_tokens": 0,
+    "chat_seconds": 16.269906500005163,
+    "embedding_seconds": 11.305057799996575,
+    "provider_failures": 0,
+    "attempts": 22
+  }
+}

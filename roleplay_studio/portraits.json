@@ -1,0 +1,724 @@
+{
+  "ayanokoji": {
+    "catalog_id": 123212,
+    "name": "Kiyotaka Ayanokouji",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b123212-ewZgUQr9vvEM.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "horikita": {
+    "catalog_id": 123213,
+    "name": "Suzune Horikita",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b123213-jUfrGBXfW7BL.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "kushida": {
+    "catalog_id": 123214,
+    "name": "Kikyou Kushida",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b123214-Ym9cldopi3yR.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "sakura": {
+    "catalog_id": 123215,
+    "name": "Airi Sakura",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b123215-sMQJk35TqQv4.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "ichinose": {
+    "catalog_id": 123216,
+    "name": "Honami Ichinose",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b123216-N9tQZf2XIKu6.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "chabashira": {
+    "catalog_id": 123217,
+    "name": "Sae Chabashira",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b123217-sZaSZQGBYTcu.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "hirata": {
+    "catalog_id": 123218,
+    "name": "Yousuke Hirata",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b123218-HLOaxZINQojE.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "manabu": {
+    "catalog_id": 123219,
+    "name": "Manabu Horikita",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b123219-OEMawnnYXMFY.png",
+    "seasons": [
+      98659,
+      145545,
+      146066
+    ]
+  },
+  "sakayanagi": {
+    "catalog_id": 124691,
+    "name": "Arisu Sakayanagi",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b124691-S9GyfwMAkkJ9.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "wang": {
+    "catalog_id": 136233,
+    "name": "Mei-Yu Wang",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b136233-wmiulsKzTMND.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "karuizawa": {
+    "catalog_id": 141122,
+    "name": "Kei Karuizawa",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b141122-6Zk52eU3VK3O.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "koenji": {
+    "catalog_id": 158988,
+    "name": "Rokusuke Kouenji",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b158988-P28e8SU3WpGK.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "ryuen": {
+    "catalog_id": 159627,
+    "name": "Kakeru Ryuuen",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b159627-kWwSUA1XR1Kx.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "hasebe": {
+    "catalog_id": 163517,
+    "name": "Haruka Hasebe",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b163517-pBRJeR0pkw0Z.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "shiina": {
+    "catalog_id": 163518,
+    "name": "Hiyori Shiina",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b163518-xnSqZflOp9Wm.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "sato": {
+    "catalog_id": 163519,
+    "name": "Maya Satou",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b163519-as1ccGaDehxI.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "yukimura": {
+    "catalog_id": 173450,
+    "name": "Teruhiko Yukimura",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b173450-3W4X5drCuO21.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "ibuki": {
+    "catalog_id": 174781,
+    "name": "Mio Ibuki",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b174781-jzyPHUz3JBwi.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "matsushita": {
+    "catalog_id": 191401,
+    "name": "Chiaki Matsushita",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b191401-QIpXOM9iZoG2.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "tachibana": {
+    "catalog_id": 191504,
+    "name": "Akane Tachibana",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b191504-gMTtAwzDo8Sp.png",
+    "seasons": [
+      98659,
+      145545,
+      146066
+    ]
+  },
+  "kobashi": {
+    "catalog_id": 191505,
+    "name": "Yume Kobashi",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b191505-HKDg5oKO1ErQ.jpg",
+    "seasons": [
+      98659,
+      146066
+    ]
+  },
+  "shinohara": {
+    "catalog_id": 191506,
+    "name": "Satsuki Shinohara",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b191506-4eKgEo4z62Cz.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "kamuro": {
+    "catalog_id": 191507,
+    "name": "Masumi Kamuro",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b191507-YIt6i1p7GIXU.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "hoshinomiya": {
+    "catalog_id": 191508,
+    "name": "Chie Hoshinomiya",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b191508-GekReas1uAlI.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "kanzaki": {
+    "catalog_id": 207022,
+    "name": "Ryuuji Kanzaki",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b207022-dfXyWDXyBVKC.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "yamauchi": {
+    "catalog_id": 207023,
+    "name": "Haruki Yamauchi",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b207023-dyxChkVbd5qZ.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066
+    ]
+  },
+  "miyake": {
+    "catalog_id": 207024,
+    "name": "Akito Miyake",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b207024-RmtB15Cndzk3.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "sudou": {
+    "catalog_id": 207025,
+    "name": "Ken Sudou",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b207025-gpnIy6ewtfVu.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "katsuragi": {
+    "catalog_id": 207026,
+    "name": "Kouhei Katsuragi",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b207026-M98kkCZdkIfP.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "hashimoto": {
+    "catalog_id": 207027,
+    "name": "Masayoshi Hashimoto",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b207027-abI5hAZvWaxI.png",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "mashima": {
+    "catalog_id": 207028,
+    "name": "Tomonari Mashima",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b207028-UARWe5XOhSj1.png",
+    "seasons": [
+      98659,
+      145545,
+      146066
+    ]
+  },
+  "ike": {
+    "catalog_id": 273646,
+    "name": "Kanji Ike",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b273646-JGrI4rwCGhBy.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "albert": {
+    "catalog_id": 273647,
+    "name": "Albert Yamada",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b273647-DByKPQyQaeOw.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "totsuka": {
+    "catalog_id": 273648,
+    "name": "Yahiko Totsuka",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b273648-bb7WViiKWiDb.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066
+    ]
+  },
+  "kito": {
+    "catalog_id": 281121,
+    "name": "Hayato Kitou",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b281121-HoL7mtYJdfBd.png",
+    "seasons": [
+      98659,
+      146066
+    ]
+  },
+  "amikura": {
+    "catalog_id": 282225,
+    "name": "Mako Amikura",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b282225-3y4GoPaEnklz.png",
+    "seasons": [
+      98659
+    ]
+  },
+  "onodera": {
+    "catalog_id": 282226,
+    "name": "Kayano Onodera",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b282226-El2d8fl0XMDB.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066
+    ]
+  },
+  "ishizaki": {
+    "catalog_id": 282230,
+    "name": "Daichi Ishizaki",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b282230-AhTZ1ajQYoV2.jpg",
+    "seasons": [
+      98659,
+      146066,
+      180745
+    ]
+  },
+  "kokoro_inogashira": {
+    "catalog_id": 282231,
+    "name": "Kokoro Inogashira",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b282231-gJ2olbv3ErMv.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066
+    ]
+  },
+  "shibata": {
+    "catalog_id": 282232,
+    "name": "Sou Shibata",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b282232-MlTb9J4Ba0Hn.jpg",
+    "seasons": [
+      98659,
+      146066
+    ]
+  },
+  "sotomura": {
+    "catalog_id": 284288,
+    "name": "Hideo Sotomura",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b284288-Nu0hmRlKkFFi.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "shiranami": {
+    "catalog_id": 284289,
+    "name": "Chihiro Shiranami",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b284289-HXcgPYmSzIXr.png",
+    "seasons": [
+      98659,
+      146066
+    ]
+  },
+  "nene_mori": {
+    "catalog_id": 284290,
+    "name": "Nene Mori",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b284290-pAwIYIgcP5OH.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066
+    ]
+  },
+  "atsuomi": {
+    "catalog_id": 290862,
+    "name": "Atsuomi Ayanokouji",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b290862-wFNlgaXUL8gi.jpg",
+    "seasons": [
+      98659,
+      145545,
+      146066
+    ]
+  },
+  "nagumo": {
+    "catalog_id": 197977,
+    "name": "Miyabi Nagumo",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b197977-Oc49nfQWbBBN.png",
+    "seasons": [
+      145545,
+      146066,
+      180745
+    ]
+  },
+  "koji_machida": {
+    "catalog_id": 285106,
+    "name": "Kouji Machida",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b285106-sbIv9DPECtPE.jpg",
+    "seasons": [
+      145545
+    ]
+  },
+  "nanami_yabu": {
+    "catalog_id": 285107,
+    "name": "Nanami Yabu",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b285107-n9FrjdCynyeB.jpg",
+    "seasons": [
+      145545,
+      146066
+    ]
+  },
+  "manabe": {
+    "catalog_id": 285108,
+    "name": "Shiho Manabe",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b285108-HYji69uXcgh0.jpg",
+    "seasons": [
+      145545,
+      146066
+    ]
+  },
+  "tetsuya_hamaguchi": {
+    "catalog_id": 285110,
+    "name": "Tetsuya Hamaguchi",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b285110-vyMd4uyOZkn3.jpg",
+    "seasons": [
+      145545
+    ]
+  },
+  "saki_yamashita": {
+    "catalog_id": 285111,
+    "name": "Saki Yamashita",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b285111-kNry6AiQTlFo.jpg",
+    "seasons": [
+      145545,
+      146066
+    ]
+  },
+  "minori_kinoshita": {
+    "catalog_id": 285904,
+    "name": "Minori Kinoshita",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b285904-JBTG7yHJkDxC.jpg",
+    "seasons": [
+      145545,
+      146066
+    ]
+  },
+  "waitress": {
+    "catalog_id": 288380,
+    "name": "Waitress",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/default.jpg",
+    "seasons": [
+      145545
+    ]
+  },
+  "chairman_sakayanagi": {
+    "catalog_id": 290860,
+    "name": "Narumori Sakayanagi",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b290860-WCJyDzVWR3Iy.jpg",
+    "seasons": [
+      145545,
+      146066
+    ]
+  },
+  "asahina": {
+    "catalog_id": 189728,
+    "name": "Nazuna Asahina",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b189728-hkfJGlmYbBmx.png",
+    "seasons": [
+      146066,
+      180745
+    ]
+  },
+  "tsukishiro": {
+    "catalog_id": 288362,
+    "name": "Tokinari Tsukishiro",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b288362-ftZjFHEiFelR.jpg",
+    "seasons": [
+      146066,
+      180745
+    ]
+  },
+  "nishino": {
+    "catalog_id": 294554,
+    "name": "Takeko Nishino",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b294554-woCpCOxQBJwu.jpg",
+    "seasons": [
+      146066,
+      180745
+    ]
+  },
+  "kiriyama": {
+    "catalog_id": 294559,
+    "name": "Ikuto Kiriyama",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b294559-xCpF0d7AnUMt.jpg",
+    "seasons": [
+      146066,
+      180745
+    ]
+  },
+  "ishigami": {
+    "catalog_id": 306860,
+    "name": "Kyou Ishigami",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b306860-XjBRbCLDVEfN.jpg",
+    "seasons": [
+      146066
+    ]
+  },
+  "makoto_sumida": {
+    "catalog_id": 323944,
+    "name": "Makoto Sumida",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b323944-0MjOpgAZDbnb.png",
+    "seasons": [
+      146066
+    ]
+  },
+  "susumu_moriyama": {
+    "catalog_id": 323945,
+    "name": "Susumu Moriyama",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b323945-cCI4iN1eLiGW.png",
+    "seasons": [
+      146066
+    ]
+  },
+  "hosen": {
+    "catalog_id": 159626,
+    "name": "Kazuomi Housen",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b159626-KQ7EjBs0Rq3c.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "yagami": {
+    "catalog_id": 159628,
+    "name": "Takuya Yagami",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b159628-1TgwXeP2VrXp.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "amasawa": {
+    "catalog_id": 159629,
+    "name": "Ichika Amasawa",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b159629-yQnBvQZUPY3o.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "utomiya": {
+    "catalog_id": 171746,
+    "name": "Riku Utomiya",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b171746-sMFYmfcMBvN7.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "tsubaki": {
+    "catalog_id": 171747,
+    "name": "Sakurako Tsubaki",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b171747-4d7ct8VhjXyr.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "nanase": {
+    "catalog_id": 171748,
+    "name": "Tsubasa Nanase",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b171748-gAlTRa7d78vP.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "kiryuin": {
+    "catalog_id": 202488,
+    "name": "Fuuka Kiryuuin",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b202488-uMWQ8fcepY50.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "shiba": {
+    "catalog_id": 294555,
+    "name": "Katsunori Shiba",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b294555-TRVuUmgvPEZI.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "soshi_miyamoto": {
+    "catalog_id": 395368,
+    "name": "Soushi Miyamoto",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b395368-cu2YSPAPCDwl.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "kaga": {
+    "catalog_id": 395378,
+    "name": "Kaga",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/default.jpg",
+    "seasons": [
+      180745
+    ]
+  },
+  "mikami": {
+    "catalog_id": 395379,
+    "name": "Mikami",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/default.jpg",
+    "seasons": [
+      180745
+    ]
+  },
+  "shiratori": {
+    "catalog_id": 395380,
+    "name": "Hakuchou",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/default.jpg",
+    "seasons": [
+      180745
+    ]
+  },
+  "setsuya_minami": {
+    "catalog_id": 396529,
+    "name": "Setsuya Minami",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b396529-8qtQisJM2hjA.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "kyogo_komiya": {
+    "catalog_id": 396530,
+    "name": "Kyougo Komiya",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b396530-4rflGWFENaqJ.png",
+    "seasons": [
+      180745
+    ]
+  },
+  "osamu_takahashi": {
+    "catalog_id": 397135,
+    "name": "Osamu Takahashi",
+    "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b397135-RsiqFLcLaz04.png",
+    "seasons": [
+      180745
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "name": "SoCLaas status configured",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Player is exclusive and selected cast contains four NPCs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Private event delivered only to actual listener",
+      "passed": true,
+      "detail": "[[\"ayanokoji\",\"horikita\"]]"
+    },
+    {
+      "name": "Horikita scoped recall",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kushida did not receive private memory",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Two responders selected in the actual browser",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Two independent responders generated separate events",
+      "passed": true,
+      "detail": "[\"horikita\",\"horikita\",\"hirata\",\"hirata\"]"
+    },
+    {
+      "name": "Portrait stage follows the actual last responder",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Late joiner has no retroactive access",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Session and roster restored on reload",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Immersive mode hides both sidebars",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape exits immersive mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Live benchmark dashboard populated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile viewport keeps horizontal overflow contained",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile cast drawer can be opened",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "01-landing.png",
+    "02-profile.png",
+    "03-cast-directory.png",
+    "04-scene-start.png",
+    "05-private-turn.png",
+    "06-multi-character-turn.png",
+    "07-reloaded-session.png",
+    "09-focus-mode.png",
+    "08-benchmark-dashboard.png",
+    "10-mobile-story.png",
+    "11-mobile-cast.png"
+  ],
+  "errors": [],
+  "sessionId": "d7397f432fa34ce1ad6b7f52d78ffafa"
+}

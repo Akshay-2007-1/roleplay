@@ -731,6 +731,14 @@ class AgentMemory:
                 WHERE e.id=? AND a.agent_id=? AND e.world_id=?""", (event_id,self.agent_id,self.world_id)).fetchone()
             return dict(row) | {"payload":json.loads(row["payload"])} if row else None
 
+    def event_by_key(self, event_key: str) -> dict | None:
+        """Resolve a stable delivery key within this owner's world and audience."""
+        with self._store._lock:
+            row = self._store._db.execute("""SELECT e.* FROM events e JOIN event_audience a ON a.event_id=e.id
+                WHERE e.event_key=? AND a.agent_id=? AND e.world_id=?""",
+                (event_key,self.agent_id,self.world_id)).fetchone()
+            return dict(row) | {"payload":json.loads(row["payload"])} if row else None
+
     def fact_history(self, slot: str) -> list[Memory]:
         with self._store._lock:
             db = self._store._db

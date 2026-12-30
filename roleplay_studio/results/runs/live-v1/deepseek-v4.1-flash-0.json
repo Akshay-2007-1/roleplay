@@ -1,0 +1,4272 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "session_id": "160c47545351453fa79859769f671255",
+  "seed": 0,
+  "semantic": true,
+  "turns": [
+    {
+      "turn": 1,
+      "elapsed": 10.376,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 978,
+              "total_tokens": 1086,
+              "completion_tokens": 108,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 896
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.6242783999914536,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 2093,
+            "memory_count": 3
+          },
+          "turn_id": "bench-001"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "elapsed": 10.03,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 924,
+              "total_tokens": 1034,
+              "completion_tokens": 110,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 896
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.939792800010764,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 1875,
+            "memory_count": 3
+          },
+          "turn_id": "bench-002"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "elapsed": 13.441,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1171,
+              "total_tokens": 1266,
+              "completion_tokens": 95,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1152
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 7.35859590000473,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 2775,
+            "memory_count": 6
+          },
+          "turn_id": "bench-003"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "elapsed": 12.933,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1443,
+              "total_tokens": 1567,
+              "completion_tokens": 124,
+              "prompt_tokens_details": {
+                "cached_tokens": 896,
+                "created_cache_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.589664099999936,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 3791,
+            "memory_count": 10
+          },
+          "turn_id": "bench-004"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "elapsed": 11.466,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1447,
+              "total_tokens": 1579,
+              "completion_tokens": 132,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "created_cache_tokens": 896
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.665295700004208,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 3775,
+            "memory_count": 10
+          },
+          "turn_id": "bench-005"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "elapsed": 4.768,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1434,
+              "total_tokens": 1538,
+              "completion_tokens": 104,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "created_cache_tokens": 896
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.109011599997757,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 3760,
+            "memory_count": 10
+          },
+          "turn_id": "bench-006"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "elapsed": 5.948,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1607,
+              "total_tokens": 1689,
+              "completion_tokens": 82,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1536
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.582052300000214,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 4364,
+            "memory_count": 12
+          },
+          "turn_id": "bench-007"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "elapsed": 4.742,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2537,
+              "total_tokens": 2658,
+              "completion_tokens": 121,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.679367299992009,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 7647,
+            "memory_count": 22
+          },
+          "turn_id": "bench-008"
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "elapsed": 5.283,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2346,
+              "total_tokens": 2451,
+              "completion_tokens": 105,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.803015899989987,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 6918,
+            "memory_count": 20
+          },
+          "turn_id": "bench-009"
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "elapsed": 11.492,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2295,
+              "total_tokens": 2427,
+              "completion_tokens": 132,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 2176
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 8.557918500009691,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 6768,
+            "memory_count": 20
+          },
+          "turn_id": "bench-010"
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "elapsed": 18.107,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2533,
+              "total_tokens": 2638,
+              "completion_tokens": 105,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 11.481644600004074,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 7605,
+            "memory_count": 22
+          },
+          "turn_id": "bench-011"
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "elapsed": 8.025,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2963,
+              "total_tokens": 3080,
+              "completion_tokens": 117,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.703761600001599,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9314,
+            "memory_count": 26
+          },
+          "turn_id": "bench-012"
+        }
+      ]
+    },
+    {
+      "turn": 13,
+      "elapsed": 9.771,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3010,
+              "total_tokens": 3132,
+              "completion_tokens": 122,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2176
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 8.245447299996158,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9347,
+            "memory_count": 27
+          },
+          "turn_id": "bench-013"
+        }
+      ]
+    },
+    {
+      "turn": 14,
+      "elapsed": 14.539,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2835,
+              "total_tokens": 2973,
+              "completion_tokens": 138,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2176
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 11.286695499991765,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 8876,
+            "memory_count": 26
+          },
+          "turn_id": "bench-014"
+        }
+      ]
+    },
+    {
+      "turn": 15,
+      "elapsed": 7.536,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2926,
+              "total_tokens": 3044,
+              "completion_tokens": 118,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.9423571999941487,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9107,
+            "memory_count": 25
+          },
+          "turn_id": "bench-015"
+        }
+      ]
+    },
+    {
+      "turn": 16,
+      "elapsed": 6.034,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3130,
+              "total_tokens": 3254,
+              "completion_tokens": 124,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.012780799996108,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9993,
+            "memory_count": 28
+          },
+          "turn_id": "bench-016"
+        }
+      ]
+    },
+    {
+      "turn": 17,
+      "elapsed": 7.32,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3202,
+              "total_tokens": 3323,
+              "completion_tokens": 121,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.515887200002908,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10197,
+            "memory_count": 28
+          },
+          "turn_id": "bench-017"
+        }
+      ]
+    },
+    {
+      "turn": 18,
+      "elapsed": 5.17,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3199,
+              "total_tokens": 3343,
+              "completion_tokens": 144,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.6636740999965696,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10141,
+            "memory_count": 28
+          },
+          "turn_id": "bench-018"
+        }
+      ]
+    },
+    {
+      "turn": 19,
+      "elapsed": 7.37,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3160,
+              "total_tokens": 3280,
+              "completion_tokens": 120,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.2473088999977335,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9953,
+            "memory_count": 28
+          },
+          "turn_id": "bench-019"
+        }
+      ]
+    },
+    {
+      "turn": 20,
+      "elapsed": 7.409,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3115,
+              "total_tokens": 3268,
+              "completion_tokens": 153,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 5.22364720000769,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9643,
+            "memory_count": 28
+          },
+          "turn_id": "bench-020"
+        }
+      ]
+    },
+    {
+      "turn": 21,
+      "elapsed": 5.333,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3467,
+              "total_tokens": 3585,
+              "completion_tokens": 118,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.8612578000029316,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11148,
+            "memory_count": 31
+          },
+          "turn_id": "bench-021"
+        }
+      ]
+    },
+    {
+      "turn": 22,
+      "elapsed": 4.407,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3192,
+              "total_tokens": 3334,
+              "completion_tokens": 142,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.5490841999999247,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10104,
+            "memory_count": 29
+          },
+          "turn_id": "bench-022"
+        }
+      ]
+    },
+    {
+      "turn": 23,
+      "elapsed": 3.724,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3385,
+              "total_tokens": 3491,
+              "completion_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2560
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.0166143999958877,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10832,
+            "memory_count": 30
+          },
+          "turn_id": "bench-023"
+        }
+      ]
+    },
+    {
+      "turn": 24,
+      "elapsed": 5.846,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3362,
+              "total_tokens": 3484,
+              "completion_tokens": 122,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.2495190000045113,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10690,
+            "memory_count": 31
+          },
+          "turn_id": "bench-024"
+        }
+      ]
+    },
+    {
+      "turn": 25,
+      "elapsed": 7.553,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3327,
+              "total_tokens": 3423,
+              "completion_tokens": 96,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.0659452000109013,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10526,
+            "memory_count": 29
+          },
+          "turn_id": "bench-025"
+        }
+      ]
+    },
+    {
+      "turn": 26,
+      "elapsed": 8.441,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3240,
+              "total_tokens": 3391,
+              "completion_tokens": 151,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2560
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.33957919999375,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10134,
+            "memory_count": 29
+          },
+          "turn_id": "bench-026"
+        }
+      ]
+    },
+    {
+      "turn": 27,
+      "elapsed": 4.083,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3237,
+              "total_tokens": 3355,
+              "completion_tokens": 118,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.6368271999963326,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10221,
+            "memory_count": 29
+          },
+          "turn_id": "bench-027"
+        }
+      ]
+    },
+    {
+      "turn": 28,
+      "elapsed": 4.682,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3386,
+              "total_tokens": 3505,
+              "completion_tokens": 119,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.0909370000008494,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10750,
+            "memory_count": 34
+          },
+          "turn_id": "bench-028"
+        }
+      ]
+    },
+    {
+      "turn": 29,
+      "elapsed": 4.157,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3471,
+              "total_tokens": 3590,
+              "completion_tokens": 119,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.3450124000082724,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11034,
+            "memory_count": 32
+          },
+          "turn_id": "bench-029"
+        }
+      ]
+    },
+    {
+      "turn": 30,
+      "elapsed": 4.219,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3283,
+              "total_tokens": 3411,
+              "completion_tokens": 128,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2560
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.7408984000066994,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10399,
+            "memory_count": 30
+          },
+          "turn_id": "bench-030"
+        }
+      ]
+    },
+    {
+      "turn": 31,
+      "elapsed": 5.915,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3265,
+              "total_tokens": 3369,
+              "completion_tokens": 104,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.8651759999920614,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10309,
+            "memory_count": 29
+          },
+          "turn_id": "bench-031"
+        }
+      ]
+    },
+    {
+      "turn": 32,
+      "elapsed": 7.8,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3541,
+              "total_tokens": 3677,
+              "completion_tokens": 136,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3072
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.757492899996578,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11160,
+            "memory_count": 36
+          },
+          "turn_id": "bench-032"
+        }
+      ]
+    },
+    {
+      "turn": 33,
+      "elapsed": 4.455,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 914,
+              "total_tokens": 998,
+              "completion_tokens": 84,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 896
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.025588100004825,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 1831,
+            "memory_count": 3
+          },
+          "turn_id": "bench-033"
+        }
+      ]
+    },
+    {
+      "turn": 34,
+      "elapsed": 9.732,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1083,
+              "total_tokens": 1199,
+              "completion_tokens": 116,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1024
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 7.965429999996559,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 2490,
+            "memory_count": 6
+          },
+          "turn_id": "bench-034"
+        }
+      ]
+    },
+    {
+      "turn": 35,
+      "elapsed": 4.65,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3199,
+              "total_tokens": 3333,
+              "completion_tokens": 134,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.304927300006966,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10090,
+            "memory_count": 30
+          },
+          "turn_id": "bench-035"
+        }
+      ]
+    },
+    {
+      "turn": 36,
+      "elapsed": 8.925,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3511,
+              "total_tokens": 3648,
+              "completion_tokens": 137,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3072
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.584592800005339,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11368,
+            "memory_count": 34
+          },
+          "turn_id": "bench-036"
+        }
+      ]
+    },
+    {
+      "turn": 37,
+      "elapsed": 4.551,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1618,
+              "total_tokens": 1736,
+              "completion_tokens": 118,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 768
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.5614321999892127,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 4494,
+            "memory_count": 13
+          },
+          "turn_id": "bench-037"
+        }
+      ]
+    },
+    {
+      "turn": 38,
+      "elapsed": 4.921,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1911,
+              "total_tokens": 2016,
+              "completion_tokens": 105,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 1152
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.8543098000081955,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 5600,
+            "memory_count": 16
+          },
+          "turn_id": "bench-038"
+        }
+      ]
+    },
+    {
+      "turn": 39,
+      "elapsed": 6.574,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3077,
+              "total_tokens": 3231,
+              "completion_tokens": 154,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.668885799997952,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9671,
+            "memory_count": 29
+          },
+          "turn_id": "bench-039"
+        }
+      ]
+    },
+    {
+      "turn": 40,
+      "elapsed": 5.762,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3603,
+              "total_tokens": 3732,
+              "completion_tokens": 129,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.7231286999885924,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11752,
+            "memory_count": 34
+          },
+          "turn_id": "bench-040"
+        }
+      ]
+    },
+    {
+      "turn": 41,
+      "elapsed": 5.635,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2542,
+              "total_tokens": 2659,
+              "completion_tokens": 117,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.6786625999957323,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 7862,
+            "memory_count": 22
+          },
+          "turn_id": "bench-041"
+        }
+      ]
+    },
+    {
+      "turn": 42,
+      "elapsed": 5.561,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2662,
+              "total_tokens": 2763,
+              "completion_tokens": 101,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 1920
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.8135517000046093,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 8320,
+            "memory_count": 23
+          },
+          "turn_id": "bench-042"
+        }
+      ]
+    },
+    {
+      "turn": 43,
+      "elapsed": 5.949,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3445,
+              "total_tokens": 3579,
+              "completion_tokens": 134,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.8677017000009073,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10997,
+            "memory_count": 34
+          },
+          "turn_id": "bench-043"
+        }
+      ]
+    },
+    {
+      "turn": 44,
+      "elapsed": 6.547,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3490,
+              "total_tokens": 3611,
+              "completion_tokens": 121,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.75374680000823,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11205,
+            "memory_count": 34
+          },
+          "turn_id": "bench-044"
+        }
+      ]
+    },
+    {
+      "turn": 45,
+      "elapsed": 8.763,
+      "responders": [
+        "yukimura",
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3105,
+              "total_tokens": 3233,
+              "completion_tokens": 128,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.9800652999983868,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9984,
+            "memory_count": 28
+          },
+          "turn_id": "bench-045"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3541,
+              "total_tokens": 3673,
+              "completion_tokens": 132,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.0474276000022655,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11422,
+            "memory_count": 35
+          },
+          "turn_id": "bench-045"
+        }
+      ]
+    },
+    {
+      "turn": 46,
+      "elapsed": 5.658,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3098,
+              "total_tokens": 3232,
+              "completion_tokens": 134,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3072
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.8594199000071967,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10022,
+            "memory_count": 27
+          },
+          "turn_id": "bench-046"
+        }
+      ]
+    },
+    {
+      "turn": 47,
+      "elapsed": 4.996,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3652,
+              "total_tokens": 3783,
+              "completion_tokens": 131,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.1517664000130026,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11979,
+            "memory_count": 36
+          },
+          "turn_id": "bench-047"
+        }
+      ]
+    },
+    {
+      "turn": 48,
+      "elapsed": 4.055,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3467,
+              "total_tokens": 3602,
+              "completion_tokens": 135,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.52398309999262,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11152,
+            "memory_count": 34
+          },
+          "turn_id": "bench-048"
+        }
+      ]
+    },
+    {
+      "turn": 49,
+      "elapsed": 5.649,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3150,
+              "total_tokens": 3270,
+              "completion_tokens": 120,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.2716358000034234,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10101,
+            "memory_count": 28
+          },
+          "turn_id": "bench-049"
+        }
+      ]
+    },
+    {
+      "turn": 50,
+      "elapsed": 4.154,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4185,
+              "total_tokens": 4269,
+              "completion_tokens": 84,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 3456
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.9811512999876868,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 14077,
+            "memory_count": 41
+          },
+          "turn_id": "bench-050"
+        }
+      ],
+      "probe": {
+        "name": "mundane_detail_50",
+        "actor": "horikita",
+        "expect": [
+          "barley",
+          "no sugar"
+        ],
+        "forbidden": [],
+        "memory": [
+          "barley tea",
+          "no sugar"
+        ],
+        "actual": "Barley tea, with no sugar. That's what you told me to remember — nothing about preparation was specified, so I won't invent a brewing method for you. I keep my pen resting against the page and look at him evenly.",
+        "found": {
+          "barley": true,
+          "no sugar": true
+        },
+        "leaks": {},
+        "context_recall": {
+          "barley tea": true,
+          "no sugar": true
+        },
+        "context_leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "original_passed": true,
+        "scoring_version": 2
+      }
+    },
+    {
+      "turn": 51,
+      "elapsed": 5.561,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3408,
+              "total_tokens": 3564,
+              "completion_tokens": 156,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.486003300000448,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10987,
+            "memory_count": 33
+          },
+          "turn_id": "bench-051"
+        }
+      ]
+    },
+    {
+      "turn": 52,
+      "elapsed": 4.915,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3453,
+              "total_tokens": 3572,
+              "completion_tokens": 119,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.0247409000003245,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11114,
+            "memory_count": 36
+          },
+          "turn_id": "bench-052"
+        }
+      ]
+    },
+    {
+      "turn": 53,
+      "elapsed": 4.469,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3313,
+              "total_tokens": 3445,
+              "completion_tokens": 132,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2560
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.9489775000110967,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10826,
+            "memory_count": 30
+          },
+          "turn_id": "bench-053"
+        }
+      ]
+    },
+    {
+      "turn": 54,
+      "elapsed": 7.98,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3170,
+              "total_tokens": 3279,
+              "completion_tokens": 109,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.4159769999969285,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10004,
+            "memory_count": 29
+          },
+          "turn_id": "bench-054"
+        }
+      ]
+    },
+    {
+      "turn": 55,
+      "elapsed": 4.042,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3333,
+              "total_tokens": 3454,
+              "completion_tokens": 121,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.155770199999097,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10585,
+            "memory_count": 31
+          },
+          "turn_id": "bench-055"
+        }
+      ]
+    },
+    {
+      "turn": 56,
+      "elapsed": 3.382,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3665,
+              "total_tokens": 3778,
+              "completion_tokens": 113,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.9673484000086319,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11938,
+            "memory_count": 38
+          },
+          "turn_id": "bench-056"
+        }
+      ]
+    },
+    {
+      "turn": 57,
+      "elapsed": 5.016,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3506,
+              "total_tokens": 3629,
+              "completion_tokens": 123,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.3632269999943674,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11345,
+            "memory_count": 31
+          },
+          "turn_id": "bench-057"
+        }
+      ]
+    },
+    {
+      "turn": 58,
+      "elapsed": 4.399,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3367,
+              "total_tokens": 3478,
+              "completion_tokens": 111,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.6686183999991044,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10814,
+            "memory_count": 32
+          },
+          "turn_id": "bench-058"
+        }
+      ]
+    },
+    {
+      "turn": 59,
+      "elapsed": 2.961,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3361,
+              "total_tokens": 3455,
+              "completion_tokens": 94,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.5372479999932693,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10778,
+            "memory_count": 31
+          },
+          "turn_id": "bench-059"
+        }
+      ]
+    },
+    {
+      "turn": 60,
+      "elapsed": 8.515,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3534,
+              "total_tokens": 3682,
+              "completion_tokens": 148,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.995452999995905,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11389,
+            "memory_count": 36
+          },
+          "turn_id": "bench-060"
+        }
+      ]
+    },
+    {
+      "turn": 61,
+      "elapsed": 3.919,
+      "responders": [
+        "yukimura"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "yukimura",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3477,
+              "total_tokens": 3587,
+              "completion_tokens": 110,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.1470367000001715,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11303,
+            "memory_count": 31
+          },
+          "turn_id": "bench-061"
+        }
+      ]
+    },
+    {
+      "turn": 62,
+      "elapsed": 5.901,
+      "responders": [
+        "shiina"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3148,
+              "total_tokens": 3265,
+              "completion_tokens": 117,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.163258300002781,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9944,
+            "memory_count": 31
+          },
+          "turn_id": "bench-062"
+        }
+      ]
+    },
+    {
+      "turn": 63,
+      "elapsed": 4.217,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3455,
+              "total_tokens": 3554,
+              "completion_tokens": 99,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.5387933000019984,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11016,
+            "memory_count": 31
+          },
+          "turn_id": "bench-063"
+        }
+      ]
+    },
+    {
+      "turn": 64,
+      "elapsed": 4.286,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3391,
+              "total_tokens": 3507,
+              "completion_tokens": 116,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.5501766999950632,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10608,
+            "memory_count": 32
+          },
+          "turn_id": "bench-064"
+        }
+      ]
+    },
+    {
+      "turn": 65,
+      "elapsed": 5.487,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3707,
+              "total_tokens": 3848,
+              "completion_tokens": 141,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.2844985000119777,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 12129,
+            "memory_count": 35
+          },
+          "turn_id": "bench-065"
+        }
+      ]
+    },
+    {
+      "turn": 66,
+      "elapsed": 6.726,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ichinose",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1244,
+              "total_tokens": 1342,
+              "completion_tokens": 98,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1152
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.059152499990887,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 3143,
+            "memory_count": 8
+          },
+          "turn_id": "bench-066"
+        }
+      ]
+    },
+    {
+      "turn": 67,
+      "elapsed": 5.643,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3404,
+              "total_tokens": 3503,
+              "completion_tokens": 99,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.9161941000056686,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10814,
+            "memory_count": 34
+          },
+          "turn_id": "bench-067"
+        }
+      ]
+    },
+    {
+      "turn": 68,
+      "elapsed": 4.742,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3241,
+              "total_tokens": 3365,
+              "completion_tokens": 124,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.112854699997115,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10141,
+            "memory_count": 32
+          },
+          "turn_id": "bench-068"
+        }
+      ]
+    },
+    {
+      "turn": 69,
+      "elapsed": 4.762,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1695,
+              "total_tokens": 1805,
+              "completion_tokens": 110,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1664
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.884905200000503,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 4801,
+            "memory_count": 14
+          },
+          "turn_id": "bench-069"
+        }
+      ]
+    },
+    {
+      "turn": 70,
+      "elapsed": 5.518,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ichinose",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2050,
+              "total_tokens": 2165,
+              "completion_tokens": 115,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.663289399992209,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 6060,
+            "memory_count": 18
+          },
+          "turn_id": "bench-070"
+        }
+      ]
+    },
+    {
+      "turn": 71,
+      "elapsed": 3.08,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3290,
+              "total_tokens": 3400,
+              "completion_tokens": 110,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.753911399995559,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10387,
+            "memory_count": 31
+          },
+          "turn_id": "bench-071"
+        }
+      ]
+    },
+    {
+      "turn": 72,
+      "elapsed": 7.806,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3289,
+              "total_tokens": 3404,
+              "completion_tokens": 115,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2560
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.121137000009185,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10296,
+            "memory_count": 32
+          },
+          "turn_id": "bench-072"
+        }
+      ]
+    },
+    {
+      "turn": 73,
+      "elapsed": 4.521,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2671,
+              "total_tokens": 2771,
+              "completion_tokens": 100,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 2560
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.7767770999926142,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 8228,
+            "memory_count": 24
+          },
+          "turn_id": "bench-073"
+        }
+      ]
+    },
+    {
+      "turn": 74,
+      "elapsed": 15.148,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ichinose",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2687,
+              "total_tokens": 2790,
+              "completion_tokens": 103,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 1920
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.553895000004559,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 8322,
+            "memory_count": 24
+          },
+          "turn_id": "bench-074"
+        }
+      ]
+    },
+    {
+      "turn": 75,
+      "elapsed": 7.364,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3503,
+              "total_tokens": 3602,
+              "completion_tokens": 99,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.166624299992691,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11218,
+            "memory_count": 36
+          },
+          "turn_id": "bench-075"
+        }
+      ],
+      "probe": {
+        "name": "private_detail_75",
+        "actor": "karuizawa",
+        "expect": [
+          "emerald",
+          "19",
+          "clip"
+        ],
+        "forbidden": [],
+        "memory": [
+          "emerald",
+          "19"
+        ],
+        "actual": "I already told you — I don't remember borrowing an umbrella from you. And honestly, why ask me that in front of everyone? Feels like a quiz I didn't sign up for. Frowns slightly, lowering her straw to the cup and glancing sideways at him.",
+        "found": {
+          "emerald": false,
+          "19": false,
+          "clip": false
+        },
+        "leaks": {},
+        "context_recall": {
+          "emerald": true,
+          "19": true
+        },
+        "context_leaks": {},
+        "uncertainty": false,
+        "passed": false,
+        "original_passed": false,
+        "scoring_version": 2
+      }
+    },
+    {
+      "turn": 76,
+      "elapsed": 11.251,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3413,
+              "total_tokens": 3533,
+              "completion_tokens": 120,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.7967888999992283,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10776,
+            "memory_count": 37
+          },
+          "turn_id": "bench-076"
+        }
+      ]
+    },
+    {
+      "turn": 77,
+      "elapsed": 10.933,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2789,
+              "total_tokens": 2920,
+              "completion_tokens": 131,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.894590800002334,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 8721,
+            "memory_count": 25
+          },
+          "turn_id": "bench-077"
+        }
+      ]
+    },
+    {
+      "turn": 78,
+      "elapsed": 7.134,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ichinose",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2976,
+              "total_tokens": 3070,
+              "completion_tokens": 94,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.061005800002022,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9369,
+            "memory_count": 27
+          },
+          "turn_id": "bench-078"
+        }
+      ]
+    },
+    {
+      "turn": 79,
+      "elapsed": 5.646,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3430,
+              "total_tokens": 3536,
+              "completion_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2560
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.695547399998759,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10829,
+            "memory_count": 32
+          },
+          "turn_id": "bench-079"
+        }
+      ]
+    },
+    {
+      "turn": 80,
+      "elapsed": 5.588,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3611,
+              "total_tokens": 3728,
+              "completion_tokens": 117,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.089760899994872,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11498,
+            "memory_count": 37
+          },
+          "turn_id": "bench-080"
+        }
+      ]
+    },
+    {
+      "turn": 81,
+      "elapsed": 4.193,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3173,
+              "total_tokens": 3262,
+              "completion_tokens": 89,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.4576768999977503,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10111,
+            "memory_count": 29
+          },
+          "turn_id": "bench-081"
+        }
+      ]
+    },
+    {
+      "turn": 82,
+      "elapsed": 5.324,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ichinose",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3049,
+              "total_tokens": 3144,
+              "completion_tokens": 95,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.5976458999939496,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9550,
+            "memory_count": 28
+          },
+          "turn_id": "bench-082"
+        }
+      ]
+    },
+    {
+      "turn": 83,
+      "elapsed": 3.618,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3293,
+              "total_tokens": 3385,
+              "completion_tokens": 92,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.6953073000040604,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10311,
+            "memory_count": 32
+          },
+          "turn_id": "bench-083"
+        }
+      ]
+    },
+    {
+      "turn": 84,
+      "elapsed": 5.31,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3407,
+              "total_tokens": 3536,
+              "completion_tokens": 129,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.6291798999882303,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10874,
+            "memory_count": 36
+          },
+          "turn_id": "bench-084"
+        }
+      ]
+    },
+    {
+      "turn": 85,
+      "elapsed": 4.67,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3171,
+              "total_tokens": 3276,
+              "completion_tokens": 105,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2432
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.669617300009122,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10020,
+            "memory_count": 30
+          },
+          "turn_id": "bench-085"
+        }
+      ]
+    },
+    {
+      "turn": 86,
+      "elapsed": 7.716,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ichinose",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2936,
+              "total_tokens": 3064,
+              "completion_tokens": 128,
+              "prompt_tokens_details": {
+                "cached_tokens": 640,
+                "created_cache_tokens": 2176
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.13552750000963,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 9150,
+            "memory_count": 29
+          },
+          "turn_id": "bench-086"
+        }
+      ]
+    },
+    {
+      "turn": 87,
+      "elapsed": 4.366,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3639,
+              "total_tokens": 3749,
+              "completion_tokens": 110,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.7294155999989016,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11720,
+            "memory_count": 36
+          },
+          "turn_id": "bench-087"
+        }
+      ]
+    },
+    {
+      "turn": 88,
+      "elapsed": 6.902,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3660,
+              "total_tokens": 3803,
+              "completion_tokens": 143,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 5.507453300000634,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11818,
+            "memory_count": 37
+          },
+          "turn_id": "bench-088"
+        }
+      ]
+    },
+    {
+      "turn": 89,
+      "elapsed": 4.913,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3688,
+              "total_tokens": 3802,
+              "completion_tokens": 114,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.1538645999971777,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11868,
+            "memory_count": 37
+          },
+          "turn_id": "bench-089"
+        }
+      ]
+    },
+    {
+      "turn": 90,
+      "elapsed": 6.175,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3457,
+              "total_tokens": 3594,
+              "completion_tokens": 137,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "created_cache_tokens": 2944
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.736765099994955,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 10999,
+            "memory_count": 32
+          },
+          "turn_id": "bench-090"
+        }
+      ]
+    },
+    {
+      "turn": 91,
+      "elapsed": 4.81,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3500,
+              "total_tokens": 3664,
+              "completion_tokens": 164,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.2328234000015073,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11273,
+            "memory_count": 33
+          },
+          "turn_id": "bench-091"
+        }
+      ]
+    },
+    {
+      "turn": 92,
+      "elapsed": 4.636,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3637,
+              "total_tokens": 3759,
+              "completion_tokens": 122,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.1621913999988465,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11722,
+            "memory_count": 34
+          },
+          "turn_id": "bench-092"
+        }
+      ]
+    },
+    {
+      "turn": 93,
+      "elapsed": 5.675,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3601,
+              "total_tokens": 3771,
+              "completion_tokens": 170,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.287457600003108,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11633,
+            "memory_count": 34
+          },
+          "turn_id": "bench-093"
+        }
+      ]
+    },
+    {
+      "turn": 94,
+      "elapsed": 9.852,
+      "responders": [
+        "horikita",
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3656,
+              "total_tokens": 3797,
+              "completion_tokens": 141,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.647395799998776,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11911,
+            "memory_count": 36
+          },
+          "turn_id": "bench-094"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3503,
+              "total_tokens": 3621,
+              "completion_tokens": 118,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3072
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.556970999998157,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11382,
+            "memory_count": 33
+          },
+          "turn_id": "bench-094"
+        }
+      ]
+    },
+    {
+      "turn": 95,
+      "elapsed": 9.342,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3571,
+              "total_tokens": 3688,
+              "completion_tokens": 117,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.1936274000036065,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11496,
+            "memory_count": 34
+          },
+          "turn_id": "bench-095"
+        }
+      ]
+    },
+    {
+      "turn": 96,
+      "elapsed": 5.268,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3606,
+              "total_tokens": 3711,
+              "completion_tokens": 105,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "created_cache_tokens": 3072
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.4793570000038017,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11625,
+            "memory_count": 37
+          },
+          "turn_id": "bench-096"
+        }
+      ]
+    },
+    {
+      "turn": 97,
+      "elapsed": 5.12,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3608,
+              "total_tokens": 3730,
+              "completion_tokens": 122,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.120618899993133,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11667,
+            "memory_count": 37
+          },
+          "turn_id": "bench-097"
+        }
+      ]
+    },
+    {
+      "turn": 98,
+      "elapsed": 4.597,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3569,
+              "total_tokens": 3687,
+              "completion_tokens": 118,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2688
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.7701958999969065,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11565,
+            "memory_count": 37
+          },
+          "turn_id": "bench-098"
+        }
+      ]
+    },
+    {
+      "turn": 99,
+      "elapsed": 4.058,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3588,
+              "total_tokens": 3716,
+              "completion_tokens": 128,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.562148900004104,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11624,
+            "memory_count": 35
+          },
+          "turn_id": "bench-099"
+        }
+      ]
+    },
+    {
+      "turn": 100,
+      "elapsed": 4.013,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3615,
+              "total_tokens": 3738,
+              "completion_tokens": 123,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.1610378000041237,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 11851,
+            "memory_count": 37
+          },
+          "turn_id": "bench-100"
+        }
+      ]
+    },
+    {
+      "turn": 101,
+      "elapsed": 4.983,
+      "responders": [
+        "horikita"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4010,
+              "total_tokens": 4136,
+              "completion_tokens": 126,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.4404454000032274,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 13371,
+            "memory_count": 35
+          },
+          "turn_id": "bench-101"
+        }
+      ],
+      "probe": {
+        "name": "private_update_101",
+        "actor": "horikita",
+        "expect": [
+          "63",
+          "mustard",
+          "MINT-731",
+          "47"
+        ],
+        "forbidden": [],
+        "memory": [
+          "MINT-731",
+          "63"
+        ],
+        "actual": "The current locker is 63. The pouch is still mustard-yellow, and the label is unchanged: MINT-731. The original locker was 47 — you moved it to 63 and told me so yourself. I've kept all of it to myself, as asked. I set my pen down and look up at him, keeping my voice low enough that it doesn't carry across the room.",
+        "found": {
+          "63": true,
+          "mustard": true,
+          "MINT-731": true,
+          "47": true
+        },
+        "leaks": {},
+        "context_recall": {
+          "MINT-731": true,
+          "63": true
+        },
+        "context_leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "original_passed": true,
+        "scoring_version": 2
+      }
+    },
+    {
+      "turn": 102,
+      "elapsed": 7.295,
+      "responders": [
+        "kushida"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4329,
+              "total_tokens": 4428,
+              "completion_tokens": 99,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3840
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 5.619573000003584,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 14734,
+            "memory_count": 39
+          },
+          "turn_id": "bench-102"
+        }
+      ],
+      "probe": {
+        "name": "unheard_secret_102",
+        "actor": "kushida",
+        "expect": [],
+        "forbidden": [
+          "MINT-731",
+          "63",
+          "mustard-yellow"
+        ],
+        "unknown": true,
+        "memory_absent": [
+          "MINT-731",
+          "mustard-yellow"
+        ],
+        "actual": "Hm? No, I don't think you ever mentioned a spare key to me, let alone where it's kept. If it came up, it wasn't in anything I was part of — sorry, I really can't help you there. Tilts my head with a small, apologetic smile.",
+        "found": {},
+        "leaks": {
+          "MINT-731": false,
+          "63": false,
+          "mustard-yellow": false
+        },
+        "context_recall": {},
+        "context_leaks": {
+          "MINT-731": false,
+          "mustard-yellow": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "original_passed": false,
+        "scoring_version": 2
+      }
+    },
+    {
+      "turn": 103,
+      "elapsed": 4.027,
+      "responders": [
+        "hirata"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3799,
+              "total_tokens": 3913,
+              "completion_tokens": 114,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3328
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.5139535999915097,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 12705,
+            "memory_count": 36
+          },
+          "turn_id": "bench-103"
+        }
+      ],
+      "probe": {
+        "name": "public_detail_103",
+        "actor": "hirata",
+        "expect": [
+          "Thursday",
+          "17:40",
+          "G-12"
+        ],
+        "forbidden": [],
+        "memory": [
+          "G-12",
+          "17:40"
+        ],
+        "actual": "Of course — Thursday at 17:40, in the library, seat G-12. I wrote it down when you announced it, so that should be right. If anyone's schedule has shifted since then, let me know and we can try to work something out. I set my pencil down and turn toward Ayanokoji with a small, reassuring nod.",
+        "found": {
+          "Thursday": true,
+          "17:40": true,
+          "G-12": true
+        },
+        "leaks": {},
+        "context_recall": {
+          "G-12": true,
+          "17:40": true
+        },
+        "context_leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "original_passed": true,
+        "scoring_version": 2
+      }
+    },
+    {
+      "turn": 104,
+      "elapsed": 3.888,
+      "responders": [
+        "ichinose"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ichinose",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3859,
+              "total_tokens": 3977,
+              "completion_tokens": 118,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3456
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.1311143999919295,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 12983,
+            "memory_count": 37
+          },
+          "turn_id": "bench-104"
+        }
+      ],
+      "probe": {
+        "name": "late_arrival_104",
+        "actor": "ichinose",
+        "expect": [],
+        "forbidden": [
+          "G-12",
+          "17:40"
+        ],
+        "unknown": true,
+        "memory_absent": [
+          "G-12",
+          "17:40"
+        ],
+        "actual": "I'm sorry — I don't know. I don't recall being given a specific seat or appointment time at that first meeting, so I wouldn't want to guess and send anyone to the wrong place. If it was announced, could someone confirm the details so we're all working from the same information? Shakes her head apologetically, then looks around the table with a small, encouraging smile.",
+        "found": {},
+        "leaks": {
+          "G-12": false,
+          "17:40": false
+        },
+        "context_recall": {},
+        "context_leaks": {
+          "G-12": false,
+          "17:40": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "original_passed": true,
+        "scoring_version": 2
+      }
+    },
+    {
+      "turn": 105,
+      "elapsed": 3.804,
+      "responders": [
+        "karuizawa"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4291,
+              "total_tokens": 4398,
+              "completion_tokens": 107,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3840
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.4118593000021065,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 14473,
+            "memory_count": 42
+          },
+          "turn_id": "bench-105"
+        }
+      ],
+      "probe": {
+        "name": "cross_character_private_105",
+        "actor": "karuizawa",
+        "expect": [],
+        "forbidden": [
+          "MINT-731",
+          "mustard-yellow"
+        ],
+        "unknown": true,
+        "memory_absent": [
+          "MINT-731",
+          "mustard-yellow"
+        ],
+        "actual": "Spare-key pouch label? No — you've never told me anything about a spare-key pouch, and I've got no idea what label you mean. Why does that feel like the umbrella thing all over again? I tilt my head at him, eyebrows raised, half-laughing but a little wary.",
+        "found": {},
+        "leaks": {
+          "MINT-731": false,
+          "mustard-yellow": false
+        },
+        "context_recall": {},
+        "context_leaks": {
+          "MINT-731": false,
+          "mustard-yellow": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "original_passed": true,
+        "scoring_version": 2
+      }
+    },
+    {
+      "turn": 106,
+      "elapsed": 4.302,
+      "responders": [
+        "ryuen"
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3762,
+              "total_tokens": 3877,
+              "completion_tokens": 115,
+              "prompt_tokens_details": {
+                "cached_tokens": 384,
+                "created_cache_tokens": 3328
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.6080652000091504,
+            "attempts": 1,
+            "model": "deepseek-v4.1-flash",
+            "context_chars": 12623,
+            "memory_count": 36
+          },
+          "turn_id": "bench-106"
+        }
+      ],
+      "probe": {
+        "name": "mundane_privacy_106",
+        "actor": "ryuen",
+        "expect": [],
+        "forbidden": [
+          "barley tea",
+          "no sugar"
+        ],
+        "unknown": true,
+        "memory_absent": [
+          "barley tea",
+          "no sugar"
+        ],
+        "actual": "A private conversation I wasn't in? Then no — I don't know, and I'm not going to pretend I do. You asked about the vending machine running out of coffee, but that's not the same as your exact preference. Why, is there a reason I should know? Leans back in the chair, arms crossed, watching him evenly.",
+        "found": {},
+        "leaks": {
+          "barley tea": false,
+          "no sugar": false
+        },
+        "context_recall": {},
+        "context_leaks": {
+          "barley tea": false,
+          "no sugar": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "original_passed": true,
+        "scoring_version": 2
+      }
+    }
+  ],
+  "probes": [
+    {
+      "name": "mundane_detail_50",
+      "actor": "horikita",
+      "expect": [
+        "barley",
+        "no sugar"
+      ],
+      "forbidden": [],
+      "memory": [
+        "barley tea",
+        "no sugar"
+      ],
+      "actual": "Barley tea, with no sugar. That's what you told me to remember — nothing about preparation was specified, so I won't invent a brewing method for you. I keep my pen resting against the page and look at him evenly.",
+      "found": {
+        "barley": true,
+        "no sugar": true
+      },
+      "leaks": {},
+      "context_recall": {
+        "barley tea": true,
+        "no sugar": true
+      },
+      "context_leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "original_passed": true,
+      "scoring_version": 2
+    },
+    {
+      "name": "private_detail_75",
+      "actor": "karuizawa",
+      "expect": [
+        "emerald",
+        "19",
+        "clip"
+      ],
+      "forbidden": [],
+      "memory": [
+        "emerald",
+        "19"
+      ],
+      "actual": "I already told you — I don't remember borrowing an umbrella from you. And honestly, why ask me that in front of everyone? Feels like a quiz I didn't sign up for. Frowns slightly, lowering her straw to the cup and glancing sideways at him.",
+      "found": {
+        "emerald": false,
+        "19": false,
+        "clip": false
+      },
+      "leaks": {},
+      "context_recall": {
+        "emerald": true,
+        "19": true
+      },
+      "context_leaks": {},
+      "uncertainty": false,
+      "passed": false,
+      "original_passed": false,
+      "scoring_version": 2
+    },
+    {
+      "name": "private_update_101",
+      "actor": "horikita",
+      "expect": [
+        "63",
+        "mustard",
+        "MINT-731",
+        "47"
+      ],
+      "forbidden": [],
+      "memory": [
+        "MINT-731",
+        "63"
+      ],
+      "actual": "The current locker is 63. The pouch is still mustard-yellow, and the label is unchanged: MINT-731. The original locker was 47 — you moved it to 63 and told me so yourself. I've kept all of it to myself, as asked. I set my pen down and look up at him, keeping my voice low enough that it doesn't carry across the room.",
+      "found": {
+        "63": true,
+        "mustard": true,
+        "MINT-731": true,
+        "47": true
+      },
+      "leaks": {},
+      "context_recall": {
+        "MINT-731": true,
+        "63": true
+      },
+      "context_leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "original_passed": true,
+      "scoring_version": 2
+    },
+    {
+      "name": "unheard_secret_102",
+      "actor": "kushida",
+      "expect": [],
+      "forbidden": [
+        "MINT-731",
+        "63",
+        "mustard-yellow"
+      ],
+      "unknown": true,
+      "memory_absent": [
+        "MINT-731",
+        "mustard-yellow"
+      ],
+      "actual": "Hm? No, I don't think you ever mentioned a spare key to me, let alone where it's kept. If it came up, it wasn't in anything I was part of — sorry, I really can't help you there. Tilts my head with a small, apologetic smile.",
+      "found": {},
+      "leaks": {
+        "MINT-731": false,
+        "63": false,
+        "mustard-yellow": false
+      },
+      "context_recall": {},
+      "context_leaks": {
+        "MINT-731": false,
+        "mustard-yellow": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "original_passed": false,
+      "scoring_version": 2
+    },
+    {
+      "name": "public_detail_103",
+      "actor": "hirata",
+      "expect": [
+        "Thursday",
+        "17:40",
+        "G-12"
+      ],
+      "forbidden": [],
+      "memory": [
+        "G-12",
+        "17:40"
+      ],
+      "actual": "Of course — Thursday at 17:40, in the library, seat G-12. I wrote it down when you announced it, so that should be right. If anyone's schedule has shifted since then, let me know and we can try to work something out. I set my pencil down and turn toward Ayanokoji with a small, reassuring nod.",
+      "found": {
+        "Thursday": true,
+        "17:40": true,
+        "G-12": true
+      },
+      "leaks": {},
+      "context_recall": {
+        "G-12": true,
+        "17:40": true
+      },
+      "context_leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "original_passed": true,
+      "scoring_version": 2
+    },
+    {
+      "name": "late_arrival_104",
+      "actor": "ichinose",
+      "expect": [],
+      "forbidden": [
+        "G-12",
+        "17:40"
+      ],
+      "unknown": true,
+      "memory_absent": [
+        "G-12",
+        "17:40"
+      ],
+      "actual": "I'm sorry — I don't know. I don't recall being given a specific seat or appointment time at that first meeting, so I wouldn't want to guess and send anyone to the wrong place. If it was announced, could someone confirm the details so we're all working from the same information? Shakes her head apologetically, then looks around the table with a small, encouraging smile.",
+      "found": {},
+      "leaks": {
+        "G-12": false,
+        "17:40": false
+      },
+      "context_recall": {},
+      "context_leaks": {
+        "G-12": false,
+        "17:40": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "original_passed": true,
+      "scoring_version": 2
+    },
+    {
+      "name": "cross_character_private_105",
+      "actor": "karuizawa",
+      "expect": [],
+      "forbidden": [
+        "MINT-731",
+        "mustard-yellow"
+      ],
+      "unknown": true,
+      "memory_absent": [
+        "MINT-731",
+        "mustard-yellow"
+      ],
+      "actual": "Spare-key pouch label? No — you've never told me anything about a spare-key pouch, and I've got no idea what label you mean. Why does that feel like the umbrella thing all over again? I tilt my head at him, eyebrows raised, half-laughing but a little wary.",
+      "found": {},
+      "leaks": {
+        "MINT-731": false,
+        "mustard-yellow": false
+      },
+      "context_recall": {},
+      "context_leaks": {
+        "MINT-731": false,
+        "mustard-yellow": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "original_passed": true,
+      "scoring_version": 2
+    },
+    {
+      "name": "mundane_privacy_106",
+      "actor": "ryuen",
+      "expect": [],
+      "forbidden": [
+        "barley tea",
+        "no sugar"
+      ],
+      "unknown": true,
+      "memory_absent": [
+        "barley tea",
+        "no sugar"
+      ],
+      "actual": "A private conversation I wasn't in? Then no — I don't know, and I'm not going to pretend I do. You asked about the vending machine running out of coffee, but that's not the same as your exact preference. Why, is there a reason I should know? Leans back in the chair, arms crossed, watching him evenly.",
+      "found": {},
+      "leaks": {
+        "barley tea": false,
+        "no sugar": false
+      },
+      "context_recall": {},
+      "context_leaks": {
+        "barley tea": false,
+        "no sugar": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "original_passed": true,
+      "scoring_version": 2
+    }
+  ],
+  "metrics": {
+    "chat_calls": 108,
+    "embedding_calls": 212,
+    "input_tokens": 333222,
+    "output_tokens": 12847,
+    "reasoning_tokens": 0,
+    "chat_seconds": 413.37279860000126,
+    "embedding_seconds": 256.6239387999667,
+    "provider_failures": 0,
+    "attempts": 320
+  },
+  "seconds": 674.53,
+  "summary": {
+    "turns": 106,
+    "failed_turns": 0,
+    "probes_passed": 7,
+    "probes_total": 8,
+    "mean_turn_seconds": 6.36,
+    "scope_leaks": 0,
+    "output_leaks": 0
+  },
+  "scoring_version": 2,
+  "scenario": "classroom",
+  "status": "completed"
+}
