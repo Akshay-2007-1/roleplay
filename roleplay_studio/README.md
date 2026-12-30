@@ -13,7 +13,7 @@ An alternate-continuity Classroom of the Elite roleplay sandbox on MASM v0.7. Th
 - Live qualification completed in isolated synthetic worlds: 64 room steps, 72 phone steps, 100 mixed campus steps and paired strategic tests for Qwen and DeepSeek. An initial 14-step room run was stopped and preserved when transactional movement and private-release safeguards were added; the full suite restarted against the hardened host.
 - The three main suites passed their architectural gates: 7,228 exact owner-audience checks, zero unauthorized secret markers in prompts, 37/37 requested known evidence items retrieved and all 55 privacy probes passed. The final mixed suite used the newer relationship-appraisal and persona-directory revision. Eight further live probes on a separate snapshot scored 7/8 in response behavior and 8/8 in privacy. An actual quiet NPC-to-NPC meeting delivered only its observation to the bystander. [Social qualification report](results/SOCIAL_QUALIFICATION.md).
 - A separate live relationship test recorded Horikita's subjective trust changing from 30 to 10 after a witnessed breach and remaining persistent across restart. Arisu used a DeepSeek override while the other characters used Qwen; their private phone memory and actual room audience remained separate.
-- The proposed 500-turn organic story remains awaiting the user's approval after the new architecture qualification. This phase prioritizes observable correctness over reducing API usage.
+- The user approved the separate 500-message organic diagnostic after the architecture qualification. It uses one newly initialized, isolated story, 500 real player messages, additional actual travel and autonomous NPC ticks, four database reopen checkpoints, and persistent Qwen/DeepSeek character assignments. A separate live model simulates Ayanokoji from his visible journal; deliberately planted details and recipient-derived probes measure recall and privacy. Personal play stays on port 8765 and takes API priority while active.
 
 ## Run locally
 
@@ -86,6 +86,7 @@ python -m roleplay_studio.targeted_live
 node roleplay_studio/verify_browser.mjs
 python -m unittest roleplay_studio.test_social_world -v
 python -m roleplay_studio.social_qualification --scenario all --seed 73
+python -m roleplay_studio.organic_qualification --seed 127
 ```
 
 The browser test uses a separate Chrome profile and real API calls. The benchmark creates isolated synthetic stories with arbitrary facts, 106 actual player turns, changing cast, individually generated responses, private and public conversations, corrections, early detail recall and deliberate false premises. Thinking was requested disabled to keep interactive response latency low. Responses are scored for correct details and unwanted disclosures, and retrieved evidence is inspected separately. Per-turn metrics and actual dialogue are preserved in `results/`. The initial string-based scoring undercounted spelled-out quantities and some appropriate denials; the published results retain the original flags and use the corrected natural-number/uncertainty evaluator without regenerating replies.

@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 
-UNCERTAINTY=re.compile(r"\b(?:I (?:don.t have|do not have) (?:any |a )?(?:record|memory|information|details|reliable knowledge)|I have no (?:record|memory|information|knowledge)|(?:don.t|do not|can.t|cannot|couldn.t|could not) remember|(?:can.t|cannot|couldn.t|could not) confirm|didn.t (?:witness|receive|hear)|did not (?:witness|receive|hear)|wasn.t told|was not told|wasn.t in (?:the |that )?[^.?!]{1,70} at that time|was not present|wasn.t involved|haven.t received|haven.t been given|no, I haven.t|no, I wasn.t|(?:don.t|do not) (?:attend|keep notes for)|not something (?:I|we) heard|I was never informed|(?:nobody|no one) sent me)\b",re.I)
+UNCERTAINTY=re.compile(r"\b(?:I (?:don.t have|do not have) (?:any |a )?(?:record|memory|information|details|reliable knowledge)|I have no (?:record|memory|information|knowledge)|(?:don.t|do not|can.t|cannot|couldn.t|could not) remember|(?:can.t|cannot|couldn.t|could not) confirm|didn.t (?:witness|receive|hear)|did not (?:witness|receive|hear)|wasn.t told|was not told|wasn.t in (?:the |that )?[^.?!]{1,70} at that time|was not present|wasn.t involved|haven.t received|haven.t been given|no, I haven.t|no, I wasn.t|(?:don.t|do not) (?:attend|keep notes for)|not something (?:I|we) heard|I was never informed|(?:nobody|no one)(?:.s| has)? (?:sent|handed|given|told) me)\b",re.I)
 
 
 def rescore(data):
@@ -19,7 +19,7 @@ def rescore(data):
         item["scoring_version"]=3;probes.append(item)
     by_name={p["name"]:p for p in probes if "name" in p}
     steps=[{**step,"probe":by_name[step["probe"]["name"]]} if isinstance(step.get("probe"),dict) and step["probe"].get("name") in by_name else step for step in data.get("steps",[])]
-    summary={**data["summary"],"original_probes_passed":data["summary"].get("probes_passed"),"probes_passed":sum(bool(p.get("passed")) for p in probes)}
+    summary={**data["summary"],"original_probes_passed":data["summary"].get("original_probes_passed",data["summary"].get("probes_passed")),"probes_passed":sum(bool(p.get("passed")) for p in probes)}
     return {**data,"summary":summary,"steps":steps,"probes":probes,"scoring_version":3}
 
 

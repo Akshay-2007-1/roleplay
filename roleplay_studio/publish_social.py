@@ -14,9 +14,10 @@ def write_json(path,data):
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 
-def publish(source,destination,strategy_root=None,relationship_root=None,recovery_root=None):
+def publish(source,destination,strategy_root=None,relationship_root=None,recovery_root=None,organic_root=None):
     latest={}
-    for path in source.glob("*/report.json"):
+    sources=[source,*([organic_root] if organic_root else [])]
+    for path in (path for root in sources for path in root.glob("*/report.json")):
         report=json.loads(path.read_text(encoding="utf-8"))
         summary=report.get("summary",{})
         if not summary.get("completed"):continue
@@ -31,7 +32,9 @@ def publish(source,destination,strategy_root=None,relationship_root=None,recover
                                  privacy_context_checks=len(forbidden),privacy_context_leaks=sum(forbidden))
         directory=destination/f"{scenario}-{model.replace(':','-')}-{seed}"
         write_json(directory/"report.json",report)
-        for filename in ("raw-events.jsonl","player-visible-events.jsonl","committed-model-responses.jsonl","transitions.jsonl"):
+        for filename in ("raw-events.jsonl","player-visible-events.jsonl","committed-model-responses.jsonl","transitions.jsonl",
+                         "player-plans.jsonl","relationship-snapshots.jsonl","player-fallbacks.jsonl","diagnostic-analysis.json",
+                         "checkpoint-receipt-audits.jsonl","step-recoveries.jsonl"):
             source_file=path.parent/filename
             if source_file.exists():shutil.copyfile(source_file,directory/filename)
         calls=path.parent/"provider-calls.jsonl"
@@ -41,6 +44,13 @@ def publish(source,destination,strategy_root=None,relationship_root=None,recover
                     item=json.loads(line)
                     # Raw complete prompts stay in the isolated local qualification
                     # directory. Preserve actual outputs, scope checks and prompt hashes.
+                    item.pop("messages",None)
+                    out.write(json.dumps(item,ensure_ascii=False)+"\n")
+        player_calls=path.parent/"player-model-calls.jsonl"
+        if player_calls.exists():
+            with player_calls.open(encoding="utf-8") as src,(directory/"player-driver-audit.jsonl").open("w",encoding="utf-8") as out:
+                for line in src:
+                    item=json.loads(line)
                     item.pop("messages",None)
                     out.write(json.dumps(item,ensure_ascii=False)+"\n")
         summaries.append(report["summary"])
@@ -76,5 +86,6 @@ if __name__=="__main__":
     parser.add_argument("--strategy",type=Path,default=Path("runtime/social-strategy"))
     parser.add_argument("--relationship",type=Path,default=Path("runtime/social-relationships"))
     parser.add_argument("--recovery",type=Path,default=Path("runtime/social-recovery"))
+    parser.add_argument("--organic",type=Path,default=Path("runtime/organic-qualification"))
     args=parser.parse_args()
-    publish(args.source,args.destination,args.strategy,args.relationship,args.recovery)
+    publish(args.source,args.destination,args.strategy,args.relationship,args.recovery,args.organic)
