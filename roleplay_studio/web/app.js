@@ -149,7 +149,8 @@ function renderAudience(){
   $('audience-toggle').textContent=all?'Everyone in room':`Private · ${listeners.size} listener${listeners.size===1?'':'s'}`;
   $('audience-toggle').classList.toggle('private',!all);
   $('auto-reply').setAttribute('aria-pressed',String(autoReplies));$('auto-reply').disabled=busy||!story;
-  $('respond-count').textContent=autoReplies?'Characters decide':`${responders.size} responding`;
+  $('all-reply').setAttribute('aria-pressed',String(!autoReplies&&listeners.size>0&&responders.size===listeners.size));$('all-reply').disabled=busy||!story||!listeners.size;
+  $('respond-count').textContent=autoReplies?'Characters decide':`${responders.size} invited`;
   $('send').disabled=busy||!story||!config?.configured;
 }
 function renderMetrics(metrics={}){
@@ -225,8 +226,10 @@ function renderRoster(){
 function openProfile(id){const person=characters.get(id);if(!person)return;inspectedCharacter=id;$('profile-name').textContent=person.name;$('profile-group').textContent=person.group;$('profile-portrait').replaceChildren(avatar(id));$('profile-background').textContent=person.background;$('profile-behavior').textContent=person.behavior;const custom=localStorage.getItem(`masm-avatar-${id}`);$('profile-source').textContent=custom?'Your local profile picture':person.avatar?'Documented anime character portrait':'No verified portrait available; a unique placeholder is used.';const row=$('profile-model-row');row.hidden=!story||person.player;const select=$('profile-model');clear(select);const defaultOption=node('option','',`Story default · ${story?.model||config.default_model}`);defaultOption.value='';select.append(defaultOption);for(const model of config.models){const option=node('option','',model);option.value=model;select.append(option);}select.value=story?.actor_models?.[id]||'';select.disabled=busy;$('profile-dialog').showModal();}
 function refreshProfile(){const dialog=$('profile-dialog');dialog.close();openProfile(inspectedCharacter);renderPresent();if($('cast-dialog').open)renderRoster();if(story)renderMessages();}
 function updateAudienceAfterScene(oldPresent){
+  const wasAll=!autoReplies&&listeners.size>0&&responders.size===listeners.size;
   const current=new Set(story.scene.present);listeners=new Set([...listeners].filter(id=>current.has(id)));responders=new Set([...responders].filter(id=>current.has(id)));
   if(audienceMode==='room')listeners=new Set(current);
+  if(wasAll)responders=new Set(listeners);
   if(autoReplies&&!responders.size&&listeners.size)responders.add([...listeners][0]);
 }
 async function saveCast(){
@@ -320,7 +323,7 @@ function contactList(){
   const byId=new Map(phoneData.contacts.map(contact=>[contact.id,contact]));
   return [...characters.values()].filter(person=>!person.player).map(person=>({id:person.id,online:false,here:false,enrolled:false,location_known:false,...byId.get(person.id)}));
 }
-function contactStatus(contact){if(contact.here)return 'With you';if(contact.location_known&&contact.location)return `Last seen · ${contact.location}`;return contact.enrolled?'? Last known location':'? Location unknown · not enrolled';}
+function contactStatus(contact){if(contact.here)return 'With you';if(contact.location_known&&contact.location)return `Last known · ${contact.location}`;return contact.enrolled?'? Last known location':'? Location unknown · not enrolled';}
 function contactRow(contact,callback,selected){
   const row=node('button','phone-contact');row.type='button';row.dataset.contact=contact.id;
   if(selected!==undefined)row.setAttribute('aria-pressed',String(selected));row.title=contact.online||contact.here?'Currently active':'No recent visible activity';
@@ -426,11 +429,13 @@ function renderBenchDetail(run){clear($('bench-detail'));$('bench-detail').appen
 $('new-session').onclick=()=>openScene();$('welcome-start').onclick=()=>openScene();$('edit-scene').onclick=()=>openScene(true);$('add-cast').onclick=()=>openCast('story');$('scene-pick').onclick=()=>openCast('scene');$('scene-form').onsubmit=saveScene;$('apply-cast').onclick=saveCast;$('roster-search').oninput=renderRoster;$('roster-group').onchange=renderRoster;
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>applyPreset(b.dataset.preset);for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>setTab(b.dataset.tab);
 for(const b of document.querySelectorAll('[data-kind]'))b.onclick=()=>{kind=b.dataset.kind;for(const item of document.querySelectorAll('[data-kind]'))item.classList.toggle('active',item===b);$('message').placeholder=kind==='action'?'Describe your action as Kiyotaka…':'Speak as Kiyotaka Ayanokoji…';};
-$('audience-toggle').onclick=()=>{if(busy||!story)return;if(listeners.size===story.scene.present.length){listeners=new Set(responders.size?[...responders]:story.scene.present.slice(0,1));audienceMode='selected';}else{listeners=new Set(story.scene.present);audienceMode='room';}responders=new Set([...responders].filter(id=>listeners.has(id)));renderPresent();renderAudience();};
+$('audience-toggle').onclick=()=>{if(busy||!story)return;if(listeners.size===story.scene.present.length){const selected=[...responders].filter(id=>story.scene.present.includes(id));listeners=new Set(selected.length&&selected.length<story.scene.present.length?selected:story.scene.present.slice(0,1));audienceMode='selected';}else{listeners=new Set(story.scene.present);audienceMode='room';}responders=new Set([...responders].filter(id=>listeners.has(id)));renderPresent();renderAudience();};
 $('auto-reply').onclick=()=>{autoReplies=!autoReplies;renderPresent();renderAudience();};
+$('all-reply').onclick=()=>{autoReplies=false;responders=new Set(listeners);renderPresent();renderAudience();};
 $('send').onclick=()=>sendTurn();$('retry').onclick=()=>sendTurn(true);$('message').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendTurn();}};
 $('model').onchange=async()=>{if(story&&!busy){try{story=await api(endpoint('/model'),request('PUT',{model:$('model').value}));renderMetrics(story.metrics);}catch(e){toast(e.message);}}};
 $('audit').onclick=audit;$('export').onclick=exportMemory;$('refresh-bench').onclick=loadBench;$('menu').onclick=()=>{$('sidebar').classList.toggle('open');$('cast-panel').classList.remove('open');};$('mobile-cast').onclick=()=>{$('cast-panel').classList.toggle('open');$('sidebar').classList.remove('open');};
+$('close-cast').onclick=()=>{$('cast-panel').classList.remove('open');};
 function setFocus(enabled){
   document.querySelector('.app-shell').classList.toggle('focus-mode',enabled);
   $('focus-mode').setAttribute('aria-pressed',String(enabled));

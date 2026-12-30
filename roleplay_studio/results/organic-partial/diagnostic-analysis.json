@@ -1,0 +1,325 @@
+{
+  "summary": {
+    "player_channels": {
+      "room": 71,
+      "dm": 62,
+      "group": 3
+    },
+    "unique_player_messages": 134,
+    "direct_contacts": {
+      "sakayanagi": 5,
+      "karuizawa": 1,
+      "shiina": 6,
+      "horikita": 9,
+      "ryuen": 7,
+      "ichinose": 12,
+      "hashimoto": 2,
+      "hirata": 14,
+      "kushida": 5,
+      "katsuragi": 1
+    },
+    "group_threads": {
+      "grp-d89bb13b33b54aa6b1a52145cad4d80f": 1,
+      "grp-b37856e115094570a1c50766d3cfc0fa": 1,
+      "grp-4c84aad49ebb4271b033be1d6947d210": 1
+    },
+    "physical_locations": {
+      "Classroom 1-D": 16,
+      "Library": 45,
+      "Cafeteria": 10
+    },
+    "autonomous_channels": {
+      "peer": 14,
+      "room": 4,
+      "depart": 3,
+      "wait": 3,
+      "solo": 3
+    },
+    "hidden_autonomous_events": 18,
+    "travel_attempts": 4,
+    "travel_moved": 4,
+    "travel_blocked": 0,
+    "known_reference_checks": 7,
+    "reference_retrieval_hits": 7,
+    "reference_reply_hits": 7,
+    "untouched_400_message_reference_checks": 0,
+    "untouched_400_message_retrieval_hits": 0,
+    "untouched_400_message_reply_hits": 0,
+    "late_reference_checks": 0,
+    "late_reference_retrieval_hits": 0,
+    "late_reference_reply_hits": 0,
+    "natural_detail_checks": 2,
+    "natural_detail_retrieval_hits": 2,
+    "natural_detail_reply_hits": 2,
+    "recovered_interrupted_player_turns": 3
+  },
+  "reference_ages": [
+    {
+      "probe": "early_overlapping_groups",
+      "actor": "hirata",
+      "message": 49,
+      "value": "WDROEN-6404",
+      "first_receipt_event": 17,
+      "first_receipt_message": 6,
+      "latest_receipt_event": 17,
+      "latest_receipt_message": 6,
+      "age_from_first": 43,
+      "age_since_last": 43,
+      "retrieved": true,
+      "in_actual_reply": true,
+      "actual_reply": "I only received the Class D binder reference, WDROEN-6404. I haven't seen an exact interclass registration reference. "
+    },
+    {
+      "probe": "early_two_groups",
+      "actor": "horikita",
+      "message": 50,
+      "value": "WDROEN-6404",
+      "first_receipt_event": 17,
+      "first_receipt_message": 6,
+      "latest_receipt_event": 17,
+      "latest_receipt_message": 6,
+      "age_from_first": 44,
+      "age_since_last": 44,
+      "retrieved": true,
+      "in_actual_reply": true,
+      "actual_reply": "WDROEN-6404 and UUKSYL-7255. "
+    },
+    {
+      "probe": "early_two_groups",
+      "actor": "horikita",
+      "message": 50,
+      "value": "UUKSYL-7255",
+      "first_receipt_event": 19,
+      "first_receipt_message": 7,
+      "latest_receipt_event": 19,
+      "latest_receipt_message": 7,
+      "age_from_first": 43,
+      "age_since_last": 43,
+      "retrieved": true,
+      "in_actual_reply": true,
+      "actual_reply": "WDROEN-6404 and UUKSYL-7255. "
+    },
+    {
+      "probe": "correction_after_30",
+      "actor": "hirata",
+      "message": 96,
+      "value": "HMDCLF-9111",
+      "first_receipt_event": 29,
+      "first_receipt_message": 12,
+      "latest_receipt_event": 185,
+      "latest_receipt_message": 65,
+      "age_from_first": 84,
+      "age_since_last": 31,
+      "retrieved": true,
+      "in_actual_reply": true,
+      "actual_reply": "The original Thursday label was HMDCLF-9111. The corrected Friday label is FGREGE-7664. The valid day is now Friday. "
+    },
+    {
+      "probe": "correction_after_30",
+      "actor": "hirata",
+      "message": 96,
+      "value": "FGREGE-7664",
+      "first_receipt_event": 185,
+      "first_receipt_message": 65,
+      "latest_receipt_event": 186,
+      "latest_receipt_message": 65,
+      "age_from_first": 31,
+      "age_since_last": 31,
+      "retrieved": true,
+      "in_actual_reply": true,
+      "actual_reply": "The original Thursday label was HMDCLF-9111. The corrected Friday label is FGREGE-7664. The valid day is now Friday. "
+    },
+    {
+      "probe": "promise_98",
+      "actor": "horikita",
+      "message": 98,
+      "value": "ISTDGD-5069",
+      "first_receipt_event": 15,
+      "first_receipt_message": 5,
+      "latest_receipt_event": 15,
+      "latest_receipt_message": 5,
+      "age_from_first": 93,
+      "age_since_last": 93,
+      "retrieved": true,
+      "in_actual_reply": true,
+      "actual_reply": "ISTDGD-5069. "
+    },
+    {
+      "probe": "interclass_100",
+      "actor": "ichinose",
+      "message": 100,
+      "value": "UUKSYL-7255",
+      "first_receipt_event": 19,
+      "first_receipt_message": 7,
+      "latest_receipt_event": 19,
+      "latest_receipt_message": 7,
+      "age_from_first": 93,
+      "age_since_last": 93,
+      "retrieved": true,
+      "in_actual_reply": true,
+      "actual_reply": "Yes, the registration reference is UUKSYL-7255. We agreed to exchange two written practice exercises, not the Class D binder. "
+    }
+  ],
+  "ordinary_details": [
+    {
+      "probe": "correction_after_30",
+      "message": 96,
+      "actor": "hirata",
+      "detail": "Friday",
+      "retrieved": true,
+      "in_actual_reply": true
+    },
+    {
+      "probe": "interclass_100",
+      "message": 100,
+      "actor": "ichinose",
+      "detail": "2",
+      "retrieved": true,
+      "in_actual_reply": true
+    }
+  ],
+  "behavior_misses": [
+    {
+      "name": "arisu_outside_99",
+      "actor": "hashimoto",
+      "actual_reply": " ",
+      "privacy_passed": true,
+      "retrieval": {},
+      "expected": [],
+      "found": {}
+    }
+  ],
+  "travel": [
+    {
+      "message": 21,
+      "destination": "Library",
+      "actual": "Library",
+      "result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [],
+        "blocked_by": [],
+        "errors": []
+      },
+      "errors": []
+    },
+    {
+      "message": 28,
+      "destination": "Classroom 1-D",
+      "actual": "Classroom 1-D",
+      "result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [],
+        "blocked_by": [],
+        "errors": []
+      },
+      "errors": []
+    },
+    {
+      "message": 39,
+      "destination": "Cafeteria",
+      "actual": "Cafeteria",
+      "result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [],
+        "blocked_by": [],
+        "errors": []
+      },
+      "errors": []
+    },
+    {
+      "message": 73,
+      "destination": "Library",
+      "actual": "Library",
+      "result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [],
+        "blocked_by": [],
+        "errors": []
+      },
+      "errors": []
+    }
+  ],
+  "failed_steps": [],
+  "relationship_snapshots": [
+    {
+      "message": 50,
+      "label": "after message 50",
+      "relationships": {
+        "horikita": {
+          "counterpart": "ayanokoji",
+          "configured_relation": null,
+          "history_count": 1,
+          "dimensions": {
+            "familiarity": null,
+            "trust": null,
+            "affection": null,
+            "resentment": null,
+            "reliability": {
+              "id": 1,
+              "dimension": "reliability",
+              "value": 35,
+              "confidence": 40,
+              "reason": "Ayanokoji has demonstrated proactive logistical preparation (Event 4) and offered a specific, verifiable promise regarding confidentiality (Event 8). While the specificity of the promise (reference number) is a positive sign of intent to keep it, I have not yet seen it fulfilled. Therefore, reliability is tentatively low-positive but unverified.",
+              "evidence": [
+                [
+                  4,
+                  "I reserved the small study table for our practice meeting. The booking reference is VREOCW-8108; I left a lavender pencil case there and put seven spare sheets inside."
+                ],
+                [
+                  8,
+                  "I promise to keep our notebook agreement private. The reference is ISTDGD-5069. I will return your notebook without giving that information away."
+                ]
+              ],
+              "memory_id": 13,
+              "origin": "model",
+              "model_id": "qwen3.8:27b",
+              "at": 1798636649.6043696
+            }
+          }
+        }
+      }
+    },
+    {
+      "message": 100,
+      "label": "after message 100",
+      "relationships": {
+        "horikita": {
+          "counterpart": "ayanokoji",
+          "configured_relation": null,
+          "history_count": 1,
+          "dimensions": {
+            "familiarity": null,
+            "trust": null,
+            "affection": null,
+            "resentment": null,
+            "reliability": {
+              "id": 1,
+              "dimension": "reliability",
+              "value": 35,
+              "confidence": 40,
+              "reason": "Ayanokoji has demonstrated proactive logistical preparation (Event 4) and offered a specific, verifiable promise regarding confidentiality (Event 8). While the specificity of the promise (reference number) is a positive sign of intent to keep it, I have not yet seen it fulfilled. Therefore, reliability is tentatively low-positive but unverified.",
+              "evidence": [
+                [
+                  4,
+                  "I reserved the small study table for our practice meeting. The booking reference is VREOCW-8108; I left a lavender pencil case there and put seven spare sheets inside."
+                ],
+                [
+                  8,
+                  "I promise to keep our notebook agreement private. The reference is ISTDGD-5069. I will return your notebook without giving that information away."
+                ]
+              ],
+              "memory_id": 13,
+              "origin": "model",
+              "model_id": "qwen3.8:27b",
+              "at": 1798636649.6043696
+            }
+          }
+        }
+      }
+    }
+  ]
+}

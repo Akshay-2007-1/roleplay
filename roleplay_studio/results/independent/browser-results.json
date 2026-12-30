@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "name": "Isolated API configured",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Default physical cast visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Default Auto reply mode visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "All reply selects every current listener",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Audience toggle narrows after All reply",
+      "passed": false,
+      "detail": "Everyone in room"
+    },
+    {
+      "name": "All three NPCs provide visible response in one turn",
+      "passed": true,
+      "detail": "[\"horikita\",\"kushida\",\"hirata\"]"
+    },
+    {
+      "name": "Auto reply turns manual invitation off",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Offsite DM delivered solely to Arisu and never shown in room transcript",
+      "passed": true,
+      "detail": "[\"ayanokoji\",\"sakayanagi\"]"
+    },
+    {
+      "name": "Group audience contains only selected members",
+      "passed": true,
+      "detail": "[\"ayanokoji\",\"hirata\",\"horikita\"]"
+    },
+    {
+      "name": "Edited group membership applies to subsequent messages",
+      "passed": true,
+      "detail": "[\"ayanokoji\",\"horikita\",\"ichinose\"]"
+    },
+    {
+      "name": "NPC independently leaves room when asked, UI follows actual cast",
+      "passed": true,
+      "detail": "{\"location\":\"Classroom 1-D\",\"moment\":\"After classes · first year\",\"present\":[\"horikita\",\"kushida\"],\"setup\":\"Late afternoon sunlight crosses the classroom. Several classmates are still packing their school bags. No special exam has been announced yet.\"}"
+    },
+    {
+      "name": "Typed travel resolves room and UI cast consistently",
+      "passed": true,
+      "detail": "{\"location\":\"Library\",\"moment\":\"Later · first year\",\"present\":[\"hirata\",\"shiina\"],\"setup\":\"Quiet bookshelves, study tables and reading areas.\"}"
+    },
+    {
+      "name": "Mobile room has no horizontal document overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile cast drawer opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile phone fits its viewport",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "Story persists after refresh",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "01-landing.png",
+    "02-opening.png",
+    "03-all-reply.png",
+    "04-all-response.png",
+    "05-contacts.png",
+    "06-DM.png",
+    "07-group-compose.png",
+    "08-group-dialogue.png",
+    "09-edited-group.png",
+    "10-departure.png",
+    "11-library.png",
+    "12-mobile-room.png",
+    "13-mobile-cast.png",
+    "14-mobile-phone.png"
+  ],
+  "errors": [],
+  "sessionId": "2fce192bd4084f76a446b2e82ba4d2c5"
+}

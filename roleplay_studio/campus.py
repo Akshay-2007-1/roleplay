@@ -93,6 +93,41 @@ def possible_travel(text):
     return bool(match_venue(text) and re.search(r"(?i)\b(?:go|going|head|heading|walk|walked|move|moving|leave|left|return|enter|step|arrive|travel|meet)\b",text))
 
 
+def room_departure(payload, origin, query=""):
+    """Resolve only this NPC's committed departure, never another person's.
+
+    A stated future intention or gesture toward a door is not travel. Legacy
+    replies that explicitly describe walking out can still leave the room even
+    when the structured field is omitted; an unstated destination stays unknown.
+    """
+    action=payload.get("action","")
+    completed=re.search(r"(?i)\b(?:walks? out of|steps? out of|exits?|leaves?)\s+(?:the\s+)?(?:classroom|room|library|cafeteria|lounge|office|gymnasium|hall|building)\b",action)
+    if payload.get("room_move") == "stay" and not completed:
+        return None
+    dialogue=payload.get("dialogue","")
+    immediate=re.search(r"(?i)\bI(?:['’]ll| will)\s+(?:go ahead|head (?:out|over|to)|leave)\b",dialogue)
+    ready=re.search(r"(?i)\b(?:shoulders? (?:\w+ )?bag|turns? toward (?:the )?door|gestures? (?:toward|to) (?:the )?door)\b",action)
+    offered=match_venue(query) if immediate and ready else None
+    if payload.get("room_move") != "depart" and not completed and not offered:
+        return None
+    destination=payload.get("destination")
+    if destination not in VENUES and destination!="?":
+        destination=match_venue(destination or "") or match_venue(dialogue) or offered or "?"
+    if destination==location_key(origin):
+        return "?" if completed else None
+    return destination
+
+
+def own_location_disclosed(text, current):
+    """Recognize a voluntary, verified first-person current-location statement."""
+    if current not in VENUES:
+        return None
+    for match in re.finditer(r"(?i)\b(?:I(?:['’]m| am)(?:\s+currently)?\s+(?:in|at|inside|by)|I(?:['’]ve| have)\s+(?:just\s+)?(?:arrived|reached)\s+(?:at\s+)?|my (?:current )?location is)\s+([^.!?\n]{1,100})",text):
+        if match_venue(match.group(1))==current:
+            return current
+    return None
+
+
 def default_location(actor):
     if actor=="shiina":return "Library"
     if actor=="kamuro":return "Keyaki Mall"

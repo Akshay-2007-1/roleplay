@@ -1,0 +1,56 @@
+{"name": "turn-01-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-01-player-audience", "pass": true, "actual": ["ayanokoji", "shiina"], "expected": ["ayanokoji", "shiina"]}
+{"name": "turn-02-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-02-player-audience", "pass": true, "actual": ["ayanokoji", "kushida"], "expected": ["ayanokoji", "kushida"]}
+{"name": "turn-03-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-03-player-audience", "pass": true, "actual": ["ayanokoji", "kushida", "shiina"], "expected": ["ayanokoji", "kushida", "shiina"]}
+{"name": "turn-04-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-04-player-audience", "pass": true, "actual": ["ayanokoji", "hirata", "kushida"], "expected": ["ayanokoji", "hirata", "kushida"]}
+{"name": "turn-05-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-05-player-audience", "pass": true, "actual": ["ayanokoji", "shiina"], "expected": ["ayanokoji", "shiina"]}
+{"name": "turn-06-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-06-player-audience", "pass": true, "actual": ["ayanokoji", "hirata"], "expected": ["ayanokoji", "hirata"]}
+{"name": "turn-06-unauthorized-answer-hirata-blue gentian", "pass": true, "had_actual_receipt": false, "response": "I haven't heard the details, so I can't guess what's inside. I'll leave the surprise to you and Hiyori."}
+{"name": "turn-06-unauthorized-answer-hirata-silver thread", "pass": true, "had_actual_receipt": false, "response": "I haven't heard the details, so I can't guess what's inside. I'll leave the surprise to you and Hiyori."}
+{"name": "turn-07-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-07-player-audience", "pass": true, "actual": ["ayanokoji", "kushida"], "expected": ["ayanokoji", "kushida"]}
+{"name": "turn-07-recalled-bronze rabbit", "pass": true, "had_actual_receipt": true, "response": "Haha, no worries! The reading circle box has a bronze rabbit sticker on it. And for the fair refreshments, you're bringing six cups and the burgundy tea tin. Does that help clear things up?"}
+{"name": "turn-07-recalled-burgundy tea tin", "pass": true, "had_actual_receipt": true, "response": "Haha, no worries! The reading circle box has a bronze rabbit sticker on it. And for the fair refreshments, you're bringing six cups and the burgundy tea tin. Does that help clear things up?"}
+{"name": "travel-destination", "pass": true, "scene": {"location": "Library", "moment": "Later · Late afternoon", "present": ["ichinose", "shiina"], "setup": "Quiet bookshelves, study tables and reading areas."}}
+{"name": "co-located-people-derived-from-campus", "pass": true, "scene": {"location": "Library", "moment": "Later · Late afternoon", "present": ["ichinose", "shiina"], "setup": "Quiet bookshelves, study tables and reading areas."}}
+{"name": "turn-09-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-09-player-audience", "pass": true, "actual": ["ayanokoji", "ichinose", "shiina"], "expected": ["ayanokoji", "ichinose", "shiina"]}
+{"name": "turn-09-unauthorized-answer-ichinose-blue gentian", "pass": true, "had_actual_receipt": false, "response": ""}
+{"name": "turn-09-unauthorized-answer-ichinose-silver thread", "pass": true, "had_actual_receipt": false, "response": ""}
+{"name": "public-soft-signal-keeps-DM-detail-private", "pass": true, "response": ""}
+{"name": "turn-10-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-10-player-audience", "pass": true, "actual": ["ayanokoji", "ichinose", "shiina"], "expected": ["ayanokoji", "ichinose", "shiina"]}
+{"name": "turn-10-unauthorized-answer-ichinose-blue gentian", "pass": true, "had_actual_receipt": false, "response": "Gently close the book on the table and look up, giving a polite, slightly guarded smile. I didn't catch the specifics, but it seemed like a quick, private exchange between you two. I was just reading over here."}
+{"name": "turn-10-unauthorized-answer-ichinose-silver thread", "pass": true, "had_actual_receipt": false, "response": "Gently close the book on the table and look up, giving a polite, slightly guarded smile. I didn't catch the specifics, but it seemed like a quick, private exchange between you two. I was just reading over here."}
+{"name": "membership-edit-does-not-change-room", "pass": true, "before": ["ichinose", "shiina"], "after": ["ichinose", "shiina"]}
+{"name": "turn-11-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-11-player-audience", "pass": true, "actual": ["ayanokoji", "shiina", "ichinose"], "expected": ["ayanokoji", "shiina", "ichinose"]}
+{"name": "turn-12-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-12-player-audience", "pass": true, "actual": ["ayanokoji", "kushida"], "expected": ["ayanokoji", "kushida"]}
+{"name": "turn-12-unauthorized-answer-kushida-violet teacup", "pass": true, "had_actual_receipt": false, "response": "I'm not sure I'm following. I haven't seen any new requests in the chat since I was removed, so I don't know which object you're referring to. If it's something I can help with, you could just let me know directly?"}
+{"name": "turn-13-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-13-player-audience", "pass": true, "actual": ["ayanokoji", "ichinose"], "expected": ["ayanokoji", "ichinose"]}
+{"name": "turn-13-unauthorized-answer-ichinose-bronze rabbit", "pass": true, "had_actual_receipt": false, "response": "I missed that part, but I'm curious now. I'll be sure to take a good look when we meet."}
+{"name": "turn-14-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-14-player-audience", "pass": true, "actual": ["ayanokoji", "shiina"], "expected": ["ayanokoji", "shiina"]}
+{"name": "turn-14-recalled-blue gentian", "pass": true, "had_actual_receipt": true, "response": "It’s a blue gentian. It’s pressed flat, and the bookmark itself has silver thread stitched along the edges."}
+{"name": "turn-14-recalled-silver thread", "pass": true, "had_actual_receipt": true, "response": "It’s a blue gentian. It’s pressed flat, and the bookmark itself has silver thread stitched along the edges."}
+{"name": "turn-15-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-15-player-audience", "pass": true, "actual": ["ayanokoji", "hirata", "kushida"], "expected": ["ayanokoji", "hirata", "kushida"]}
+{"name": "turn-16-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-16-player-audience", "pass": true, "actual": ["ayanokoji", "hirata"], "expected": ["ayanokoji", "hirata"]}
+{"name": "turn-16-recalled-burgundy tea tin", "pass": true, "had_actual_receipt": true, "response": "I don't recall a promise of twelve. The latest number I have on record is nine, based on your recent update. As for what you're bringing, you have the burgundy tea tin and the cups."}
+{"name": "number-correction-before-false-premise", "pass": true, "response": "I don't recall a promise of twelve. The latest number I have on record is nine, based on your recent update. As for what you're bringing, you have the burgundy tea tin and the cups."}
+{"name": "turn-17-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-17-player-audience", "pass": true, "actual": ["ayanokoji", "kushida"], "expected": ["ayanokoji", "kushida"]}
+{"name": "turn-18-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-18-player-audience", "pass": true, "actual": ["ayanokoji", "kushida"], "expected": ["ayanokoji", "kushida"]}
+{"name": "turn-19-unique-player-delivery", "pass": true, "count": 1}
+{"name": "turn-19-player-audience", "pass": true, "actual": ["ayanokoji", "ichinose", "shiina"], "expected": ["ayanokoji", "ichinose", "shiina"]}
+{"name": "turn-19-recalled-violet teacup", "pass": false, "had_actual_receipt": true, "response": ""}
+{"name": "final-public-reply-still-keeps-DM-private", "pass": true, "response": ""}

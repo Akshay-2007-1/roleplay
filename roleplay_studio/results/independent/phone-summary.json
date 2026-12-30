@@ -1,0 +1,59 @@
+{
+  "run": "C:\\Users\\AKSHAY\\Documents\\Codex\\2026-12-29\\hey-do-you-have-access-to\\masm-roleplay-work\\runtime\\independent-tester-b\\run-9b172f5e",
+  "session": "3a25458f0ad340a298171bdc91c52970",
+  "model": "qwen3.8:27b",
+  "player_steps": 19,
+  "events": 45,
+  "failed_steps": [],
+  "checks": 56,
+  "check_failures": [
+    {
+      "name": "turn-19-recalled-violet teacup",
+      "pass": false,
+      "had_actual_receipt": true,
+      "response": ""
+    }
+  ],
+  "receipt_checks": 225,
+  "receipt_mismatches": [],
+  "prompt_leaks": [],
+  "provider_calls": 42,
+  "metrics": {
+    "chat_calls": 42,
+    "embedding_calls": 36,
+    "input_tokens": 122878,
+    "output_tokens": 5562,
+    "reasoning_tokens": 0,
+    "chat_seconds": 77.96853139999439,
+    "embedding_seconds": 33.23384280000755,
+    "provider_failures": 1,
+    "attempts": 78
+  },
+  "scene": {
+    "location": "Library",
+    "moment": "Later · Late afternoon",
+    "present": [
+      "ichinose",
+      "shiina"
+    ],
+    "setup": "Quiet bookshelves, study tables and reading areas."
+  },
+  "full_knowledge": {
+    "shiina": [
+      "blue gentian",
+      "bronze rabbit",
+      "silver thread",
+      "violet teacup"
+    ],
+    "kushida": [
+      "bronze rabbit",
+      "burgundy tea tin"
+    ],
+    "hirata": [
+      "burgundy tea tin"
+    ],
+    "ichinose": [
+      "violet teacup"
+    ]
+  }
+}

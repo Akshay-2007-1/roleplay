@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "Cast drawer open on mobile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile phone fits viewport when drawer closed",
+      "passed": true,
+      "detail": "{\"x\":7,\"y\":107,\"width\":376,\"height\":730,\"vw\":390,\"vh\":844,\"scroll\":390}"
+    },
+    {
+      "name": "Saved private DM view opens at mobile width",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile phone back control returns to chats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile phone closes by touch",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "15-mobile-phone-confirmed.png",
+    "16-mobile-DM.png"
+  ],
+  "errors": [],
+  "drawerCloseTarget": {
+    "id": "add-cast",
+    "outerHTML": "<button id=\"add-cast\" class=\"icon-button\" title=\"Add or remove people\" aria-label=\"Add characters\">＋</button>"
+  }
+}

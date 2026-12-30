@@ -494,7 +494,8 @@ class OrganicQualification(Qualification):
             self.checkpoint()
 
     def final_report(self, fatal=None):
-        self.check("exact_500_player_messages",self.messages_done==PLAYER_TARGET,actual=self.messages_done)
+        if not fatal:
+            self.check("exact_500_player_messages",self.messages_done==PLAYER_TARGET,actual=self.messages_done)
         events=self.s.history(viewer=None)
         player_keys={row["turn_id"] for row in self.steps if row["type"]=="player"}
         delivered=Counter(event["turn_id"] for event in events if event["actor"]==PLAYER_ID and event["turn_id"] in player_keys
@@ -508,7 +509,7 @@ class OrganicQualification(Qualification):
             usage.update({k:v for k,v in call.get("usage",{}).items() if isinstance(v,(int,float))})
         positive=[hit for p in result["probes"] for hit in p.get("context_recall",{}).values()]
         driver_valid=sum(call.get("validated",False) for call in self.player_calls)
-        result["summary"].update(target_player_messages=PLAYER_TARGET, target_steps=len(self.steps),
+        result["summary"].update(target_player_messages=PLAYER_TARGET, target_steps=len(self.steps) if not fatal else None,
             driver_generated_messages=driver_valid,driver_fallbacks=self.player_fallbacks,
             driver_chat_calls=len(self.player_calls),driver_usage=dict(usage),driver_model=self.player_model,
             strategic_character_models={a:self.s.actor_model(a) for a in ("sakayanagi","ryuen")},

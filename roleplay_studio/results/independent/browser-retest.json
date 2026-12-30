@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "name": "Existing isolated story has a multi-person cast",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "name": "All reply selects all people currently in room",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Audience chip now narrows All reply to a private listener",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "All reply remains active and selects new cast member",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "New mobile close control is visible and tappable",
+      "passed": true,
+      "detail": "{\"id\":\"close-cast\",\"width\":31,\"height\":31,\"x\":346,\"y\":28.046875}"
+    },
+    {
+      "name": "Actual touch event closes the drawer and does not open cast picker",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone is accessible immediately after mobile drawer closes",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "17-audience-private-retest.png",
+    "18-all-with-new-cast.png",
+    "19-mobile-close-visible.png",
+    "20-mobile-drawer-closed.png",
+    "21-phone-after-close.png"
+  ],
+  "errors": []
+}

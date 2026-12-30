@@ -1,0 +1,6 @@
+{"after_step": 0, "type": "group_create", "thread_id": "grp-d89bb13b33b54aa6b1a52145cad4d80f", "members": ["horikita", "hirata", "karuizawa"], "name": "Class D exchange"}
+{"after_step": 0, "type": "group_create", "thread_id": "grp-b37856e115094570a1c50766d3cfc0fa", "members": ["sakayanagi", "ichinose", "horikita"], "name": "Interclass exchange"}
+{"after_step": 116, "type": "diagnostic_process_resume", "scene": {"location": "Library", "moment": "Later · Monday morning", "present": ["shiina"], "setup": "Quiet bookshelves, study tables and reading areas."}}
+{"after_step": 124, "type": "restart", "scene": {"location": "Library", "moment": "Later · Monday morning", "present": ["shiina"], "setup": "Quiet bookshelves, study tables and reading areas."}}
+{"after_step": 146, "type": "group_create", "thread_id": "grp-4c84aad49ebb4271b033be1d6947d210", "members": ["sakayanagi", "ryuen"], "name": "Confidential terms"}
+{"after_step": 167, "type": "diagnostic_process_resume", "scene": {"location": "Library", "moment": "Later · Monday morning", "present": ["shiina"], "setup": "Quiet bookshelves, study tables and reading areas."}}

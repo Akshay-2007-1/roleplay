@@ -9,7 +9,7 @@ from pathlib import Path
 from .autonomy import WorldEngine
 from .campus import travel_intent
 from .phone import create_group, update_group, phone_info
-from .provider import Reply
+from .provider import ProviderError, Reply
 from .session import Session, make_scene
 from masm_memory import AffectLedger
 
@@ -90,6 +90,147 @@ class SocialWorldTests(unittest.TestCase):
         self.assertEqual([event["actor"] for event in events],["ayanokoji"])
         self.assertIn("I will wait for your answer",self.context("sakayanagi","wait"))
         self.assertFalse(next(c for c in phone_info(s)["contacts"] if c["id"]=="sakayanagi")["location_known"])
+
+    def test_foreground_departures_change_subsequent_reply_audience(self):
+        s=self.session
+        def respond(messages):
+            system=messages[0]["content"]
+            if system.startswith("You are Kikyo"):
+                return {"decision":"speak","dialogue":"I'll go ahead to the Library.","action":"Shoulders her bag.","room_move":"depart","destination":"Library"}
+            if system.startswith("You are Yosuke"):
+                return {"decision":"speak","dialogue":"I'll see you later at the Library.","action":"Walks out of the classroom door."}
+            return {"decision":"speak","dialogue":"We can now speak privately.","action":"","room_move":"stay"}
+        self.provider.response=respond
+        result=self.send("leave","Kushida and Hirata, go on to the library. I'll wait here.",s.scene["present"],["kushida","hirata","horikita"])
+        self.assertEqual(s.scene["present"],["horikita"])
+        self.assertEqual(s.npc_location("kushida"),"Library")
+        self.assertEqual(s.npc_location("hirata"),"Library")
+        events=[e for e in s.history() if e["turn_id"]=="leave"]
+        hirata=next(e for e in events if e["actor"]=="hirata" and e["kind"]=="dialogue")
+        horikita=next(e for e in events if e["actor"]=="horikita" and e["kind"]=="dialogue")
+        self.assertNotIn("kushida",hirata["audience"])
+        self.assertEqual(set(horikita["audience"]),{"ayanokoji","horikita"})
+        self.assertEqual(sum(e.get("event",{}).get("text")=="Leaves the room." for e in result),2)
+        self.send("private_after","The new private note is QUARTZ-9183.",["horikita"],[])
+        self.assertNotIn("QUARTZ-9183",self.context("kushida","note"))
+        self.assertNotIn("QUARTZ-9183",self.context("hirata","note"))
+
+    def test_retry_keeps_departure_idempotent_and_unknown_location(self):
+        s=self.session; attempts=[]
+        def respond(messages):
+            if messages[0]["content"].startswith("You are Kikyo"):
+                return {"decision":"silent","action":"Walks out of the classroom door.","dialogue":""}
+            attempts.append(1)
+            if len(attempts)==1:raise ProviderError("temporary provider failure")
+            return {"decision":"speak","dialogue":"We can talk now.","action":""}
+        self.provider.response=respond
+        listeners=list(s.scene["present"])
+        first=self.send("depart-retry","I'll wait here.",listeners,["kushida","horikita"],kind="action")
+        self.assertTrue(first[-1]["errors"])
+        self.assertIsNone(s.npc_location("kushida"))
+        self.assertNotIn("kushida",s.scene["present"])
+        self.assertFalse(s.travel(text="I'll wait here.",listeners=listeners,turn_id="depart-retry")["recognized"])
+        second=self.send("depart-retry","I'll wait here.",listeners,["kushida","horikita"],kind="action")
+        self.assertFalse(second[-1]["errors"])
+        self.assertEqual(sum(e["key"]=="turn:depart-retry:kushida:travel:departure" for e in s.history()),1)
+        reply=next(e for e in s.history() if e["key"]=="turn:depart-retry:horikita:dialogue")
+        self.assertNotIn("kushida",reply["audience"])
+
+    def test_plural_auto_selection_and_explicit_invocation(self):
+        s=self.session;cast=s.scene["present"]
+        self.assertEqual(set(s._auto_responders("Hey all! How were the classes?",cast)),set(cast))
+        self.assertEqual(set(s._auto_responders("Let's go Kushida! How bout yall coming?",cast)),set(cast))
+        self.assertEqual(set(s._auto_responders("I wait till they leave",cast)),set(cast))
+        self.send("all","What do you each think?",cast,cast)
+        prompts=[m[0]["content"] for m in self.provider.prompts if "The human explicitly invited you" in m[0]["content"]]
+        self.assertEqual(len(prompts),3)
+
+    def test_current_concrete_update_revises_stale_apology_reply(self):
+        def respond(messages):
+            if any("Your draft may be answering an older message" in message["content"] for message in messages):
+                return {"decision":"speak","dialogue":"Four times a week would be useful, but I won't have you do my homework. Which days and modules?","action":""}
+            return {"decision":"speak","dialogue":"An apology does not constitute a proposal. I need the specific modules and schedule, not an apology.","action":""}
+        self.provider.response=respond
+        self.send("apology","sorry",kind="message",thread_id="dm:horikita",auto=True)
+        self.send("update","Okay then four times a week I do your Math homework",kind="message",thread_id="dm:horikita",auto=True)
+        saved=self.session.db.execute("SELECT payload FROM responses WHERE turn_id='update' AND actor='horikita'").fetchone()
+        payload=json.loads(saved["payload"])
+        self.assertTrue(payload["current_update_revision"])
+        self.assertIn("Four times",payload["dialogue"])
+        self.assertIn("four times a week",self.context("horikita","math homework"))
+        self.assertNotIn("four times a week",self.context("kushida","math homework"))
+
+    def test_verified_self_location_sharing_updates_phone_knowledge(self):
+        s=self.session
+        s.move_npc("hirata","Library","world:self-location:travel","world-self-location")
+        self.provider.response=lambda _: {"decision":"speak","dialogue":"I'm in the library right now.","action":""}
+        original=self.provider.chat
+        def review(messages,**kwargs):
+            if messages[0]["content"].startswith("You are a host-only privacy reviewer"):
+                data=json.loads(messages[1]["content"])
+                ids=[source["source_id"] for source in data["private_receipts"] if source["text"]=="Travels to Library."]
+                self.assertTrue(ids)
+                self.assertTrue(set(ids)<={item["source_id"] for item in data["declared_disclosures"]})
+                return Reply(json.dumps({"revealed_source_ids":ids,"blocked_source_ids":ids}),{},0.)
+            return original(messages,**kwargs)
+        self.provider.chat=review
+        self.send("where","Where are you right now?",kind="message",thread_id="dm:hirata",auto=True)
+        contact=next(c for c in phone_info(s)["contacts"] if c["id"]=="hirata")
+        self.assertTrue(contact["location_known"])
+        self.assertEqual(contact["location"],"Library")
+        self.assertIn("I'm in the library",self.context("ayanokoji","library"))
+
+    def test_bare_gesture_and_sanitized_partial_reply_keep_secret(self):
+        s=self.session
+        self.send("secret","Keep QUARTZ-9183 between us.",kind="message",thread_id="dm:horikita")
+        self.provider.response=lambda _: {"decision":"silent","dialogue":"","action":"Nods slightly."}
+        result=self.send("nod","Remember our private greeting?",["horikita","hirata"],["horikita"])
+        self.assertTrue(any(e.get("event",{}).get("text")=="Nods slightly." for e in result))
+        self.assertNotIn("QUARTZ-9183",self.context("hirata","greeting"))
+        self.send("public","Our room label is SAGE-874.",["horikita","hirata"],[])
+        def respond(messages):
+            if any("Your draft was withheld" in m["content"] for m in messages):
+                return {"decision":"speak","dialogue":"The room label is SAGE-874.","action":""}
+            return {"decision":"speak","dialogue":"The room label is SAGE-874 and QUARTZ-9183 is our private code.","action":""}
+        self.provider.response=respond
+        result=self.send("part","What is the room label?",["horikita","hirata"],["horikita"])
+        saved=json.loads(s.db.execute("SELECT payload FROM responses WHERE turn_id='part' AND actor='horikita'").fetchone()[0])
+        self.assertTrue(saved["privacy_safe_revision"])
+        self.assertTrue(any(e.get("event",{}).get("text")=="The room label is SAGE-874." for e in result))
+        self.assertNotIn("QUARTZ-9183",self.context("hirata","room label"))
+
+    def test_recall_review_has_identity_aliases_and_journal_order(self):
+        s=self.session
+        s.set_scene(make_scene("Library",present=["shiina","ichinose"]))
+        self.send("reading","Let's read together.",["shiina","ichinose"],[])
+        observed=[]
+        def respond(messages):
+            if messages[0]["content"].startswith("You are a host-only recall reviewer"):
+                data=json.loads(messages[1]["content"]);observed.append(data)
+                return {"needs_revision":False,"reason":"Same person; no unsupported details."}
+            return {"decision":"speak","dialogue":"I remember.","action":"Glances briefly toward Honami."}
+        self.provider.response=respond
+        self.send("gesture","Do you remember our earlier reading?",["shiina","ichinose"],["shiina"])
+        self.assertEqual(len(observed),1)
+        self.assertIn("Honami",observed[0]["identity_names"]["ichinose"])
+        sequences=[x["journal_seq"] for x in observed[0]["owner_sources"]]
+        self.assertEqual(sequences,sorted(sequences))
+
+    def test_indirect_reason_question_checks_later_explanation(self):
+        def respond(messages):
+            if messages[0]["content"].startswith("You are a host-only recall reviewer"):
+                data=json.loads(messages[1]["content"])
+                self.assertTrue(any("only two seats" in source["text"] for source in data["owner_sources"]))
+                return {"needs_revision":True,"reason":"The explanation came later but was received."}
+            if any("Distinguish what happened originally" in m["content"] for m in messages):
+                return {"decision":"speak","dialogue":"You didn't explain at the time, but later you told me there were only two seats.","action":""}
+            return {"decision":"speak","dialogue":"You didn't really give me a specific reason at the time.","action":""}
+        self.provider.response=respond
+        self.send("reason","I'm explaining why I removed you: we had only two seats.",kind="message",thread_id="dm:kushida")
+        self.send("reason-question","About when I took you out, what reason I actually gave you?",kind="message",thread_id="dm:kushida",auto=True)
+        payload=json.loads(self.session.db.execute("SELECT payload FROM responses WHERE turn_id='reason-question' AND actor='kushida'").fetchone()[0])
+        self.assertTrue(payload["recall_revision"])
+        self.assertIn("only two seats",payload["dialogue"])
 
     def test_exact_secret_disclosure_requires_declared_evidence(self):
         s=self.session

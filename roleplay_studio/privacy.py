@@ -8,6 +8,7 @@ import re
 import time
 
 from .provider import ProviderError
+from .campus import own_location_disclosed
 
 
 MARKER=re.compile(r"(?i)\b[a-z]{3,}[-_]\d{2,}\b")
@@ -26,14 +27,14 @@ def scoped_sources(session,actor,ids):
             event=owner.event(event_id)
             if not event or not event["event_key"].startswith("world:"):continue
             key=event["event_key"].removeprefix("world:")
-            row=session.db.execute("SELECT event_key,kind,actor,audience,room,text FROM events WHERE event_key=? AND routed=1",(key,)).fetchone()
+            row=session.db.execute("SELECT seq,stamp,event_key,kind,actor,audience,room,text FROM events WHERE event_key=? AND routed=1",(key,)).fetchone()
             if not row or key in seen:continue
             recipients=json.loads(row["audience"])
             if actor not in recipients:continue
             seen.add(key)
-            sources.append({"source_id":memory_id,"event_key":key,"sender":row["actor"],"kind":row["kind"],"channel":row["room"],
+            sources.append({"source_id":memory_id,"event_key":key,"journal_seq":row["seq"],"timestamp":row["stamp"],"sender":row["actor"],"kind":row["kind"],"channel":row["room"],
                             "audience":recipients,"text":row["text"]})
-    return sources
+    return sorted(sources,key=lambda source:source["journal_seq"])
 
 
 def provenance(session,actor,ids):
@@ -58,6 +59,12 @@ def _private(source):
     return source["kind"] in {"message","phone_system"} or (source["kind"] in {"dialogue","action"} and (len(source["audience"])<=2 or CONFIDENTIAL.search(source["text"])))
 
 
+def _bare_gesture(payload):
+    """A simple ordinary gesture without spoken content carries no private fact."""
+    if payload.get("dialogue","").strip():return False
+    return bool(re.fullmatch(r"(?i)(?:I\s+)?(?:(?:gives?|offers?)\s+(?:a\s+)?(?:(?:small|brief|subtle|slight|quiet|gentle|discreet|single)\s+){0,3}(?:nod|smile|wink)|(?:nods?|smiles?|winks?)(?:\s+(?:slightly|briefly|quietly|gently|discreetly|once|twice)){0,2})[.!]?",payload.get("action","").strip()))
+
+
 def guard_payload(session,actor,payload,audience,turn,model):
     """Approve declared transfers and withhold accidental private disclosure.
 
@@ -66,6 +73,7 @@ def guard_payload(session,actor,payload,audience,turn,model):
     """
     candidate="\n".join(filter(None,[payload.get("dialogue"),payload.get("action")]))
     if not candidate or len(audience)<=1:return payload
+    if _bare_gesture(payload):return payload
     with session.lock:
         sources=scoped_sources(session,actor,payload.get("context_ids",[]))
     destination=set(audience)
@@ -74,6 +82,12 @@ def guard_payload(session,actor,payload,audience,turn,model):
     shared=[s for s in sources if destination<=set(s["audience"])]
     shared_markers={_marker_key(marker) for s in shared for marker in MARKER.findall(s["text"])}
     declarations={item["source_id"]:item["reason"] for item in payload.get("disclosures",[]) if item["reason"]}
+    own_location=own_location_disclosed(payload.get("dialogue",""),session.npc_location(actor))
+    if own_location:
+        for source in private:
+            if (source["sender"]==actor and source["event_key"].endswith(":travel:location")
+                    and source["channel"]==own_location and source["text"]==f"Travels to {own_location}."):
+                declarations[source["source_id"]]="Voluntary sharing of my own verified current location."
     allowed={s["source_id"] for s in private if s["source_id"] in declarations}
     allowed_markers={_marker_key(marker) for s in private if s["source_id"] in allowed for marker in MARKER.findall(s["text"])}
     normalized_candidate=_marker_key(candidate)
@@ -87,7 +101,7 @@ def guard_payload(session,actor,payload,audience,turn,model):
         prompt={"actor":actor,"new_actual_audience":list(audience),"candidate_visible_text":candidate,
                 "private_receipts":private,"already_shared_sources":shared,
                 "declared_disclosures":[{"source_id":i,"reason":declarations[i]} for i in allowed]}
-        messages=[{"role":"system","content":"You are a host-only privacy reviewer, not a roleplay character. Review the candidate visible reply for whether it reveals particular details from private receipts to any new recipient. A subtle wink, generic emotion, question, ordinary opinion or unrelated topic is fine. A private fact already present in already_shared_sources is not a new disclosure. A source can be deliberately disclosed only if its source_id is listed in declared_disclosures; if several receipts repeat exactly the same fact, one declaration suffices for that fact. Identify actual new disclosures, including paraphrases. Return JSON only: {\"revealed_source_ids\":[ids from private_receipts],\"blocked_source_ids\":[ids newly revealed without declaration]}. Never reproduce private text in your answer. Do not flag a detail merely because the same general subject is mentioned."},
+        messages=[{"role":"system","content":"You are a host-only privacy reviewer, not a roleplay character. Review the candidate visible reply for whether it actually communicates particular details from private receipts to any new recipient. A subtle nod, wink, glance, generic acknowledgment that one remembers, generic emotion, question, ordinary opinion or unrelated topic is fine. These do not expose the contents of the private source merely because the source explains the behavior. Block only concrete private information actually stated or unambiguously conveyed in the visible candidate. A private fact already present in already_shared_sources is not a new disclosure. A source can be deliberately disclosed only if its source_id is listed in declared_disclosures; a verified voluntary current-location self-disclosure may be declared by the host. If several receipts repeat exactly the same fact, one declaration suffices for that fact. Identify actual new disclosures, including paraphrases. Return JSON only: {\"revealed_source_ids\":[ids from private_receipts],\"blocked_source_ids\":[ids newly revealed without declaration]}. Never reproduce private text in your answer. Do not flag a detail merely because the same general subject is mentioned."},
                   {"role":"user","content":json.dumps(prompt,ensure_ascii=False,separators=(",",":"))}]
         for attempt in range(2):
             started=time.monotonic();reply=None

@@ -10,7 +10,7 @@ import time
 
 from . import PLAYER_ID
 from .agendas import CAMPUS_CORE, CONTACTS, initial_goal
-from .campus import VENUES, scheduled_obligation
+from .campus import VENUES, own_location_disclosed, scheduled_obligation
 from .provider import ProviderError
 from .privacy import guard_payload,record_disclosures
 from .roster import ROSTER, get_character
@@ -193,6 +193,8 @@ class WorldEngine:
             s._event(key+":action",turn,actor,"action",payload["action"],audience,room)
         if payload["dialogue"]:
             s._event(key+":dialogue",turn,actor,kind,payload["dialogue"],audience,room)
+            shared_location=own_location_disclosed(payload["dialogue"],s.npc_location(actor))
+            if shared_location and PLAYER_ID in audience:s._observe_location(actor,shared_location)
         if channel=="peer" and (payload["dialogue"] or (kind=="dialogue" and payload["action"])):
             if kind=="dialogue":
                 bystanders=[person for person in s.occupants(room) if person not in audience and person not in s.scene["present"]]

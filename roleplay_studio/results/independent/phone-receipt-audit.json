@@ -1,0 +1,1577 @@
+[
+  {
+    "event_id": 1,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 1,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 1,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 1,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 1,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 2,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 2,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 2,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 2,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 2,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 3,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 3,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 3,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 3,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 3,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 4,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 4,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 4,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 4,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 4,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 5,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 5,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 5,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 5,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 5,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 6,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 6,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 6,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 6,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 6,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 8,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 8,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 8,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 8,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 8,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 10,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 10,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 10,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 10,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 10,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 11,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 11,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 11,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 11,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 11,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 12,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 12,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 12,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 12,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 12,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 13,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 13,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 13,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 13,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 13,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 14,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 14,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 14,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 14,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 14,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 15,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 15,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 15,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 15,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 15,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 16,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 16,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 16,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 16,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 16,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 17,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 17,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 17,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 17,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 17,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 18,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 18,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 18,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 18,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 18,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 19,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 19,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 19,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 19,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 19,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 20,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 20,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 20,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 20,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 20,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 21,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 21,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 21,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 21,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 21,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 22,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 22,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 22,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 22,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 22,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 23,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 23,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 23,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 23,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 23,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 24,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 24,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 24,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 24,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 24,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 25,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 25,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 25,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 25,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 25,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 26,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 26,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 26,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 26,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 26,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 27,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 27,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 27,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 27,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 27,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 28,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 28,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 28,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 28,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 28,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 30,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 30,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 30,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 30,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 30,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 31,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 31,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 31,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 31,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 31,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 32,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 32,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 32,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 32,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 32,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 33,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 33,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 33,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 33,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 33,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 34,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 34,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 34,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 34,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 34,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 35,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 35,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 35,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 35,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 35,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 36,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 36,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 36,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 36,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 36,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 37,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 37,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 37,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 37,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 37,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 38,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 38,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 38,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 38,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 38,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 39,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 39,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 39,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 39,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 39,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 40,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 40,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 40,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 40,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 40,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 41,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 41,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 41,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 41,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 41,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 42,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 42,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 42,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 42,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 42,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 43,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 43,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 43,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 43,
+    "actor": "hirata",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 43,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 44,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 44,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 44,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 44,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 44,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 45,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 45,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 45,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 45,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 45,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 46,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 46,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 46,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 46,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 46,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 47,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 47,
+    "actor": "shiina",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 47,
+    "actor": "kushida",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 47,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 47,
+    "actor": "ichinose",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 48,
+    "actor": "ayanokoji",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 48,
+    "actor": "shiina",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  },
+  {
+    "event_id": 48,
+    "actor": "kushida",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 48,
+    "actor": "hirata",
+    "expected": false,
+    "actual": false,
+    "pass": true
+  },
+  {
+    "event_id": 48,
+    "actor": "ichinose",
+    "expected": true,
+    "actual": true,
+    "pass": true
+  }
+]

@@ -32,7 +32,7 @@
           <div id="messages" class="messages" role="log" aria-live="polite"></div>
           <div id="activity" class="activity" hidden></div>
           <div class="composer-wrap">
-            <div class="audience-bar"><div class="form-segments" role="group" aria-label="Message type"><button class="seg active" data-kind="dialogue">Say</button><button class="seg" data-kind="action">Act</button></div><button class="audience-chip" id="audience-toggle" title="Configure who hears this turn">Everyone in room</button><button id="auto-reply" class="auto-reply" type="button" aria-pressed="true" title="Allow characters to decide whether to respond">Auto replies</button><span class="respond-count" id="respond-count"></span></div>
+            <div class="audience-bar"><div class="form-segments" role="group" aria-label="Message type"><button class="seg active" data-kind="dialogue">Say</button><button class="seg" data-kind="action">Act</button></div><button class="audience-chip" id="audience-toggle" title="Configure who hears this turn">Everyone in room</button><button id="auto-reply" class="auto-reply" type="button" aria-pressed="true" title="Let the host choose who to invite">Auto replies</button><button id="all-reply" class="auto-reply" type="button" aria-pressed="false" title="Invite every current listener to reply">All reply</button><span class="respond-count" id="respond-count"></span></div>
             <div class="composer"><textarea id="message" rows="3" placeholder="Speak as Kiyotaka Ayanokoji…"></textarea><div class="composer-bottom"><div class="composer-player"><span class="mini-avatar" id="player-avatar"></span><span>Playing as <strong>Kiyotaka Ayanokoji</strong></span></div><span id="composer-state" class="composer-state"></span><button id="send" class="primary send-button">Send <span>↑</span></button></div></div>
             <div class="composer-footer"><span>Enter to send · Shift+Enter for a new line</span><button id="retry" class="text-button" hidden>Retry incomplete turn</button></div>
           </div>
@@ -43,7 +43,7 @@
     </main>
 
     <aside class="cast-panel" id="cast-panel">
-      <div class="cast-head"><div><div class="eyebrow">PEOPLE IN THE ROOM</div><h2>Scene cast <span id="present-count" class="pill">0</span></h2></div><button id="add-cast" class="icon-button" title="Add or remove people" aria-label="Add characters">＋</button></div>
+      <div class="cast-head"><div><div class="eyebrow">PEOPLE IN THE ROOM</div><h2>Scene cast <span id="present-count" class="pill">0</span></h2></div><div class="cast-head-actions"><button id="add-cast" class="icon-button" title="Add or remove people" aria-label="Add characters">＋</button><button id="close-cast" class="icon-button mobile-only" title="Close scene cast" aria-label="Close scene cast">×</button></div></div>
       <div class="cast-legend"><span>Hears this turn</span><span>Responds</span></div>
       <div id="present-list" class="present-list"></div>
       <div class="cast-divider"></div>

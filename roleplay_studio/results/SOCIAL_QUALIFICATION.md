@@ -1,6 +1,6 @@
 # Living campus qualification
 
-This report records the real SoCLaas runs for the social-world overhaul. The 500-turn organic story is awaiting user approval. These are independently isolated preliminary qualification scenarios with explicit receipt-derived expectations.
+This report records the real SoCLaas runs for the original social-world overhaul. These are independently isolated preliminary qualification scenarios with explicit receipt-derived expectations. The subsequently approved organic run stopped at 136 player messages at the user's request; see [the partial diagnostic and independent feedback tests](FEEDBACK_QUALIFICATION.md).
 
 ## Completed scenarios
 

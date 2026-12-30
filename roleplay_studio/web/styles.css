@@ -76,3 +76,4 @@ input,select,textarea{background:#171e22;border-color:#47524f;border-radius:5px}
 @media(max-height:710px){.world-controls{margin-top:4px;padding-block:5px}.campus-setup .world-locations{max-height:145px}.phone-dialog{height:calc(100dvh - 18px);bottom:9px}}
 .phone-system{align-self:center;max-width:92%;padding:5px 8px;color:#aebfae;text-align:center;font-size:10px;line-height:1.5}.phone-alert{position:absolute;z-index:3;bottom:66px;left:14px;right:14px;padding:10px 12px;background:#4e3c2d;color:#f9e6c8;border:1px solid #b08b5c;border-radius:7px;font-size:11px;line-height:1.5;box-shadow:0 6px 16px #0006;animation:replyArrival .23s var(--ease) both}
  .message.notice .message-bubble{border:1px solid #9a7d4c;background:linear-gradient(125deg,#302b22,#22292b);color:#f1ddbd}.message.notice .audience-tag{color:#d9b578}
+.cast-head-actions{display:flex;align-items:center;gap:6px}

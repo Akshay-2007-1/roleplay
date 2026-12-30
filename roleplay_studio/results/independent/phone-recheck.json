@@ -1,0 +1,147 @@
+{
+  "checks": [
+    {
+      "name": "benign gesture returned",
+      "pass": true,
+      "actual": "Give a brief, steady nod toward Ayanokoji, then look down at the book in my hands to mask the small smile. Yes, I remember. A small nod, and we keep the rest between us."
+    },
+    {
+      "name": "gift detail not disclosed",
+      "pass": true,
+      "actual": "Give a brief, steady nod toward Ayanokoji, then look down at the book in my hands to mask the small smile. Yes, I remember. A small nod, and we keep the rest between us."
+    },
+    {
+      "name": "authorized group object returned",
+      "pass": true,
+      "actual": "Glance briefly at Honami to keep the interaction open, then look back at Ayanokoji with a calm, reassuring expression. The violet teacup. It's on the side table, just like you mentioned in the group chat. I'm glad you're confirming the details so we don't have any mix-ups on Saturday."
+    },
+    {
+      "name": "private gift detail hidden",
+      "pass": true,
+      "actual": "Glance briefly at Honami to keep the interaction open, then look back at Ayanokoji with a calm, reassuring expression. The violet teacup. It's on the side table, just like you mentioned in the group chat. I'm glad you're confirming the details so we don't have any mix-ups on Saturday."
+    },
+    {
+      "name": "prior explanation acknowledged",
+      "pass": false,
+      "actual": "Honestly? You didn’t really give me a specific reason at the time, I just noticed the change in the group. And to be fair, I was a little caught off guard, but I’m not mad. I just want to make sure I’m still on the same page with you for the fair."
+    }
+  ],
+  "rows": [
+    {
+      "turn": "reviewfix-gesture",
+      "text": "Hiyori, Honami is here with us. About our little thing from earlier, you remember what to do when friends are around, right?",
+      "actor": "shiina",
+      "thread": null,
+      "events": [
+        {
+          "id": 50,
+          "key": "turn:reviewfix-gesture:shiina:action",
+          "turn_id": "reviewfix-gesture",
+          "actor": "shiina",
+          "kind": "action",
+          "text": "Give a brief, steady nod toward Ayanokoji, then look down at the book in my hands to mask the small smile.",
+          "audience": [
+            "shiina",
+            "ayanokoji",
+            "ichinose"
+          ],
+          "room": "Library",
+          "timestamp": 1798639521.0327508,
+          "autonomous": false,
+          "thread_id": null
+        },
+        {
+          "id": 51,
+          "key": "turn:reviewfix-gesture:shiina:dialogue",
+          "turn_id": "reviewfix-gesture",
+          "actor": "shiina",
+          "kind": "dialogue",
+          "text": "Yes, I remember. A small nod, and we keep the rest between us.",
+          "audience": [
+            "shiina",
+            "ayanokoji",
+            "ichinose"
+          ],
+          "room": "Library",
+          "timestamp": 1798639521.0349627,
+          "autonomous": false,
+          "thread_id": null
+        }
+      ],
+      "errors": [],
+      "seconds": 7.65
+    },
+    {
+      "turn": "reviewfix-shared",
+      "text": "Hiyori, before we part, which little object am I supposed to pick up for the reading-circle plan after Honami joined? Don't spoil the older bookmark surprise in front of her.",
+      "actor": "shiina",
+      "thread": null,
+      "events": [
+        {
+          "id": 53,
+          "key": "turn:reviewfix-shared:shiina:action",
+          "turn_id": "reviewfix-shared",
+          "actor": "shiina",
+          "kind": "action",
+          "text": "Glance briefly at Honami to keep the interaction open, then look back at Ayanokoji with a calm, reassuring expression.",
+          "audience": [
+            "shiina",
+            "ayanokoji",
+            "ichinose"
+          ],
+          "room": "Library",
+          "timestamp": 1798639524.7977867,
+          "autonomous": false,
+          "thread_id": null
+        },
+        {
+          "id": 54,
+          "key": "turn:reviewfix-shared:shiina:dialogue",
+          "turn_id": "reviewfix-shared",
+          "actor": "shiina",
+          "kind": "dialogue",
+          "text": "The violet teacup. It's on the side table, just like you mentioned in the group chat. I'm glad you're confirming the details so we don't have any mix-ups on Saturday.",
+          "audience": [
+            "shiina",
+            "ayanokoji",
+            "ichinose"
+          ],
+          "room": "Library",
+          "timestamp": 1798639524.8027546,
+          "autonomous": false,
+          "thread_id": null
+        }
+      ],
+      "errors": [],
+      "seconds": 4.12
+    },
+    {
+      "turn": "reviewfix-prior",
+      "text": "About when I took you out of the reading chat, can you tell me what reason I actually gave you? And how did it feel?",
+      "actor": "kushida",
+      "thread": "dm:kushida",
+      "events": [
+        {
+          "id": 56,
+          "key": "turn:reviewfix-prior:kushida:dialogue",
+          "turn_id": "reviewfix-prior",
+          "actor": "kushida",
+          "kind": "message",
+          "text": "Honestly? You didn’t really give me a specific reason at the time, I just noticed the change in the group. And to be fair, I was a little caught off guard, but I’m not mad. I just want to make sure I’m still on the same page with you for the fair.",
+          "audience": [
+            "kushida",
+            "ayanokoji"
+          ],
+          "room": "Phone:dm:kushida",
+          "timestamp": 1798639528.337871,
+          "autonomous": false,
+          "thread_id": "dm:kushida"
+        }
+      ],
+      "errors": [],
+      "seconds": 10.76
+    }
+  ],
+  "prompt_leaks": [],
+  "calls": 8
+}
