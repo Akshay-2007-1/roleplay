@@ -4,7 +4,9 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-const output=path.resolve('runtime/browser-verification');
+const social=process.env.MASM_SOCIAL_BROWSER==='1';
+const output=path.resolve(social?'runtime/social-browser/artifacts':'runtime/browser-verification');
+const baseURL=process.env.MASM_BROWSER_URL||'http://127.0.0.1:8765/';
 await mkdir(output,{recursive:true});
 const profile=await mkdtemp(path.join(tmpdir(),'masm-studio-test-'));
 const chrome=process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
@@ -28,11 +30,12 @@ try {
   async function value(selector,text){await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.value=${JSON.stringify(text)};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));})()`);}
   async function screenshot(name){const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(path.join(output,name+'.png'),Buffer.from(r.data,'base64'));report.screenshots.push(name+'.png');}
   await send('Page.enable');await send('Runtime.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
-  await send('Page.navigate',{url:'http://127.0.0.1:8765/'});await waitFor('document.querySelectorAll("#model option").length>0');await sleep(700);await screenshot('01-landing');
+  await send('Page.navigate',{url:baseURL});await waitFor('document.querySelectorAll("#model option").length>0');await sleep(700);await screenshot('01-landing');
   check('SoCLaas status configured',await evaluate(`document.querySelector('#provider-status').textContent.includes('configured')`));
   await click('#new-session');await value('#field-title','Browser verification · private memory');await click('[data-preset="library"]');await click('#scene-pick');
   await value('#roster-search','Hiyori');await waitFor(`document.querySelectorAll('.roster-card').length===1`);await click('.roster-info, .profile-info');await waitFor(`document.querySelector('#profile-dialog').open`);await sleep(500);await screenshot('02-profile');await click('#profile-dialog [data-close]');
   await click('.roster-card');await value('#roster-search','');await sleep(700);await screenshot('03-cast-directory');await click('#apply-cast');await click('#save-scene');await waitFor(`!document.querySelector('#story').hidden && document.querySelector('#story-title').textContent.includes('Browser verification')`);await sleep(700);await screenshot('04-scene-start');
+  if(social){await click('#world-toggle');await waitFor(`document.querySelector('#world-toggle').textContent==='Resume'`);}
   check('Player is exclusive and selected cast contains four NPCs',await evaluate(`document.querySelector('#present-count').textContent==='4' && !document.querySelector('[aria-label="Kiyotaka Ayanokoji responds this turn"]')`));
   await click('#audience-toggle');await value('#message','Horikita, between just us: my blue library ticket has the code QUILT-482. Please keep it private.');await click('#send');await waitFor(`document.querySelector('#activity').hidden && !document.querySelector('#send').disabled`);await screenshot('05-private-turn');
   const sessionId=await evaluate(`localStorage.getItem('masm-session')`);report.sessionId=sessionId;
@@ -59,4 +62,30 @@ try {
   await click('[data-tab="play"]');await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await sleep(500);
   check('Mobile viewport keeps horizontal overflow contained',await evaluate(`document.documentElement.scrollWidth<=390 && getComputedStyle(document.querySelector('#mobile-cast')).display!=='none'`));await screenshot('10-mobile-story');
   await click('#mobile-cast');check('Mobile cast drawer can be opened',await evaluate(`document.querySelector('#cast-panel').classList.contains('open')`));await screenshot('11-mobile-cast');
+  if(social){
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+    await waitFor(`!document.querySelector('#cast-panel').classList.contains('open')`);
+    await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await sleep(500);
+    await click('#open-phone');await waitFor(`document.querySelector('#phone-dialog').open`);await click('#phone-tab-contacts');await value('#phone-search','Arisu Sakayanagi');await waitFor(`document.querySelector('[data-contact="sakayanagi"]')`);await screenshot('12-phone-contacts');await click('[data-contact="sakayanagi"]');
+    await value('#phone-message','Arisu, privately, the exact code on the folder is PHONE-9271. Please keep it between us.');await click('#phone-send');await waitFor(`document.querySelector('#phone-activity').hidden && !document.querySelector('#phone-send').disabled`);await screenshot('13-private-phone');
+    state=await evaluate(`fetch('/api/sessions/${sessionId}').then(r=>r.json())`);
+    const direct=state.history.find(e=>e.thread_id==='dm:sakayanagi'&&e.actor==='ayanokoji'&&e.text.includes('PHONE-9271'));
+    check('Phone DM reaches exactly the intended offsite NPC and does not move them',!!direct&&direct.audience.length===2&&direct.audience.includes('sakayanagi')&&!state.scene.present.includes('sakayanagi'));
+    check('Phone text is separate from the physical transcript',await evaluate(`!document.querySelector('#messages').textContent.includes('PHONE-9271') && document.querySelector('#phone-history').textContent.includes('PHONE-9271')`));
+    await evaluate(`document.querySelector('#phone-dialog').close()`);await click('#open-phone');await click('#phone-new-group');await value('#phone-group-name','Private study circle');await value('#phone-group-search','Suzune Horikita');await click('[data-contact="horikita"]');await value('#phone-group-search','Arisu Sakayanagi');await click('[data-contact="sakayanagi"]');await screenshot('14-group-creation');await click('#phone-create-group');await waitFor(`!document.querySelector('#phone-chat').hidden && document.querySelector('#phone-thread-title').textContent.includes('Private study circle')`);
+    await value('#phone-message','Our group reference is GROUP-8642; share it inside this group.');await click('#phone-send');await waitFor(`document.querySelector('#phone-activity').hidden && !document.querySelector('#phone-send').disabled`);
+    await click('#phone-edit-group');await value('#phone-group-search','Suzune Horikita');await click('[data-contact="horikita"]');await value('#phone-group-search','Honami Ichinose');await click('[data-contact="ichinose"]');await click('#phone-create-group');await waitFor(`!document.querySelector('#phone-chat').hidden`);
+    await value('#phone-message','Our new group reference is AFTER-7654.');await click('#phone-send');await waitFor(`document.querySelector('#phone-activity').hidden && !document.querySelector('#phone-send').disabled`);await screenshot('15-group-phone');
+    state=await evaluate(`fetch('/api/sessions/${sessionId}').then(r=>r.json())`);
+    const groupOld=state.history.find(e=>e.actor==='ayanokoji'&&e.kind==='message'&&e.text.includes('GROUP-8642'));
+    const groupNew=state.history.find(e=>e.actor==='ayanokoji'&&e.kind==='message'&&e.text.includes('AFTER-7654'));
+    check('Group membership changes apply to new actual receipts only',!!groupOld&&!!groupNew&&groupOld.thread_id===groupNew.thread_id&&groupOld.audience.includes('horikita')&&!groupOld.audience.includes('ichinose')&&!groupNew.audience.includes('horikita')&&groupNew.audience.includes('ichinose'));
+    await evaluate(`document.querySelector('#phone-dialog').close()`);await value('#message','/go Classroom 1-A');await click('#send');await waitFor(`document.querySelector('#activity').hidden && !document.querySelector('#send').disabled`);await screenshot('16-campus-travel');
+    state=await evaluate(`fetch('/api/sessions/${sessionId}').then(r=>r.json())`);
+    check('Typed travel resolves real destination occupants',state.scene.location==='Classroom 1-A'&&state.scene.present.includes('sakayanagi')&&state.scene.present.includes('hashimoto')&&!state.scene.present.includes('horikita'),JSON.stringify(state.scene.present));
+    await value('#audit-character','sakayanagi');await value('#audit-query','private folder code PHONE-9271');await click('#audit');await waitFor(`!document.querySelector('#audit').disabled`);check('Later in-person character remembers their private phone message',await evaluate(`document.querySelector('#audit-result').textContent.includes('PHONE-9271')`));
+    await value('#audit-character','hashimoto');await click('#audit');await waitFor(`!document.querySelector('#audit').disabled`);check('Co-located character does not inherit another NPC private DM',await evaluate(`!document.querySelector('#audit-result').textContent.includes('PHONE-9271')`));
+    await click('#world-advance');await waitFor(`fetch('/api/sessions/${sessionId}').then(r=>r.json()).then(s=>!!s.world.last_finished&&!s.world.running)`);check('World advances independently while personal auto mode is paused',true);
+    await click('#open-phone');await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await sleep(500);await screenshot('17-mobile-phone');check('Mobile phone fits the viewport',await evaluate(`document.querySelector('#phone-dialog').getBoundingClientRect().width<=390`));
+  }
 }catch(error){report.failure=String(error?.message||error);console.error(report.failure);}finally{socket?.close();browser.kill();await writeFile(path.join(output,'browser-results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(report.failure)process.exitCode=1;}

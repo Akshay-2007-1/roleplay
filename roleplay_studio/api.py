@@ -8,6 +8,7 @@ import threading
 import uuid
 import asyncio
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
@@ -18,6 +19,11 @@ from .provider import DEFAULT_MODEL, MODELS, EMBEDDING_MODEL
 from .roster import visible_roster
 from .session import Session, make_scene, valid_model
 from .avatars import get_avatar
+from .agendas import CAMPUS_CORE
+from .campus import VENUES,default_location
+from .roster import ROSTER
+from .autonomy import WorldEngine
+from .phone import phone_info,create_group,update_group
 
 
 HERE = Path(__file__).resolve().parent
@@ -28,6 +34,9 @@ app = FastAPI(title="MASM Roleplay Studio", version="1.0")
 _sessions = {}
 _lock = threading.RLock()
 logger = logging.getLogger(__name__)
+_world_executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix="campus")
+_world_jobs={}
+_world_lock=threading.Lock()
 
 
 def get_session(session_id: str):
@@ -53,14 +62,43 @@ class SessionInput(BaseModel):
     scene: SceneInput = Field(default_factory=SceneInput)
     model: str=DEFAULT_MODEL
     semantic: bool=True
+    world_cast: list[str] | None=None
+    world_locations: dict[str,str]=Field(default_factory=dict)
+    world_time: str="15:30"
 
 
 class TurnInput(BaseModel):
     text: str = Field(min_length=1, max_length=6000)
-    listeners: list[str]
-    responders: list[str]
+    listeners: list[str]=Field(default_factory=list)
+    responders: list[str]=Field(default_factory=list)
     kind: str = "dialogue"
     turn_id: str | None = None
+    thread_id: str | None=None
+    auto: bool=False
+    scene_revision: int | None=None
+    audience_mode: str="selected"
+
+
+class TravelInput(BaseModel):
+    text: str=Field(min_length=1,max_length=6000)
+    listeners: list[str]=Field(default_factory=list)
+    turn_id: str
+    kind: str="action"
+    scene_revision: int | None=None
+    audience_mode: str="selected"
+
+
+class WorldPulseInput(BaseModel):
+    force: bool=False
+
+
+class WorldSettingsInput(BaseModel):
+    enabled: bool
+
+
+class PhoneGroupInput(BaseModel):
+    name: str
+    members: list[str]
 
 
 class ModelInput(BaseModel):
@@ -76,7 +114,9 @@ class RecallInput(BaseModel):
 @app.get("/api/config")
 def config():
     return {"configured":bool(os.environ.get("SOCLAAS_API_KEY")),"provider":"SoCLaas", "models":MODELS,
-            "default_model":DEFAULT_MODEL,"embedding_model":EMBEDDING_MODEL,"player_id":"ayanokoji","characters":visible_roster()}
+            "default_model":DEFAULT_MODEL,"embedding_model":EMBEDDING_MODEL,"player_id":"ayanokoji","characters":visible_roster(),
+            "campus_venues":list(VENUES),"default_world_cast":list(CAMPUS_CORE),
+            "default_locations":{actor:default_location(actor) for actor,p in ROSTER.items() if not p.player}}
 
 
 @app.get("/api/avatar/{actor}")
@@ -107,7 +147,8 @@ def create_session(request:SessionInput):
     try:
         scene=make_scene(**request.scene.model_dump());valid_model(request.model)
         session=Session(ROOT,uuid.uuid4().hex)
-        session.initialize(title=request.title,scene=scene,model=request.model,semantic=request.semantic)
+        session.initialize(title=request.title,scene=scene,model=request.model,semantic=request.semantic,
+                           world_cast=request.world_cast,world_locations=request.world_locations,world_time=request.world_time)
         with _lock: _sessions[session.id]=session
         return session.state()
     except ValueError as exc: raise HTTPException(400,str(exc)) from None
@@ -129,6 +170,70 @@ def set_scene(session_id:str, request:SceneInput):
 def set_model(session_id:str, request:ModelInput):
     try: return get_session(session_id).update_model(request.model)
     except ValueError as exc: raise HTTPException(400,str(exc)) from None
+
+
+@app.get("/api/sessions/{session_id}/phone")
+def phone(session_id:str):
+    session=get_session(session_id)
+    with session.lock:return phone_info(session)
+
+
+@app.post("/api/sessions/{session_id}/phone/groups",status_code=201)
+def phone_create_group(session_id:str,request:PhoneGroupInput):
+    try:return {"thread":create_group(get_session(session_id),request.name,request.members)}
+    except ValueError as exc:raise HTTPException(400,str(exc)) from None
+
+
+@app.put("/api/sessions/{session_id}/phone/groups/{thread_id}")
+def phone_update_group(session_id:str,thread_id:str,request:PhoneGroupInput):
+    try:return {"thread":update_group(get_session(session_id),thread_id,request.name,request.members)}
+    except ValueError as exc:raise HTTPException(400,str(exc)) from None
+
+
+@app.post("/api/sessions/{session_id}/travel")
+def travel(session_id:str,request:TravelInput):
+    session=get_session(session_id)
+    try:
+        with session.lock:
+            data=request.model_dump(exclude={"audience_mode"})
+            if request.audience_mode=="room":data["listeners"]=list(session.scene["present"])
+            return session.travel(**data)
+    except ValueError as exc:raise HTTPException(400,str(exc)) from None
+
+
+@app.put("/api/sessions/{session_id}/world/settings")
+def world_settings(session_id:str,request:WorldSettingsInput):
+    return {"world":get_session(session_id).set_world_enabled(request.enabled)}
+
+
+@app.get("/api/sessions/{session_id}/world/feed")
+def world_feed(session_id:str,after:int=0):
+    if after<0:raise HTTPException(400,"Invalid event cursor")
+    session=get_session(session_id)
+    with session.lock:
+        return {"events":session.history(after=after),"scene":session.scene,"scene_revision":session.scene_revision,"world":session.world_state()}
+
+
+@app.post("/api/sessions/{session_id}/world/pulse")
+def world_pulse(session_id:str,request:WorldPulseInput):
+    session=get_session(session_id)
+    with _world_lock:
+        future=_world_jobs.get(session_id)
+        if future and future.done():
+            try:future.result()
+            except Exception:logger.exception("Autonomous campus activity failed")
+            _world_jobs.pop(session_id,None);future=None
+        if not session.lock.acquire(blocking=False):
+            return {"scheduled":False,"busy":True}
+        try:
+            world=session.world_state();scheduled=False
+            if not future and session.provider.configured and WorldEngine(session).due(force=request.force):
+                _world_jobs[session_id]=_world_executor.submit(WorldEngine(session).tick,force=request.force)
+                scheduled=True;world["running"]=True
+            elif future:world["running"]=True
+            return {"world":world,"scheduled":scheduled}
+        finally:
+            session.lock.release()
 
 
 @app.post("/api/sessions/{session_id}/turn")

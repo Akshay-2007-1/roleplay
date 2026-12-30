@@ -2,6 +2,17 @@
 
 An alternate-continuity Classroom of the Elite roleplay sandbox on MASM v0.7. The human exclusively plays Kiyotaka Ayanokoji. Every other character has their own persona, owner-bound memory and independently generated response.
 
+## Living campus development progress (30 December 2026)
+
+- The previous 106-turn comparison remains available in [the baseline qualification report](results/BENCHMARK.md), with Qwen 3.8 27B as the measured default.
+- Prior-art research and the enforceable architecture are recorded in [ARCHITECTURE.md](ARCHITECTURE.md). The closest existing consumer analogue identified was Kazusa, while Smallville, Concordia, AI Town and SOTOPIA provide research patterns for agent planning, mobility and information asymmetry.
+- Implemented the configurable campus cast, persistent locations, scene revision, clock and schedule obligations, independent character agendas, autonomous NPC exchanges, phone DMs and group membership intervals, typed movement with companion consent and possible obstruction, and player-visible campus notifications.
+- Added owner-scoped channel and audience provenance, explicit intentional-disclosure declarations, exact secret marker protection and a separate semantic review for private information reaching new recipients.
+- The original 46 MASM tests and 17 host tests now pass, including room-lock release during autonomous inference, transactional movement replay, independent travel consent, and deliberate disclosure versus accidental leakage.
+- [23 real Chrome interaction checks](results/social-browser-verification.json) passed, including offsite DMs, group membership changes, typed travel, private DM recall after entering the same room, bystander isolation, world advancement, and the phone on a mobile viewport. No browser runtime errors were recorded.
+- Live qualification is in progress in isolated synthetic worlds: 64 room steps, 72 phone steps, 100 mixed campus steps and eight paired strategic tests. An initial 14-step room run was stopped and preserved when the final transactional movement and private-release safeguards were added; the full suite restarted against the hardened host.
+- The proposed 500-turn organic story remains awaiting the user's approval after the new architecture qualification. This phase prioritizes observable correctness over reducing API usage.
+
 ## Run locally
 
 From the repository root, with `SOCLAAS_API_KEY` inherited from your PowerShell environment:
@@ -12,6 +23,15 @@ python -m uvicorn roleplay_studio.api:app --host 127.0.0.1 --port 8765
 ```
 
 Open http://127.0.0.1:8765. Choose a scene or set a custom location, time and visible setup. Pick the cast. The two controls beside each NPC select whether they hear the next turn and whether they independently respond. The **Say** and **Act** modes record dialogue or observed actions. You can bring characters into or out of a scene whenever you wish. The memory audit shows evidence accessible to a selected owner; it also exports that owner's Markdown memory, affect and relationship views. Story files remain local in `runtime/studio`, or the directory set by `MASM_STUDIO_DATA`. The API key stays in the Python host process.
+
+### Playing in the living campus
+
+1. **Start a story.** Choose who is physically with you, choose a broader campus cast, and optionally set initial locations and the virtual time. The default campus cast contains the central class leaders and other recurring characters. Any other catalogued character is contactable.
+2. **Speak or act in the room.** Everyone currently present hears ordinary speech by default. Auto replies choose the relevant addressed NPC or a small number of potential responders; you can explicitly select who hears or speaks with the existing cast controls.
+3. **Move by typing naturally.** Try `I head to the library`, `I want to go to the mess`, or `I head to the rooftop with Horikita`. Your current companions can choose to block, pause or accompany you. The destination's actual occupants appear in the scene. An explicit `/go Classroom 1-A` is a director move.
+4. **Open the phone.** The phone icon reveals the campus contacts, private message threads and editable group chats. Contact location is limited to your current or last personally known location. An unknown location appears as `?`. DMs and group messages remain separate from the physical room. Recipients can choose to respond or stay silent.
+5. **Let the campus run.** With Campus live enabled, NPCs act independently, engage other students, move for scheduled obligations, send DMs or post public campus announcements. Use Pause or Advance when you want to direct the pace. Actual incoming messages and board announcements generate notifications. The campus resumes future activity while the story is open.
+6. **Counter what you discover.** Characters remember messages they actually received. A private phone message can influence a later in-person reaction, while unrelated classmates acquire nothing from it unless someone actually tells them or they witness a disclosure.
 
 The interface uses an animated scene stage with real cast portraits, live thinking and speaking indicators, scene-dependent lighting, conversation transitions, and a focus mode that keeps the story and composer central. Motion respects the user's reduced-motion preference. The design draws on the public [Frontend Design skill](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [web.dev animation guidance](https://web.dev/articles/animations-guide) and [reduced-motion media-query documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
 
@@ -61,6 +81,8 @@ python -m roleplay_studio.benchmark --models qwen3.8:27b deepseek-v4.1-flash --o
 python -m roleplay_studio.benchmark --models qwen3.8:27b deepseek-v4.1-flash --scenario reading-club --output runtime/benchmarks/reading-club --seed 7
 python -m roleplay_studio.targeted_live
 node roleplay_studio/verify_browser.mjs
+python -m unittest roleplay_studio.test_social_world -v
+python -m roleplay_studio.social_qualification --scenario all --seed 73
 ```
 
 The browser test uses a separate Chrome profile and real API calls. The benchmark creates isolated synthetic stories with arbitrary facts, 106 actual player turns, changing cast, individually generated responses, private and public conversations, corrections, early detail recall and deliberate false premises. Thinking was requested disabled to keep interactive response latency low. Responses are scored for correct details and unwanted disclosures, and retrieved evidence is inspected separately. Per-turn metrics and actual dialogue are preserved in `results/`. The initial string-based scoring undercounted spelled-out quantities and some appropriate denials; the published results retain the original flags and use the corrected natural-number/uncertainty evaluator without regenerating replies.
