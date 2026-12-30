@@ -6,6 +6,13 @@ The memory core is standard-library Python 3.11+ and SQLite with the FTS5 extens
 
 ## Install and test
 
+Install directly from the maintained library branch of this repository. Pin an exact Git commit in applications that need reproducible dependency versions.
+
+```bash
+python -m pip install "git+https://github.com/Akshay-2007-1/roleplay.git@codex/masm-memory-core#subdirectory=masm_memory"
+python -m masm_memory.example_roleplay
+```
+
 From a checkout of this repository, import `masm_memory` with the repository root on Python's import path.
 
 ```bash
@@ -253,3 +260,69 @@ Observed positions must match a cited, structured coordinate field of a real obs
 `record_travel(...)` stores an actual attempt against known place revisions. Cite an observed outcome and measured endpoint coordinate path, and include measured start plus origin revision/path for a directed route. For a standalone visit omit the origin. Actual arrival must match destination space and tolerance; declared intention or delivered speech cannot certify movement. `travel_cost` is caller-measured in an explicit unit. Arrivals and actual failures update a Beta(1,1) posterior; interrupted/partial outcomes remain evidence without modifying binary arrival counts. Reverse routes and different cost units remain separate. Revalidation of the same anchored position preserves historical route evidence; relocated or obsolete endpoints make earlier routes stale. No untraversed path is invented.
 
 `recall_places` and `recall_routes` rank current evidence by lexical or caller-supplied normalized semantic relevance, distance, recency, importance, and applicable confidence. `render_markdown_context(...)` returns a bounded text projection and authentic place, travel-attempt, and source-memory IDs. `export_markdown(root)` regenerates complete scoped `places.md` and `routes.md` beside MASM memory. These records support planning at decision times, not motion control, obstacle avoidance or combat ticks. Current navigability and actual travel costs remain the responsibility of the caller's sensors and navigation tools.
+
+## Independent character roleplay (12-character example)
+
+Version 0.7.0 adds the optional project-independent `RelationshipLedger` and `AffectLedger` extensions and an executable example. The core storage and retrieval APIs remain compatible with 0.6.1.
+
+```bash
+python -m masm_memory.example_roleplay --directory my-memory-example
+```
+
+This offline demonstration creates twelve separately owner-bound SQLite databases, a separate trusted routing database, and per-character Markdown directories. An explicitly staged private utterance reaches only its acknowledged recipient, an actual shared announcement reaches the whole roster, and two characters retain different trust assessments. The demonstration uses controlled model-shaped decisions and original fictional character names. It does not call a provider, generate autonomous narrative, or expose private character stores to one another. The output directory must be empty.
+
+A real roleplay host should register independent owners, supply each character's own observation and actual acknowledged recipients, build that character's problem-specific context, and invoke the host-selected model independently. Keep trusted routing state and observer-only history out of the model prompt. Persist each returned private deliberation with the authentic rendered source IDs. Execute only independently validated actions through the host. Use `reflection_candidates()` and `record_reflection(...,through_memory_id=cursor)` to process bounded recent experiences; events delivered while a model reflects remain pending. Identity, beliefs, factual supersession, enacted decisions, subjective appraisals and raw scene evidence remain distinct.
+
+### Directional relationship appraisal
+
+A relationship ledger belongs to a single `AgentMemory` owner and world. It tracks independently revisable familiarity, trust, affection, resentment and reliability on 0–100 scales (or unknown). Initial configured priors are frozen separately from subsequent evidence-linked subjective assessments. Nothing is mirrored into another owner's mind. An authentic receipt has `delivery_metadata={"delivery":"received","receiver":owner_id,"sender_id":optional_stable_id}` or the host may route it through `WorldMemory` with the corresponding per-recipient metadata.
+
+For a personally witnessed non-speech interaction, the trusted host may call `ledger.record_interaction(event_key, counterpart, description, peer_id=..., occurred_at=...)`. This records the actual observation in the owner's store using generic counterpart metadata. Alternatively a trusted observation may identify the counterpart as the actual actor. Never pass draft utterances, intended delivery or inferred counterpart conduct as actual evidence. The relationship API checks the bound owner and world, exact source events, counterpart identity, literal quotes supplied in `assessment_context()` and current revision IDs. A stale context cannot silently override a newer appraisal. Omit an assessment to retain that perspective.
+
+```python
+from masm_memory import RelationshipLedger
+
+relationships = RelationshipLedger(agent)
+# event_ids must be actual owner-visible receipt/observation events.
+review = relationships.assessment_context("Bram Linden", event_ids=[actual_event_id])
+# Pass review.text and the offered exact citations to this character's own model.
+relationships.apply_model_assessment(
+    "review:1", context=review, model_id="your-model", occurred_at=120.0,
+    proposed={"dimensions": [{"dimension": "trust", "value": 65,
+        "confidence": 50, "reason": "My subjective reading of the observed conduct",
+        "evidence": [{"event_id": actual_event_id, "quote": exact_offered_quote}]}]},
+)
+relationships.export_markdown("memory_views")
+```
+
+The model response proposes the scores and reasons, while the library verifies provenance and stores an inferred reflection. No relationship score establishes actual emotion, consent, obligation or authority. The exact numeric score is an optional representation of a character's expressed appraisal, not an objective social measurement. Existing `CommitmentLedger` covers independently evidenced uttered requests and undertakings.
+
+### Private affect tracks
+
+`AffectLedger` snapshots bounded personal evidence and lets an actual character model declare optional emotion revisions about themselves or a known counterpart. It supports establish, revise, hold and resolve. Intensity and confidence are independently optional. Appraisals and their revisions are private inferred deliberations, with explicit evidence IDs and no action policy. A character may freely hold or omit a feeling; no other character's feelings change automatically. Free-text private appraisals in a persisted model deliberation may use the `Personal appraisal: ...` marker to appear as recent expressions without automatic numeric scoring.
+
+```python
+from masm_memory import AffectLedger, normalize_affect_response, affect_declaration
+
+affect = AffectLedger(agent)
+context, evidence_ids = affect.context(review.memory_ids, people=["Bram Linden"])
+# actual_model_output is this character's optional genuine structured response.
+result = {"source": "model", **normalize_affect_response(actual_model_output, context)}
+# The app persists the exact normalized choice in its own private decision.
+decision_event = agent.record_deliberation(
+    "decision:120", decision="Reconsider my feelings",
+    rationale=affect_declaration(result) or "No affect update",
+    source_memory_ids=evidence_ids, occurred_at=120.0,
+)
+affect.apply(context, result, "affect:120", model_id="your-model",
+             decision_event=decision_event, occurred_at=120.0)
+affect.export_markdown("memory_views")
+```
+
+An update requires an actual owner-scoped private decision with the exact declaration and attributed evidence; the module validates revisions and rejects fabricated/outside-scope citations. The `AFFECT_PROMPT` and `REVIEW_PROMPT` constants in `masm_memory.affect_memory` describe optional response schemas; integrate them only when relevant to your model. All complete relationship and affect history is retained independently of bounded prompt context.
+
+### Qualification and limits
+
+The independent-character tests stage a controlled synthetic 12-owner, 100-day sequence (3,624 owner events). Every owner closes and reopens a separate bound database, retains the exact day-one evidence, retrieves it in a 900-character context, regenerates complete Markdown deterministically, and cannot see another owner's distinct record or previous-world raw evidence. This tests archive/prompt behavior, not autonomous roleplay quality. The package has no required provider or vector service; optional vectors are externally supplied. The core ranks by relevance, importance and recency with FTS5 and optional exact cosine recall. Its old records are not discarded when they no longer fit a prompt. Larger owner histories and actual model token/cost decisions should be measured in the host application.
+
+The pre-existing `engine/` remains its existing separate roleplay application. The example shows the direct durable API for a new multi-character host rather than migrating that existing narrative engine.
