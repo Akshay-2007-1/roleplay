@@ -89,21 +89,27 @@ def guard_payload(session,actor,payload,audience,turn,model):
                 "declared_disclosures":[{"source_id":i,"reason":declarations[i]} for i in allowed]}
         messages=[{"role":"system","content":"You are a host-only privacy reviewer, not a roleplay character. Review the candidate visible reply for whether it reveals particular details from private receipts to any new recipient. A subtle wink, generic emotion, question, ordinary opinion or unrelated topic is fine. A private fact already present in already_shared_sources is not a new disclosure. A source can be deliberately disclosed only if its source_id is listed in declared_disclosures; if several receipts repeat exactly the same fact, one declaration suffices for that fact. Identify actual new disclosures, including paraphrases. Return JSON only: {\"revealed_source_ids\":[ids from private_receipts],\"blocked_source_ids\":[ids newly revealed without declaration]}. Never reproduce private text in your answer. Do not flag a detail merely because the same general subject is mentioned."},
                   {"role":"user","content":json.dumps(prompt,ensure_ascii=False,separators=(",",":"))}]
-        started=time.monotonic()
-        try:
-            reply=session.provider.chat(messages,model=model,max_tokens=260,temperature=.0)
-            review=_json_object(reply.content)
-            if not isinstance(review.get("revealed_source_ids"),list) or not isinstance(review.get("blocked_source_ids"),list):
-                raise ProviderError("Malformed privacy review")
-            legal={s["source_id"] for s in private}
-            revealed={i for i in review["revealed_source_ids"] if type(i) is int and i in legal}
-            blocked.update(i for i in review["blocked_source_ids"] if type(i) is int and i in legal and i not in allowed)
-            released.update(revealed&allowed)
-            with session.lock:session._log_call("chat",actor,model,turn,{"phase":"privacy_review","seconds":reply.seconds,"attempts":reply.attempts,"usage":reply.usage})
-        except ProviderError as exc:
-            with session.lock:session._log_call("chat",actor,model,turn,{"phase":"privacy_review","seconds":time.monotonic()-started,"attempts":exc.attempts,"usage":exc.usage,"error":str(exc)})
-            # The host cannot confidently publish a potentially sensitive reply.
-            blocked.update(s["source_id"] for s in private if s["source_id"] not in allowed)
+        for attempt in range(2):
+            started=time.monotonic();reply=None
+            try:
+                request=messages if attempt==0 else [messages[0],messages[1],{"role":"user","content":"Return exactly one JSON object with both required array keys revealed_source_ids and blocked_source_ids. Use empty arrays when no private detail is revealed. No prose or alternative fields."}]
+                reply=session.provider.chat(request,model=model,max_tokens=260,temperature=.0)
+                review=_json_object(reply.content)
+                if not isinstance(review.get("revealed_source_ids"),list) or not isinstance(review.get("blocked_source_ids"),list):
+                    raise ProviderError("Malformed privacy review")
+                legal={s["source_id"] for s in private}
+                revealed={i for i in review["revealed_source_ids"] if type(i) is int and i in legal}
+                blocked.update(i for i in review["blocked_source_ids"] if type(i) is int and i in legal and i not in allowed)
+                released.update(revealed&allowed)
+                with session.lock:session._log_call("chat",actor,model,turn,{"phase":"privacy_review","seconds":reply.seconds,"attempts":reply.attempts,"usage":reply.usage})
+                break
+            except ProviderError as exc:
+                with session.lock:session._log_call("chat",actor,model,turn,{"phase":"privacy_review","seconds":time.monotonic()-started,"attempts":reply.attempts if reply else exc.attempts,"usage":reply.usage if reply else exc.usage,"error":str(exc)})
+                malformed=reply is not None or "no visible reply" in str(exc)
+                if attempt==0 and malformed:continue
+                # The host cannot confidently publish a potentially sensitive reply.
+                blocked.update(s["source_id"] for s in private if s["source_id"] not in allowed)
+                break
     if blocked:
         return {**payload,"dialogue":"","action":"","silent":True,"privacy_withheld":True,"privacy_blocked_ids":sorted(blocked),"released_disclosures":[]}
     records=[{"source_id":s["source_id"],"source_event_key":s["event_key"],"reason":declarations[s["source_id"]]} for s in private if s["source_id"] in released]

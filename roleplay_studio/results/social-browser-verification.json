@@ -106,6 +106,16 @@
       "detail": ""
     },
     {
+      "name": "Character-specific model override persists in the story",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Switched character model recalls the same private phone memory",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "World advances independently while personal auto mode is paused",
       "passed": true,
       "detail": ""
@@ -133,8 +143,9 @@
     "14-group-creation.png",
     "15-group-phone.png",
     "16-campus-travel.png",
+    "18-character-model.png",
     "17-mobile-phone.png"
   ],
   "errors": [],
-  "sessionId": "e264a324bfda4cf28cdfd5ac7fd1c1e0"
+  "sessionId": "6e9a3549550b4cf181b8c9775c3d0fad"
 }

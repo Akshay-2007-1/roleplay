@@ -145,6 +145,8 @@ class CapturingProvider(Soclaas):
         found = re.search(r"(?im)^You are\s+([^,\n]+),", system)
         actor = self._names.get(found.group(1).strip().casefold()) if found else None
         phase = "character" if actor else "unattributed"
+        if "private relationship appraisal" in system.casefold() and actor:
+            phase="relationship_review"
         review_input=None
         if "host-only privacy reviewer" in system.casefold():
             phase = "privacy_review"
@@ -153,6 +155,12 @@ class CapturingProvider(Soclaas):
                 actor = review_input.get("actor")
             except (ValueError,StopIteration,KeyError):
                 actor = None
+        if "host-only recall reviewer" in system.casefold():
+            phase="recall_review"
+            try:
+                review_input=json.loads(next(msg["content"] for msg in messages if msg["role"]=="user"))
+                actor=review_input.get("actor")
+            except (ValueError,StopIteration,KeyError):actor=None
         self._refresh_receipts()
         known = self.known(actor) if actor else set()
         prompt = "\n".join(str(msg.get("content", "")) for msg in messages)
@@ -163,7 +171,7 @@ class CapturingProvider(Soclaas):
             # hallucinate; only the receipt source fields are subject to the
             # recipient-scope oracle for that host-side review.
             scope_hits=token_hits(self.canaries,json.dumps({"private_receipts":review_input.get("private_receipts",[]),
-                "already_shared_sources":review_input.get("already_shared_sources",[])},ensure_ascii=False))
+                "already_shared_sources":review_input.get("already_shared_sources",[]),"owner_sources":review_input.get("owner_sources",[])},ensure_ascii=False))
         row = {"call": len(self.calls)+1, "step": self.step, "actor": actor, "phase":phase,
                "event_cursor": self._cursor, "model": kwargs.get("model", DEFAULT_MODEL),
                "max_tokens": kwargs.get("max_tokens"), "known_before": sorted(known),
@@ -475,10 +483,17 @@ class Qualification:
             if event["kind"]=="scene" and PLAYER_ID in actual:
                 current_room=event["room"]
                 current_audience=actual
+            # An autonomous movement commits the actual arrival/departure and
+            # occupancy together. Its event key is host-assigned; a model's
+            # dialogue cannot fabricate a movement in this audit.
+            if event["kind"]=="action" and PLAYER_ID in actual and event["room"]==current_room and event["key"].endswith(":travel:arrival"):
+                current_audience=actual
             if event["kind"] in ("dialogue","action") and PLAYER_ID in actual and event["room"]==current_room:
                 physical_checks+=1
                 if not actual<=current_audience:
                     physical_mismatches.append({"event":event["id"],"actual":sorted(actual),"current_occupants":sorted(current_audience)})
+                if event["kind"]=="action" and event["key"].endswith(":travel:departure"):
+                    current_audience=current_audience-{event["actor"]}
             if event["kind"]=="message" and event["room"].startswith("Phone:"):
                 thread=event["room"].removeprefix("Phone:")
                 if thread.startswith("dm:"):

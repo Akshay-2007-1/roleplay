@@ -52,7 +52,7 @@ class WorldEngine:
         pool=self._pool(); scene=s.scene
         ages={row["actor"]:row["last_tick"] for row in s.db.execute("SELECT actor,last_tick FROM npc_agendas")}
         phase=(number-1)%4
-        duty=[p for p in scene["present"] if (obligation:=scheduled_obligation(p,s._get("clock_minutes",930))) and s.npc_location(p)!=obligation[0]]
+        duty=[p for p in scene["present"] if (obligation:=scheduled_obligation(p,s._get("clock_minutes",930))) and s.npc_location(p)!=obligation[0] and ages.get(p,0)<=number-2]
         if duty: actor=min(duty,key=lambda p:(ages.get(p,0),pool.index(p)))
         elif phase==0 and "sakayanagi" in pool: actor="sakayanagi"
         elif phase==1 and "ryuen" in pool: actor="ryuen"
@@ -80,7 +80,8 @@ class WorldEngine:
                      "Consider a useful exchange of information or a social initiative. Contact the player only if it serves a genuine purpose.",
                      "Pursue your own plans, ordinary interests or school obligations; consider a public move only if meaningful.")[phase]
         return {"actor":actor,"peer":peer,"contacts":contacts,"pool":pool,"location":location,"peer_remote":peer_remote,
-                "scene":scene,"scene_revision":s.scene_revision,"channels":channels,"opportunity":opportunity,"model":s.model}
+                "scene":scene,"scene_revision":s.scene_revision,"channels":channels,"opportunity":opportunity,"model":s.actor_model(actor),
+                "peer_model":s.actor_model(peer) if peer else None}
 
     def _claim(self, force):
         s=self.session
@@ -114,7 +115,15 @@ class WorldEngine:
             if row:
                 return json.loads(row["payload"]),json.loads(row["metrics"])
             prepared=prepare()
-        payload,metrics=s._complete(actor,turn,prepared,plan["model"],max_tokens=850)
+        model=plan.get("peer_model") if exchange else plan["model"]
+        model=model or s.actor_model(actor)
+        payload,metrics=s._complete(actor,turn,prepared,model,max_tokens=850)
+        if not exchange and payload.get("channel") not in plan["channels"]:
+            messages,ids,affect=prepared
+            correction={"role":"user","content":"The host needs one exact channel before any action can happen. Return a single character response JSON including channel chosen from: "+", ".join(plan["channels"])+". If you wish to do nothing, select wait with empty dialogue and action. Do not assume an earlier scene is still happening."}
+            payload,metrics=s._complete(actor,turn,([*messages,correction],ids,affect),model,max_tokens=850)
+            if payload.get("channel") not in plan["channels"]:
+                raise ProviderError("Autonomous model selected an unavailable channel after retry")
         if exchange:
             actual=exchange["audience"]
             if exchange["kind"]=="message":payload={**payload,"action":"","silent":not bool(payload["dialogue"])}
@@ -124,7 +133,7 @@ class WorldEngine:
                     "room":[PLAYER_ID,*plan["scene"]["present"]],"depart":[PLAYER_ID,*plan["scene"]["present"]] if actor in plan["scene"]["present"] else [actor]}.get(channel,[actor])
             if channel in ("player","bulletin") or (channel=="peer" and plan["peer_remote"]):
                 payload={**payload,"action":"","silent":not bool(payload["dialogue"])}
-        payload=guard_payload(s,actor,payload,actual,turn,plan["model"])
+        payload=guard_payload(s,actor,payload,actual,turn,model)
         with s.lock:
             s.db.execute("INSERT INTO responses VALUES(?,?,?,?,?)",(turn,actor,f"world:{number}:{actor}",compact(payload),compact(metrics)))
         return payload,metrics
@@ -185,6 +194,13 @@ class WorldEngine:
         if payload["dialogue"]:
             s._event(key+":dialogue",turn,actor,kind,payload["dialogue"],audience,room)
         if channel=="peer" and (payload["dialogue"] or (kind=="dialogue" and payload["action"])):
+            if kind=="dialogue":
+                bystanders=[person for person in s.occupants(room) if person not in audience and person not in s.scene["present"]]
+                if bystanders:
+                    # Co-located students may notice that an encounter happened.
+                    # They do not receive the private exchange itself.
+                    observation=f"Meets {get_character(peer).name} for a quiet conversation. The exchange is not audible to nearby students."
+                    s._event(key+":meeting-observed",turn,actor,"action",observation,[*audience,*bystanders],room)
             return {"audience":audience,"room":room,"kind":kind,"text":payload["dialogue"] or payload["action"]}
         return None
 
@@ -205,6 +221,12 @@ class WorldEngine:
                 s._event(key+":dialogue",turn,peer,exchange["kind"],payload["dialogue"],exchange["audience"],exchange["room"])
             record_disclosures(s,peer,key,payload)
             s._record_private(peer,key,payload,metrics)
+        s._maybe_appraise(peer,actor,exchange["text"],key,payload,force=True)
+        reply_text=payload.get("dialogue") or (payload.get("action") if not remote else "")
+        if reply_text:
+            with s.lock:
+                _,ids=s._context(actor,reply_text,None)
+            s._maybe_appraise(actor,peer,reply_text,f"world:{number}:{actor}:after-reply",{"context_ids":list(ids)},force=True)
 
     def tick(self, *, force=False):
         if not self.session.world_job_lock.acquire(blocking=False):

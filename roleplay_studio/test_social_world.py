@@ -11,17 +11,20 @@ from .campus import travel_intent
 from .phone import create_group, update_group, phone_info
 from .provider import Reply
 from .session import Session, make_scene
+from masm_memory import AffectLedger
 
 
 class SocialProvider:
     def __init__(self):
         self.prompts=[]
+        self.models=[]
         self.response=None
 
     def embed(self,texts):return [[1.,0.] for _ in texts],0.,1
 
     def chat(self,messages,**kwargs):
         self.prompts.append(messages)
+        self.models.append(kwargs.get("model"))
         system=messages[0]["content"]
         if system.startswith("You are a host-only privacy reviewer"):
             incoming=json.loads(messages[1]["content"])
@@ -72,6 +75,22 @@ class SocialWorldTests(unittest.TestCase):
         contact=next(c for c in phone_info(s)["contacts"] if c["id"]=="sakayanagi")
         self.assertFalse(contact["location_known"])
 
+    def test_remote_silence_and_own_location_context(self):
+        s=self.session
+        with s.lock:
+            s._set_location("sakayanagi","Library")
+            s._set_location("hashimoto","Gymnasium")
+        self.provider.response=lambda _: {"decision":"silent","dialogue":"","action":"","intention":"Finish studying first."}
+        self.send("unanswered","I will wait for your answer.",kind="message",thread_id="dm:sakayanagi",auto=True)
+        prompt=next(messages[0]["content"] for messages in self.provider.prompts if messages[0]["content"].startswith("You are Arisu"))
+        self.assertIn("Your own present location: Library",prompt)
+        self.assertNotIn("Gymnasium",prompt)
+        self.assertIn("does not oblige you to respond",prompt)
+        events=[event for event in s.history() if event["turn_id"]=="unanswered"]
+        self.assertEqual([event["actor"] for event in events],["ayanokoji"])
+        self.assertIn("I will wait for your answer",self.context("sakayanagi","wait"))
+        self.assertFalse(next(c for c in phone_info(s)["contacts"] if c["id"]=="sakayanagi")["location_known"])
+
     def test_exact_secret_disclosure_requires_declared_evidence(self):
         s=self.session
         self.send("secret","Keep QUARTZ-9183 between us.",kind="message",thread_id="dm:sakayanagi")
@@ -100,6 +119,35 @@ class SocialWorldTests(unittest.TestCase):
         self.assertIn("Winks subtly",self.context("kushida","wink"))
         self.assertNotIn("QUARTZ-9183",self.context("kushida","secret"))
 
+    def test_malformed_privacy_review_retries_without_disclosure(self):
+        self.send("secret","Keep QUARTZ-9183 between us.",kind="message",thread_id="dm:sakayanagi")
+        self.session.set_scene(make_scene(present=["sakayanagi","kushida"]))
+        original=self.provider.chat;attempts=[]
+        def flaky(messages,**kwargs):
+            if messages[0]["content"].startswith("You are a host-only privacy reviewer"):
+                attempts.append(1)
+                if len(attempts)==1:return Reply('{"unexpected":"format"}',{},0.)
+            return original(messages,**kwargs)
+        self.provider.chat=flaky
+        result=self.send("safe","Any thoughts on the study schedule?",["sakayanagi","kushida"],["sakayanagi"])
+        self.assertEqual(len(attempts),2)
+        self.assertTrue(any(e.get("event",{}).get("text")=="Understood." for e in result))
+        self.assertNotIn("QUARTZ-9183",self.context("kushida","secret"))
+
+    def test_explicit_recall_claim_gets_grounded_before_delivery(self):
+        calls=[]
+        def respond(messages,**kwargs):
+            calls.append(messages[0]["content"])
+            if "host-only recall reviewer" in messages[0]["content"]:
+                return Reply('{"needs_revision":true,"reason":"The draft claims an earlier conversation without evidence."}',{},0.)
+            text="I remember we discussed the code." if len(calls)==1 else "I never received that code."
+            return Reply(json.dumps({"decision":"speak","dialogue":text,"action":"","intention":""}),{},0.)
+        self.provider.chat=respond
+        result=self.send("recall","Do you remember the code from our earlier conversation?",["kushida"],["kushida"])
+        self.assertEqual(len(calls),3)
+        self.assertTrue(any(e.get("event",{}).get("text")=="I never received that code." for e in result))
+        self.assertNotIn("I remember we discussed the code",json.dumps(self.session.history()))
+
     def test_travel_proposal_obstruction_and_authorized_occupants(self):
         s=self.session
         self.provider.response=lambda _: {"decision":"speak","dialogue":"Wait, please.","action":"Steps into the doorway.","intention":"","movement_reaction":"block"}
@@ -118,6 +166,7 @@ class SocialWorldTests(unittest.TestCase):
 
     def test_autonomous_private_conversation_player_cannot_see(self):
         s=self.session
+        s._enroll_actor("katsuragi");s._set_location("katsuragi","Classroom 1-A")
         def respond(messages):
             if "INDEPENDENT OPPORTUNITY" in messages[1]["content"]:
                 return {"decision":"speak","dialogue":"Let's use code QUARTZ-9183.","action":"","intention":"Coordinate privately.","channel":"peer","goal":"Develop my strategy","next_step":"Follow up with an ally"}
@@ -131,6 +180,38 @@ class SocialWorldTests(unittest.TestCase):
         self.assertNotIn("QUARTZ-9183",json.dumps(s.state()))
         for actor in hidden[0]["audience"]:self.assertIn("QUARTZ-9183",self.context(actor,"code"))
         self.assertNotIn("QUARTZ-9183",self.context("horikita","code"))
+        self.assertIn("quiet conversation",self.context("katsuragi","encounter"))
+        self.assertNotIn("QUARTZ-9183",self.context("katsuragi","code"))
+
+    def test_autonomy_retries_missing_channel_without_inventing_audience(self):
+        attempts=[]
+        def respond(messages):
+            attempts.append(1)
+            data={"decision":"silent","dialogue":"","action":"Reviews her own notes.","intention":"Prepare a strategy."}
+            if len(attempts)==2:data["channel"]="solo"
+            return data
+        self.provider.response=respond
+        result=WorldEngine(self.session).tick(force=True)
+        self.assertEqual(result["status"],"done")
+        self.assertEqual(len(attempts),2)
+        hidden=[e for e in self.session.history(viewer=None) if e["autonomous"]]
+        self.assertEqual(len(hidden),1)
+        self.assertEqual(hidden[0]["audience"],[result["actor"]])
+
+    def test_public_campus_notice_delivers_to_actual_subscribers(self):
+        calls=[]
+        def respond(messages):
+            calls.append(1)
+            if len(calls)==1:return {"decision":"silent","dialogue":"","action":"","intention":"","channel":"wait"}
+            return {"decision":"speak","dialogue":"I propose an open challenge at lunch.","action":"","intention":"","channel":"bulletin"}
+        self.provider.response=respond
+        s=self.session;engine=WorldEngine(s)
+        self.assertEqual(engine.tick(force=True)["status"],"done")
+        self.assertEqual(engine.tick(force=True)["status"],"done")
+        notice=next(e for e in s.history() if e["kind"]=="notice")
+        self.assertEqual(notice["actor"],"ryuen")
+        self.assertEqual(set(notice["audience"]),{"ayanokoji",*s.state()["world_cast"]})
+        self.assertIn("open challenge",self.context("sakayanagi","lunch challenge"))
 
     def test_scheduled_departure_changes_audience_atomically(self):
         s=self.session
@@ -178,3 +259,29 @@ class SocialWorldTests(unittest.TestCase):
         finally:
             release.set();worker.join(4)
         self.assertEqual(out[0]["status"],"done")
+
+    def test_actor_model_override_and_genuine_relationship_revisions(self):
+        s=self.session
+        s.set_actor_model("horikita","deepseek-v4.1-flash")
+        def respond(messages):
+            if "PRIVATE RELATIONSHIP APPRAISAL" not in messages[0]["content"]:
+                return {"decision":"speak","dialogue":"I understand.","action":"","intention":""}
+            context=json.loads(messages[1]["content"])
+            offered=context["private_affect"]["relationship_review"]
+            value=24 if "betrayed" in context["trigger"] else 75
+            event,quote=offered["offered_evidence"][0]
+            return {"decision":"silent","dialogue":"","action":"","intention":"Reconsider my own trust.","relationship_review":{
+                "counterpart":offered["counterpart"],"dimensions":[{"dimension":"trust","value":value,"confidence":80,
+                "reason":"Changed expectation from the actual promise or betrayal.","evidence":[{"event_id":event,"quote":quote}]}]}}
+        self.provider.response=respond
+        self.send("trust","I promise I will keep your personal notes safe. You can trust me.",["horikita"],["horikita"])
+        profile=AffectLedger(s._owner("horikita")).relationships.profile("ayanokoji")
+        self.assertEqual(profile["trust"].value,75)
+        self.send("betrayal","I betrayed that promise and shared your notes. I'm sorry.",["horikita"],["horikita"])
+        ledger=AffectLedger(s._owner("horikita")).relationships
+        self.assertEqual(ledger.profile("ayanokoji")["trust"].value,24)
+        self.assertGreaterEqual(len(ledger.history("ayanokoji")),2)
+        self.assertFalse(AffectLedger(s._owner("kushida")).relationships.known_peers())
+        self.assertTrue(all(model=="deepseek-v4.1-flash" for model in self.provider.models))
+        s.set_actor_model("horikita",None)
+        self.assertEqual(s.actor_model("horikita"),s.model)

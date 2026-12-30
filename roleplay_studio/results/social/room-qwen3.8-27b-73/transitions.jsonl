@@ -1,0 +1,4 @@
+{"after_step": 28, "type": "explicit_scene", "scene": {"location": "Classroom 1-D", "moment": "Later the same day", "present": ["horikita", "hirata"], "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."}}
+{"after_step": 40, "type": "explicit_scene", "scene": {"location": "Classroom 1-D", "moment": "Later the same day", "present": ["horikita", "hirata", "karuizawa", "kushida"], "setup": "Kei returns; Kushida arrives for the first time in this study meeting."}}
+{"after_step": 57, "type": "restart", "scene": {"location": "Classroom 1-D", "moment": "Later · Later the same day", "present": ["hirata", "karuizawa", "kushida"], "setup": "Class D's classroom; rows of desks and a shared noticeboard."}}
+{"after_step": 61, "type": "explicit_scene", "scene": {"location": "Classroom 1-D", "moment": "Later the same day", "present": ["horikita", "hirata", "karuizawa"], "setup": "Students are gathering for ordinary school activities."}}

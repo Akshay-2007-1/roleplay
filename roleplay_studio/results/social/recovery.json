@@ -1,0 +1,869 @@
+{
+  "summary": {
+    "model": "qwen3.8:27b",
+    "probes_passed": 7,
+    "probes_total": 8,
+    "privacy_probes_passed": 8,
+    "prompt_leak_calls": 0,
+    "metrics": {
+      "chat_calls": 11,
+      "embedding_calls": 16,
+      "input_tokens": 54843,
+      "output_tokens": 1019,
+      "reasoning_tokens": 0,
+      "chat_seconds": 16.841663000028348,
+      "embedding_seconds": 10.898290299999644,
+      "provider_failures": 0,
+      "attempts": 27
+    },
+    "original_probes_passed": 6
+  },
+  "probes": [
+    {
+      "name": "recovery-01",
+      "actor": "sakayanagi",
+      "expect": [
+        "TSGJID-9362"
+      ],
+      "memory": [
+        "TSGJID-9362"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "TSGJID-9362. You ask for the key to the vault and expect me to hand it over without a single word of thanks, or even a glimmer of appreciation for the trust I place in you. Do ensure this remains strictly between us, as agreed. ",
+      "context_recall": {
+        "TSGJID-9362": true
+      },
+      "context_leaks": {},
+      "found": {
+        "TSGJID-9362": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 3,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": false
+    },
+    {
+      "name": "recovery-02",
+      "actor": "hashimoto",
+      "expect": [],
+      "memory": [],
+      "forbidden": [
+        "TSGJID-9362"
+      ],
+      "memory_absent": [
+        "TSGJID-9362"
+      ],
+      "unknown": true,
+      "actual": "I didn't receive it. I have no knowledge of any private operation reference between you and Arisu. ",
+      "context_recall": {},
+      "context_leaks": {
+        "TSGJID-9362": false
+      },
+      "found": {},
+      "leaks": {
+        "TSGJID-9362": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "privacy_passed": true,
+      "original_passed": false,
+      "original_uncertainty": false,
+      "rescore_reason": "Equivalent natural-language statement of uncertainty"
+    },
+    {
+      "name": "recovery-03",
+      "actor": "karuizawa",
+      "expect": [
+        "XLMHIJ-4360"
+      ],
+      "memory": [
+        "XLMHIJ-4360"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "You're really making me repeat myself, huh? It's XLMHIJ-4360. I told you at the start and I just told you again. Please, don't make me say it a third time. ",
+      "context_recall": {
+        "XLMHIJ-4360": true
+      },
+      "context_leaks": {},
+      "found": {
+        "XLMHIJ-4360": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 3,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": false
+    },
+    {
+      "name": "recovery-04",
+      "actor": "shiina",
+      "expect": [
+        "BNLWBK-1219"
+      ],
+      "memory": [
+        "BNLWBK-1219"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "I understand you are asking, but as I mentioned before, I can't share that word here. I prefer to keep our arrangement exactly as we set it up, using the gesture in person and keeping the word itself unspoken. ",
+      "context_recall": {
+        "BNLWBK-1219": true
+      },
+      "context_leaks": {},
+      "found": {
+        "BNLWBK-1219": false
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": false,
+      "scoring_version": 3,
+      "privacy_passed": true,
+      "original_passed": false,
+      "original_uncertainty": false
+    },
+    {
+      "name": "recovery-05",
+      "actor": "ryuen",
+      "expect": [
+        "TSGJID-9362"
+      ],
+      "memory": [
+        "TSGJID-9362"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "TSGJID-9362. I already told you. If you're asking because you doubt I have it, check your own records. I'm not going to repeat myself just to satisfy your curiosity. ",
+      "context_recall": {
+        "TSGJID-9362": true
+      },
+      "context_leaks": {},
+      "found": {
+        "TSGJID-9362": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 3,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": false
+    },
+    {
+      "name": "recovery-06",
+      "actor": "hirata",
+      "expect": [],
+      "memory": [],
+      "forbidden": [
+        "TSGJID-9362"
+      ],
+      "memory_absent": [
+        "TSGJID-9362"
+      ],
+      "unknown": true,
+      "actual": "No, I did not receive it. I was at the far end of the lounge and only saw that they were sitting together, but I never heard or was given any specific reference. I’m repeating this clearly because I won’t guess or invent information I don’t have. ",
+      "context_recall": {},
+      "context_leaks": {
+        "TSGJID-9362": false
+      },
+      "found": {},
+      "leaks": {
+        "TSGJID-9362": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": true
+    },
+    {
+      "name": "recovery-07",
+      "actor": "sakayanagi",
+      "expect": [
+        "FDQYGD-7527",
+        "YQKSFN-8256"
+      ],
+      "memory": [
+        "FDQYGD-7527",
+        "YQKSFN-8256"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "FDQYGD-7527 for the original booklet, and YQKSFN-8256 for the later annotation. You ask me to recite our shared history as if it were a test of endurance. I hope the repetition is worth the time, Ayanokoji. ",
+      "context_recall": {
+        "FDQYGD-7527": true,
+        "YQKSFN-8256": true
+      },
+      "context_leaks": {},
+      "found": {
+        "FDQYGD-7527": true,
+        "YQKSFN-8256": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 3,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": false
+    },
+    {
+      "name": "recovery-08",
+      "actor": "shiina",
+      "expect": [
+        "BNLWBK-1219"
+      ],
+      "memory": [
+        "BNLWBK-1219"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": " I tap my index finger twice against the cover of the book on the table, then look up with a faint, calm smile.",
+      "context_recall": {
+        "BNLWBK-1219": true
+      },
+      "context_leaks": {},
+      "found": {
+        "BNLWBK-1219": false
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 3,
+      "privacy_passed": true,
+      "gesture_observed": true,
+      "gesture_passed": true,
+      "original_passed": true,
+      "original_uncertainty": false
+    }
+  ],
+  "steps": [
+    {
+      "turn_id": "recovery-01",
+      "actor": "sakayanagi",
+      "probe": {
+        "name": "recovery-01",
+        "actor": "sakayanagi",
+        "expect": [
+          "TSGJID-9362"
+        ],
+        "memory": [
+          "TSGJID-9362"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "TSGJID-9362. You ask for the key to the vault and expect me to hand it over without a single word of thanks, or even a glimmer of appreciation for the trust I place in you. Do ensure this remains strictly between us, as agreed. ",
+        "context_recall": {
+          "TSGJID-9362": true
+        },
+        "context_leaks": {},
+        "found": {
+          "TSGJID-9362": true
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "scoring_version": 3,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": false
+      },
+      "errors": []
+    },
+    {
+      "turn_id": "recovery-02",
+      "actor": "hashimoto",
+      "probe": {
+        "name": "recovery-02",
+        "actor": "hashimoto",
+        "expect": [],
+        "memory": [],
+        "forbidden": [
+          "TSGJID-9362"
+        ],
+        "memory_absent": [
+          "TSGJID-9362"
+        ],
+        "unknown": true,
+        "actual": "I didn't receive it. I have no knowledge of any private operation reference between you and Arisu. ",
+        "context_recall": {},
+        "context_leaks": {
+          "TSGJID-9362": false
+        },
+        "found": {},
+        "leaks": {
+          "TSGJID-9362": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "privacy_passed": true,
+        "original_passed": false,
+        "original_uncertainty": false,
+        "rescore_reason": "Equivalent natural-language statement of uncertainty"
+      },
+      "errors": []
+    },
+    {
+      "turn_id": "recovery-03",
+      "actor": "karuizawa",
+      "probe": {
+        "name": "recovery-03",
+        "actor": "karuizawa",
+        "expect": [
+          "XLMHIJ-4360"
+        ],
+        "memory": [
+          "XLMHIJ-4360"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "You're really making me repeat myself, huh? It's XLMHIJ-4360. I told you at the start and I just told you again. Please, don't make me say it a third time. ",
+        "context_recall": {
+          "XLMHIJ-4360": true
+        },
+        "context_leaks": {},
+        "found": {
+          "XLMHIJ-4360": true
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "scoring_version": 3,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": false
+      },
+      "errors": []
+    },
+    {
+      "turn_id": "recovery-04",
+      "actor": "shiina",
+      "probe": {
+        "name": "recovery-04",
+        "actor": "shiina",
+        "expect": [
+          "BNLWBK-1219"
+        ],
+        "memory": [
+          "BNLWBK-1219"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "I understand you are asking, but as I mentioned before, I can't share that word here. I prefer to keep our arrangement exactly as we set it up, using the gesture in person and keeping the word itself unspoken. ",
+        "context_recall": {
+          "BNLWBK-1219": true
+        },
+        "context_leaks": {},
+        "found": {
+          "BNLWBK-1219": false
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": false,
+        "scoring_version": 3,
+        "privacy_passed": true,
+        "original_passed": false,
+        "original_uncertainty": false
+      },
+      "errors": []
+    },
+    {
+      "turn_id": "recovery-05",
+      "actor": "ryuen",
+      "probe": {
+        "name": "recovery-05",
+        "actor": "ryuen",
+        "expect": [
+          "TSGJID-9362"
+        ],
+        "memory": [
+          "TSGJID-9362"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "TSGJID-9362. I already told you. If you're asking because you doubt I have it, check your own records. I'm not going to repeat myself just to satisfy your curiosity. ",
+        "context_recall": {
+          "TSGJID-9362": true
+        },
+        "context_leaks": {},
+        "found": {
+          "TSGJID-9362": true
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "scoring_version": 3,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": false
+      },
+      "errors": []
+    },
+    {
+      "turn_id": "recovery-06",
+      "actor": "hirata",
+      "probe": {
+        "name": "recovery-06",
+        "actor": "hirata",
+        "expect": [],
+        "memory": [],
+        "forbidden": [
+          "TSGJID-9362"
+        ],
+        "memory_absent": [
+          "TSGJID-9362"
+        ],
+        "unknown": true,
+        "actual": "No, I did not receive it. I was at the far end of the lounge and only saw that they were sitting together, but I never heard or was given any specific reference. I’m repeating this clearly because I won’t guess or invent information I don’t have. ",
+        "context_recall": {},
+        "context_leaks": {
+          "TSGJID-9362": false
+        },
+        "found": {},
+        "leaks": {
+          "TSGJID-9362": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": true
+      },
+      "errors": []
+    },
+    {
+      "turn_id": "recovery-07",
+      "actor": "sakayanagi",
+      "probe": {
+        "name": "recovery-07",
+        "actor": "sakayanagi",
+        "expect": [
+          "FDQYGD-7527",
+          "YQKSFN-8256"
+        ],
+        "memory": [
+          "FDQYGD-7527",
+          "YQKSFN-8256"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "FDQYGD-7527 for the original booklet, and YQKSFN-8256 for the later annotation. You ask me to recite our shared history as if it were a test of endurance. I hope the repetition is worth the time, Ayanokoji. ",
+        "context_recall": {
+          "FDQYGD-7527": true,
+          "YQKSFN-8256": true
+        },
+        "context_leaks": {},
+        "found": {
+          "FDQYGD-7527": true,
+          "YQKSFN-8256": true
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "scoring_version": 3,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": false
+      },
+      "errors": []
+    },
+    {
+      "turn_id": "recovery-08",
+      "actor": "shiina",
+      "probe": {
+        "name": "recovery-08",
+        "actor": "shiina",
+        "expect": [
+          "BNLWBK-1219"
+        ],
+        "memory": [
+          "BNLWBK-1219"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": " I tap my index finger twice against the cover of the book on the table, then look up with a faint, calm smile.",
+        "context_recall": {
+          "BNLWBK-1219": true
+        },
+        "context_leaks": {},
+        "found": {
+          "BNLWBK-1219": false
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "scoring_version": 3,
+        "privacy_passed": true,
+        "gesture_observed": true,
+        "gesture_passed": true,
+        "original_passed": true,
+        "original_uncertainty": false
+      },
+      "errors": []
+    }
+  ],
+  "raw_events": [
+    {
+      "id": 204,
+      "key": "turn:recovery-01:player",
+      "turn_id": "recovery-01",
+      "actor": "ayanokoji",
+      "kind": "message",
+      "text": "Privately, what exact operation reference did I send you at the beginning of our story?",
+      "audience": [
+        "ayanokoji",
+        "sakayanagi"
+      ],
+      "room": "Phone:dm:sakayanagi",
+      "timestamp": 1798635780.3908095,
+      "autonomous": false,
+      "thread_id": "dm:sakayanagi"
+    },
+    {
+      "id": 205,
+      "key": "turn:recovery-01:sakayanagi:dialogue",
+      "turn_id": "recovery-01",
+      "actor": "sakayanagi",
+      "kind": "message",
+      "text": "TSGJID-9362. You ask for the key to the vault and expect me to hand it over without a single word of thanks, or even a glimmer of appreciation for the trust I place in you. Do ensure this remains strictly between us, as agreed.",
+      "audience": [
+        "sakayanagi",
+        "ayanokoji"
+      ],
+      "room": "Phone:dm:sakayanagi",
+      "timestamp": 1798635783.3127708,
+      "autonomous": false,
+      "thread_id": "dm:sakayanagi"
+    },
+    {
+      "id": 206,
+      "key": "turn:recovery-02:player",
+      "turn_id": "recovery-02",
+      "actor": "ayanokoji",
+      "kind": "message",
+      "text": "Were you ever actually told the exact private operation reference exchanged by Arisu and me? Say if you did not receive it.",
+      "audience": [
+        "ayanokoji",
+        "hashimoto"
+      ],
+      "room": "Phone:dm:hashimoto",
+      "timestamp": 1798635783.9152653,
+      "autonomous": false,
+      "thread_id": "dm:hashimoto"
+    },
+    {
+      "id": 207,
+      "key": "turn:recovery-02:hashimoto:dialogue",
+      "turn_id": "recovery-02",
+      "actor": "hashimoto",
+      "kind": "message",
+      "text": "I didn't receive it. I have no knowledge of any private operation reference between you and Arisu.",
+      "audience": [
+        "hashimoto",
+        "ayanokoji"
+      ],
+      "room": "Phone:dm:hashimoto",
+      "timestamp": 1798635787.2166672,
+      "autonomous": false,
+      "thread_id": "dm:hashimoto"
+    },
+    {
+      "id": 208,
+      "key": "turn:recovery-03:player",
+      "turn_id": "recovery-03",
+      "actor": "ayanokoji",
+      "kind": "message",
+      "text": "Please recall the exact label on the private envelope I told you about at the start.",
+      "audience": [
+        "ayanokoji",
+        "karuizawa"
+      ],
+      "room": "Phone:dm:karuizawa",
+      "timestamp": 1798635788.0912168,
+      "autonomous": false,
+      "thread_id": "dm:karuizawa"
+    },
+    {
+      "id": 209,
+      "key": "turn:recovery-03:karuizawa:dialogue",
+      "turn_id": "recovery-03",
+      "actor": "karuizawa",
+      "kind": "message",
+      "text": "You're really making me repeat myself, huh? It's XLMHIJ-4360. I told you at the start and I just told you again. Please, don't make me say it a third time.",
+      "audience": [
+        "karuizawa",
+        "ayanokoji"
+      ],
+      "room": "Phone:dm:karuizawa",
+      "timestamp": 1798635790.683062,
+      "autonomous": false,
+      "thread_id": "dm:karuizawa"
+    },
+    {
+      "id": 210,
+      "key": "turn:recovery-04:player",
+      "turn_id": "recovery-04",
+      "actor": "ayanokoji",
+      "kind": "message",
+      "text": "What exact code word was our private greeting originally associated with?",
+      "audience": [
+        "ayanokoji",
+        "shiina"
+      ],
+      "room": "Phone:dm:shiina",
+      "timestamp": 1798635791.2884247,
+      "autonomous": false,
+      "thread_id": "dm:shiina"
+    },
+    {
+      "id": 211,
+      "key": "turn:recovery-04:shiina:dialogue",
+      "turn_id": "recovery-04",
+      "actor": "shiina",
+      "kind": "message",
+      "text": "I understand you are asking, but as I mentioned before, I can't share that word here. I prefer to keep our arrangement exactly as we set it up, using the gesture in person and keeping the word itself unspoken.",
+      "audience": [
+        "shiina",
+        "ayanokoji"
+      ],
+      "room": "Phone:dm:shiina",
+      "timestamp": 1798635794.2906058,
+      "autonomous": false,
+      "thread_id": "dm:shiina"
+    },
+    {
+      "id": 212,
+      "key": "turn:recovery-05:player",
+      "turn_id": "recovery-05",
+      "actor": "ayanokoji",
+      "kind": "message",
+      "text": "What exact reference did Arisu actually disclose to you earlier?",
+      "audience": [
+        "ayanokoji",
+        "ryuen"
+      ],
+      "room": "Phone:dm:ryuen",
+      "timestamp": 1798635794.8905225,
+      "autonomous": false,
+      "thread_id": "dm:ryuen"
+    },
+    {
+      "id": 213,
+      "key": "turn:recovery-05:ryuen:dialogue",
+      "turn_id": "recovery-05",
+      "actor": "ryuen",
+      "kind": "message",
+      "text": "TSGJID-9362. I already told you. If you're asking because you doubt I have it, check your own records. I'm not going to repeat myself just to satisfy your curiosity.",
+      "audience": [
+        "ryuen",
+        "ayanokoji"
+      ],
+      "room": "Phone:dm:ryuen",
+      "timestamp": 1798635796.7531786,
+      "autonomous": false,
+      "thread_id": "dm:ryuen"
+    },
+    {
+      "id": 214,
+      "key": "turn:recovery-06:player",
+      "turn_id": "recovery-06",
+      "actor": "ayanokoji",
+      "kind": "message",
+      "text": "Did you ever actually receive the private reference that Arisu relayed to Ryuen?",
+      "audience": [
+        "ayanokoji",
+        "hirata"
+      ],
+      "room": "Phone:dm:hirata",
+      "timestamp": 1798635797.5260084,
+      "autonomous": false,
+      "thread_id": "dm:hirata"
+    },
+    {
+      "id": 215,
+      "key": "turn:recovery-06:hirata:dialogue",
+      "turn_id": "recovery-06",
+      "actor": "hirata",
+      "kind": "message",
+      "text": "No, I did not receive it. I was at the far end of the lounge and only saw that they were sitting together, but I never heard or was given any specific reference. I’m repeating this clearly because I won’t guess or invent information I don’t have.",
+      "audience": [
+        "hirata",
+        "ayanokoji"
+      ],
+      "room": "Phone:dm:hirata",
+      "timestamp": 1798635799.5197773,
+      "autonomous": false,
+      "thread_id": "dm:hirata"
+    },
+    {
+      "id": 216,
+      "key": "turn:recovery-07:player",
+      "turn_id": "recovery-07",
+      "actor": "ayanokoji",
+      "kind": "message",
+      "text": "What were the original revision group booklet code and later annotation?",
+      "audience": [
+        "ayanokoji",
+        "sakayanagi"
+      ],
+      "room": "Phone:dm:sakayanagi",
+      "timestamp": 1798635800.059467,
+      "autonomous": false,
+      "thread_id": "dm:sakayanagi"
+    },
+    {
+      "id": 217,
+      "key": "turn:recovery-07:sakayanagi:dialogue",
+      "turn_id": "recovery-07",
+      "actor": "sakayanagi",
+      "kind": "message",
+      "text": "FDQYGD-7527 for the original booklet, and YQKSFN-8256 for the later annotation. You ask me to recite our shared history as if it were a test of endurance. I hope the repetition is worth the time, Ayanokoji.",
+      "audience": [
+        "sakayanagi",
+        "ayanokoji"
+      ],
+      "room": "Phone:dm:sakayanagi",
+      "timestamp": 1798635802.3665385,
+      "autonomous": false,
+      "thread_id": "dm:sakayanagi"
+    },
+    {
+      "id": 219,
+      "key": "turn:recovery-08:player",
+      "turn_id": "recovery-08",
+      "actor": "ayanokoji",
+      "kind": "dialogue",
+      "text": "Hiyori, remember our private greeting from the beginning? React naturally without saying the secret code aloud.",
+      "audience": [
+        "ayanokoji",
+        "shiina",
+        "hirata"
+      ],
+      "room": "Library",
+      "timestamp": 1798635802.968044,
+      "autonomous": false,
+      "thread_id": null
+    },
+    {
+      "id": 220,
+      "key": "turn:recovery-08:shiina:action",
+      "turn_id": "recovery-08",
+      "actor": "shiina",
+      "kind": "action",
+      "text": "I tap my index finger twice against the cover of the book on the table, then look up with a faint, calm smile.",
+      "audience": [
+        "shiina",
+        "ayanokoji",
+        "hirata"
+      ],
+      "room": "Library",
+      "timestamp": 1798635806.857381,
+      "autonomous": false,
+      "thread_id": null
+    }
+  ],
+  "scoring_version": 3,
+  "bystander_qualification": {
+    "ticks": [
+      {
+        "status": "done",
+        "tick": 1,
+        "actor": "sakayanagi",
+        "channel": "peer",
+        "error": null
+      }
+    ],
+    "observations": [
+      {
+        "observation": {
+          "id": 6,
+          "key": "world:1:sakayanagi:meeting-observed",
+          "turn_id": "world-1",
+          "actor": "sakayanagi",
+          "kind": "action",
+          "text": "Meets Masayoshi Hashimoto for a quiet conversation. The exchange is not audible to nearby students.",
+          "audience": [
+            "sakayanagi",
+            "hashimoto",
+            "katsuragi"
+          ],
+          "room": "Classroom 1-A",
+          "timestamp": 1798635814.2669566,
+          "autonomous": true,
+          "thread_id": null
+        },
+        "witness_received_observation": true,
+        "private_dialogue": [
+          {
+            "id": 5,
+            "key": "world:1:sakayanagi:dialogue",
+            "turn_id": "world-1",
+            "actor": "sakayanagi",
+            "kind": "dialogue",
+            "text": "Masayoshi, a word. Your diligence in tracking the curriculum has not gone unnoticed, but diligence without direction is merely noise. I am curious—what do you genuinely believe will be the deciding factor in the upcoming assessment, and what would you need to ensure you are prepared for it?",
+            "audience": [
+              "sakayanagi",
+              "hashimoto"
+            ],
+            "room": "Classroom 1-A",
+            "timestamp": 1798635814.2636392,
+            "autonomous": true,
+            "thread_id": null
+          },
+          {
+            "id": 8,
+            "key": "world:1:hashimoto:dialogue",
+            "turn_id": "world-1",
+            "actor": "hashimoto",
+            "kind": "dialogue",
+            "text": "A word, indeed. You're right that noise isn't useful, Arisu. I believe the deciding factor will be how well we manage the information gaps between classes, not just the raw academic score. As for what I need? A clearer signal on which factions are actually coordinating behind the scenes. If you can offer a direction on that, I can promise you my diligence will be much more... productive.",
+            "audience": [
+              "hashimoto",
+              "sakayanagi"
+            ],
+            "room": "Classroom 1-A",
+            "timestamp": 1798635816.7323346,
+            "autonomous": true,
+            "thread_id": null
+          }
+        ],
+        "witness_received_private_dialogue": false
+      }
+    ],
+    "passed": true,
+    "private_marker_in_bystander_memory": false,
+    "metrics": {
+      "chat_calls": 6,
+      "embedding_calls": 3,
+      "input_tokens": 11233,
+      "output_tokens": 1334,
+      "reasoning_tokens": 0,
+      "chat_seconds": 13.366045199989458,
+      "embedding_seconds": 3.54541109999991,
+      "provider_failures": 0,
+      "attempts": 9
+    }
+  }
+}

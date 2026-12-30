@@ -222,7 +222,7 @@ function renderRoster(){
   if(!people.length)$('roster-grid').append(node('p','empty-note','No matching characters.'));
   $('selection-count').textContent=`${castSelection.size} selected`;
 }
-function openProfile(id){const person=characters.get(id);if(!person)return;inspectedCharacter=id;$('profile-name').textContent=person.name;$('profile-group').textContent=person.group;$('profile-portrait').replaceChildren(avatar(id));$('profile-background').textContent=person.background;$('profile-behavior').textContent=person.behavior;const custom=localStorage.getItem(`masm-avatar-${id}`);$('profile-source').textContent=custom?'Your local profile picture':person.avatar?'Documented anime character portrait':'No verified portrait available; a unique placeholder is used.';$('profile-dialog').showModal();}
+function openProfile(id){const person=characters.get(id);if(!person)return;inspectedCharacter=id;$('profile-name').textContent=person.name;$('profile-group').textContent=person.group;$('profile-portrait').replaceChildren(avatar(id));$('profile-background').textContent=person.background;$('profile-behavior').textContent=person.behavior;const custom=localStorage.getItem(`masm-avatar-${id}`);$('profile-source').textContent=custom?'Your local profile picture':person.avatar?'Documented anime character portrait':'No verified portrait available; a unique placeholder is used.';const row=$('profile-model-row');row.hidden=!story||person.player;const select=$('profile-model');clear(select);const defaultOption=node('option','',`Story default · ${story?.model||config.default_model}`);defaultOption.value='';select.append(defaultOption);for(const model of config.models){const option=node('option','',model);option.value=model;select.append(option);}select.value=story?.actor_models?.[id]||'';select.disabled=busy;$('profile-dialog').showModal();}
 function refreshProfile(){const dialog=$('profile-dialog');dialog.close();openProfile(inspectedCharacter);renderPresent();if($('cast-dialog').open)renderRoster();if(story)renderMessages();}
 function updateAudienceAfterScene(oldPresent){
   const current=new Set(story.scene.present);listeners=new Set([...listeners].filter(id=>current.has(id)));responders=new Set([...responders].filter(id=>current.has(id)));
@@ -401,18 +401,19 @@ async function loadBench(){
       const stopped=run.status==='stopped';
       const status=node('div','bench-status'+(stopped?' stopped':''));
       status.append(node('span','dot'),node('span','',stopped?'Stopped early':run.complete?'Completed':'Running'));
-      card.append(status,node('h3','',run.model),node('p','',`${run.run} · ${run.turns} turns`));
+      card.append(status,node('h3','',run.model),node('p','',`${run.run} · ${run.turns} ${run.kind==='campus'?'steps':'turns'}`));
       const track=node('div','progress-track');const fill=node('div','progress-fill');
-      fill.style.width=`${Math.min(100,run.turns/106*100)}%`;track.append(fill);card.append(track);
+      fill.style.width=`${Math.min(100,run.turns/(run.target_turns||106)*100)}%`;track.append(fill);card.append(track);
       const privacyChecks=run.probes.flatMap(probe=>Object.values(probe.context_leaks||{}));
       const disclosures=run.probes.flatMap(probe=>Object.values(probe.leaks||{}));
       const leakCount=privacyChecks.concat(disclosures).filter(Boolean).length;
       const mean=run.summary?.mean_turn_seconds;
-      const metrics=[['Recall probes',`${run.probes.filter(x=>x.passed).length}/${run.probes.length}`],
+      const metrics=[[run.run==='campus-persona'?'Strategy checks':'Recall probes',`${run.probes.filter(x=>x.passed).length}/${run.probes.length}`],
         ['Mean turn',typeof mean==='number'?`${mean.toFixed(2)} s`:'—'],
         ['Model calls',fmt(run.metrics.chat_calls)],['Embedding calls',fmt(run.metrics.embedding_calls)],
         ['Chat tokens',fmt((run.metrics.input_tokens||0)+(run.metrics.output_tokens||0))],
         ['Privacy leaks',privacyChecks.length?fmt(leakCount):'—']];
+      if(run.kind==='campus'&&run.summary?.receipt_audience_checks){metrics.push(['Receipt checks',fmt(run.summary.receipt_audience_checks)]);if(run.summary.retrieval_evidence_total)metrics.push(['Evidence retrieved',`${run.summary.retrieval_evidence_hits}/${run.summary.retrieval_evidence_total}`]);}
       const grid=node('div','bench-mini');
       for(const [label,value] of metrics){const cell=node('div');cell.append(node('span','',label),node('strong','',value));grid.append(cell);}
       card.append(grid);card.onclick=()=>{activeBench=id;renderBenchDetail(run);loadBench();};$('bench-cards').append(card);
@@ -446,6 +447,7 @@ document.addEventListener('keydown',event=>{
 $('workspace').addEventListener('click',event=>{if(!event.target.closest('#menu,#mobile-cast')){$('sidebar').classList.remove('open');$('cast-panel').classList.remove('open');}});
 window.addEventListener('resize',()=>{if(story)renderStage();});
 $('profile-upload').onchange=()=>{const file=$('profile-upload').files[0];if(!file||!inspectedCharacter)return;if(file.size>1000000||!['image/png','image/jpeg','image/webp'].includes(file.type)){toast('Choose a PNG, JPG or WebP under 1 MB.');return;}const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(`masm-avatar-${inspectedCharacter}`,reader.result);refreshProfile();}catch{toast('Browser storage is full.');}};reader.readAsDataURL(file);};$('profile-reset').onclick=()=>{if(inspectedCharacter){localStorage.removeItem(`masm-avatar-${inspectedCharacter}`);refreshProfile();}};
+$('profile-model').onchange=async()=>{if(!story||!inspectedCharacter||busy)return;try{const result=await api(endpoint(`/actors/${encodeURIComponent(inspectedCharacter)}/model`),request('PUT',{model:$('profile-model').value||null}));story.actor_models=story.actor_models||{};if(result.model)story.actor_models[inspectedCharacter]=result.model;else delete story.actor_models[inspectedCharacter];}catch(e){toast(e.message);}};
 const campusSetup=$('campus-setup-template').content.cloneNode(true);$('scene-form').insertBefore(campusSetup,$('field-semantic').closest('label'));
 const phoneAlert=node('div','phone-alert');phoneAlert.id='phone-alert';phoneAlert.setAttribute('role','alert');phoneAlert.hidden=true;document.querySelector('.phone-screen').append(phoneAlert);$('phone-group-name').maxLength=80;
 $('world-cast-pick').onclick=()=>openCast('world');$('field-location').onchange=()=>{if(!editing)renderWorldPicked();};

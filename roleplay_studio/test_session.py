@@ -111,6 +111,8 @@ class SessionTests(unittest.TestCase):
 
     def test_subjective_appraisal_is_durable_and_private(self):
         def appraise(messages, **kwargs):
+            if "PRIVATE RELATIONSHIP APPRAISAL" in messages[0]["content"]:
+                return Reply(json.dumps({"decision":"silent","dialogue":"","action":"","intention":"","relationship_review":None}),{},0.)
             marker="YOUR PRIVATE PERSONAL APPRAISAL OPTIONS (never spoken aloud):\n"
             context=json.JSONDecoder().raw_decode(messages[1]["content"].split(marker,1)[1])[0]
             evidence=context["evidence"][0]["memory_id"]

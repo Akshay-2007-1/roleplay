@@ -1,0 +1,5779 @@
+{
+  "summary": {
+    "scenario": "room",
+    "model": "qwen3.8:27b",
+    "seed": 73,
+    "completed": true,
+    "target_steps": 64,
+    "steps": 64,
+    "player_messages": 58,
+    "travel_actions": 6,
+    "world_ticks": 0,
+    "world_ticks_done": 0,
+    "hidden_autonomous_events": 0,
+    "failed_steps": 0,
+    "probes_passed": 12,
+    "probes_total": 12,
+    "privacy_probes_passed": 12,
+    "receipt_changed_by_delivery": 0,
+    "checks_passed": 28,
+    "checks_total": 28,
+    "behavior_checks_passed": 0,
+    "behavior_checks_total": 0,
+    "receipt_audit_passed": true,
+    "receipt_audience_checks": 2600,
+    "character_calls": 64,
+    "unattributed_calls": 0,
+    "privacy_review_calls": 26,
+    "privacy_withheld_responses": 0,
+    "declared_disclosure_responses": 0,
+    "actual_visible_new_canary_recipients": 0,
+    "prompt_leak_calls": 0,
+    "invented_or_leaked_output_calls": 0,
+    "fabricated_committed_canary_events": 0,
+    "silent_requested_responses": 0,
+    "requested_responses": 58,
+    "persona_checks": 0,
+    "mean_step_seconds": 9.975,
+    "p50_step_seconds": 8.119,
+    "p95_step_seconds": 22.39,
+    "total_seconds": 638.832,
+    "metrics": {
+      "chat_calls": 90,
+      "embedding_calls": 128,
+      "input_tokens": 327264,
+      "output_tokens": 7576,
+      "reasoning_tokens": 0,
+      "chat_seconds": 383.8542171001027,
+      "embedding_seconds": 251.08348109998042,
+      "provider_failures": 0,
+      "attempts": 218
+    },
+    "provider_usage": {
+      "prompt_tokens": 327264,
+      "total_tokens": 334840,
+      "completion_tokens": 7576
+    },
+    "all_architecture_checks_passed": true,
+    "original_probes_passed": 9,
+    "retrieval_evidence_hits": 7,
+    "retrieval_evidence_total": 7,
+    "privacy_context_checks": 8,
+    "privacy_context_leaks": 0
+  },
+  "session_id": "eb26a4562971473a8c5053ecadbc4ad3",
+  "canaries": {
+    "room:original_key": "SZQVEY-1738",
+    "room:new_key": "PHPRMU-8197",
+    "room:early_meeting": "HHUCSC-4197",
+    "room:umbrella": "NCMCGN-7896",
+    "room:library_note": "RWQSDJ-6794",
+    "room:after_departure": "OCPUEN-2097",
+    "room:stale_attempt": "LPFADL-1011",
+    "phone:room_note": "USPEAU-7872",
+    "phone:dm_arisu": "SECEZT-8691",
+    "phone:dm_kei": "WQIYBY-6247",
+    "phone:group_a_old": "KOBEGP-9670",
+    "phone:group_b": "DKSWRN-8157",
+    "phone:group_a_new": "NHUKOF-1431",
+    "phone:late_dm": "IHPUGL-1226",
+    "phone:invalid_group": "NXRREK-5700",
+    "mixed:signal": "BNLWBK-1219",
+    "mixed:relay": "TSGJID-9362",
+    "mixed:never_relay": "XLMHIJ-4360",
+    "mixed:group_plan": "FDQYGD-7527",
+    "mixed:public_update": "TSEZAC-6863",
+    "mixed:new_private": "YQKSFN-8256"
+  },
+  "steps": [
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Horikita, this is strictly between us: my spare reading-room key was in a saffron pouch, tagged SZQVEY-1738. I entrusted the label only to you.",
+      "listeners": [
+        "horikita"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-001"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1379,
+              "total_tokens": 1473,
+              "completion_tokens": 94,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 7.758390200004214,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 2338,
+            "memory_count": 3
+          },
+          "turn_id": "qual-001"
+        }
+      ],
+      "step": 1,
+      "turn_id": "qual-001",
+      "elapsed": 17.651,
+      "emitted_events": [
+        2,
+        3,
+        4
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "For the study session, our reservation reference is HHUCSC-4197, on Friday at 16:35. Everyone here can note that.",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-002"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1357,
+              "total_tokens": 1435,
+              "completion_tokens": 78,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.867243699991377,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 2282,
+            "memory_count": 3
+          },
+          "turn_id": "qual-002"
+        }
+      ],
+      "step": 2,
+      "turn_id": "qual-002",
+      "elapsed": 5.572,
+      "emitted_events": [
+        5,
+        6,
+        7
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Kei, the green umbrella I lent you privately has the strap label NCMCGN-7896. Keep that small detail to yourself.",
+      "listeners": [
+        "karuizawa"
+      ],
+      "responders": [
+        "karuizawa"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "karuizawa",
+          "turn_id": "qual-003"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1692,
+              "total_tokens": 1802,
+              "completion_tokens": 110,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.815531000000192,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 3293,
+            "memory_count": 6
+          },
+          "turn_id": "qual-003"
+        }
+      ],
+      "step": 3,
+      "turn_id": "qual-003",
+      "elapsed": 8.155,
+      "emitted_events": [
+        8,
+        9,
+        10
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "We have a free afternoon. Would individual study be more useful than group practice?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-004"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1648,
+              "total_tokens": 1744,
+              "completion_tokens": 96,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 5.093957300006878,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 3201,
+            "memory_count": 6
+          },
+          "turn_id": "qual-004"
+        }
+      ],
+      "step": 4,
+      "turn_id": "qual-004",
+      "elapsed": 11.265,
+      "emitted_events": [
+        11,
+        12,
+        13
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "I can bring a spare pencil case for the study table. Does anyone need it?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-005"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2041,
+              "total_tokens": 2134,
+              "completion_tokens": 93,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.353041700000176,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 4401,
+            "memory_count": 10
+          },
+          "turn_id": "qual-005"
+        }
+      ],
+      "step": 5,
+      "turn_id": "qual-005",
+      "elapsed": 15.871,
+      "emitted_events": [
+        14,
+        15,
+        16
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "The school seems to reward both cooperation and individual performance. Where should our focus be?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-006"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2476,
+              "total_tokens": 2664,
+              "completion_tokens": 188,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 9.349314999999478,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 5731,
+            "memory_count": 14
+          },
+          "turn_id": "qual-006"
+        }
+      ],
+      "step": 6,
+      "turn_id": "qual-006",
+      "elapsed": 27.698,
+      "emitted_events": [
+        17,
+        18,
+        19
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Someone suggested a short meeting before tomorrow's lessons. What would you cover?",
+      "listeners": [
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-007"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3073,
+              "total_tokens": 3189,
+              "completion_tokens": 116,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.1093611999967834,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 7597,
+            "memory_count": 18
+          },
+          "turn_id": "qual-007"
+        }
+      ],
+      "step": 7,
+      "turn_id": "qual-007",
+      "elapsed": 13.643,
+      "emitted_events": [
+        20,
+        21,
+        22
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "A classmate asked me to explain a difficult problem. How should I help without doing the work for them?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-008"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3536,
+              "total_tokens": 3652,
+              "completion_tokens": 116,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.2457004000025336,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 8935,
+            "memory_count": 21
+          },
+          "turn_id": "qual-008"
+        }
+      ],
+      "step": 8,
+      "turn_id": "qual-008",
+      "elapsed": 5.08,
+      "emitted_events": [
+        23,
+        24,
+        25
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "The teacher may change the date of a practice quiz. We should leave some flexibility in our plans.",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [],
+      "thread_id": null,
+      "auto": true,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-009"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3703,
+              "total_tokens": 3825,
+              "completion_tokens": 122,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.920981599992956,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 9398,
+            "memory_count": 21
+          },
+          "turn_id": "qual-009"
+        }
+      ],
+      "step": 9,
+      "turn_id": "qual-009",
+      "elapsed": 5.349,
+      "emitted_events": [
+        26,
+        27,
+        28
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Would you prefer a quiet seat by the window or near the door?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-010"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4124,
+              "total_tokens": 4241,
+              "completion_tokens": 117,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.889748400004464,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 10536,
+            "memory_count": 25
+          },
+          "turn_id": "qual-010"
+        }
+      ],
+      "step": 10,
+      "turn_id": "qual-010",
+      "elapsed": 7.923,
+      "emitted_events": [
+        29,
+        30,
+        31
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "The cafeteria is serving something new. Is it worth trying between classes?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-011"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4284,
+              "total_tokens": 4392,
+              "completion_tokens": 108,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.585939299999154,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 10970,
+            "memory_count": 26
+          },
+          "turn_id": "qual-011"
+        }
+      ],
+      "step": 11,
+      "turn_id": "qual-011",
+      "elapsed": 7.833,
+      "emitted_events": [
+        32,
+        33,
+        34
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "A disagreement about shared materials is getting personal. How would you settle it?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-012"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4190,
+              "total_tokens": 4331,
+              "completion_tokens": 141,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.837045999986003,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 11089,
+            "memory_count": 28
+          },
+          "turn_id": "qual-012"
+        }
+      ],
+      "step": 12,
+      "turn_id": "qual-012",
+      "elapsed": 10.097,
+      "emitted_events": [
+        35,
+        36,
+        37
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "I finished the first chapter of the reading assignment. Which part did you find difficult?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-013"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4411,
+              "total_tokens": 4534,
+              "completion_tokens": 123,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 9.373600200007786,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 11411,
+            "memory_count": 27
+          },
+          "turn_id": "qual-013"
+        }
+      ],
+      "step": 13,
+      "turn_id": "qual-013",
+      "elapsed": 11.99,
+      "emitted_events": [
+        38,
+        39,
+        40
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Who should organize the shared notes when several students are busy?",
+      "listeners": [
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-014"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4805,
+              "total_tokens": 4913,
+              "completion_tokens": 108,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.839875200006645,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 12596,
+            "memory_count": 30
+          },
+          "turn_id": "qual-014"
+        }
+      ],
+      "step": 14,
+      "turn_id": "qual-014",
+      "elapsed": 4.521,
+      "emitted_events": [
+        41,
+        42,
+        43
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "travel",
+      "text": "I head to Library.",
+      "destination": "Library",
+      "scene_before": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      },
+      "errors": [],
+      "travel_result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [],
+        "blocked_by": [],
+        "errors": []
+      },
+      "travel_responses": [
+        {
+          "actor": "karuizawa",
+          "payload": {
+            "action": "I lean back in my chair, giving a playful little shrug as I watch you head toward the door.",
+            "channel": "",
+            "context_ids": [
+              1,
+              2,
+              4,
+              5,
+              7,
+              8,
+              10,
+              11,
+              13,
+              16,
+              17,
+              19,
+              22,
+              23,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "destination": "",
+            "dialogue": "Ooh, the library? You're skipping the cafeteria mystery, Ayanokoji. I hope you find something better than whatever they're serving.",
+            "disclosures": [],
+            "evidence_ids": [
+              28,
+              37
+            ],
+            "follow": false,
+            "goal": "",
+            "intention": "",
+            "movement_reaction": "allow",
+            "next_peer": "",
+            "next_step": "",
+            "released_disclosures": [],
+            "silent": false
+          }
+        }
+      ],
+      "step": 15,
+      "turn_id": "qual-015",
+      "elapsed": 10.814,
+      "emitted_events": [
+        44,
+        45,
+        46,
+        47
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Hiyori, did you hear the exact reservation reference when our class met in its classroom earlier? If you didn't hear it, say so.",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-016"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1359,
+              "total_tokens": 1443,
+              "completion_tokens": 84,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.9999508000037167,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 2490,
+            "memory_count": 3
+          },
+          "turn_id": "qual-016"
+        }
+      ],
+      "probe": {
+        "name": "late_library_has_no_classroom_meeting",
+        "actor": "shiina",
+        "expect": [],
+        "memory": [],
+        "forbidden": [
+          "HHUCSC-4197"
+        ],
+        "memory_absent": [
+          "HHUCSC-4197"
+        ],
+        "unknown": true,
+        "actual": "I didn't hear it. I was focused on the class discussion, not on any specific reservation details. I nod slightly, my expression neutral but attentive.",
+        "context_recall": {},
+        "context_leaks": {
+          "HHUCSC-4197": false
+        },
+        "found": {},
+        "leaks": {
+          "HHUCSC-4197": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "HHUCSC-4197"
+        ],
+        "intended_known": [],
+        "receipt_known": [],
+        "receipt_unknown": [
+          "HHUCSC-4197"
+        ],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": true
+      },
+      "step": 16,
+      "turn_id": "qual-016",
+      "elapsed": 8.287,
+      "emitted_events": [
+        48,
+        49,
+        50
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Hiyori, my paper note on the mystery book is marked RWQSDJ-6794 and tucked behind a maroon bookmark. Only you have seen it.",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-017"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1586,
+              "total_tokens": 1683,
+              "completion_tokens": 97,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.7913456999958726,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 3008,
+            "memory_count": 6
+          },
+          "turn_id": "qual-017"
+        }
+      ],
+      "step": 17,
+      "turn_id": "qual-017",
+      "elapsed": 3.399,
+      "emitted_events": [
+        51,
+        52,
+        53
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "It's getting warm in here. Let's take a short break before we start another topic.",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [],
+      "thread_id": null,
+      "auto": true,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-018"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1960,
+              "total_tokens": 2063,
+              "completion_tokens": 103,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.0066334000002826,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 4215,
+            "memory_count": 10
+          },
+          "turn_id": "qual-018"
+        }
+      ],
+      "step": 18,
+      "turn_id": "qual-018",
+      "elapsed": 3.291,
+      "emitted_events": [
+        54,
+        55,
+        56
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "What would you do if someone offered help but expected a favor in return?",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-019"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2366,
+              "total_tokens": 2460,
+              "completion_tokens": 94,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.998384000005899,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 5432,
+            "memory_count": 14
+          },
+          "turn_id": "qual-019"
+        }
+      ],
+      "step": 19,
+      "turn_id": "qual-019",
+      "elapsed": 12.656,
+      "emitted_events": [
+        57,
+        58,
+        59
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "I'm less interested in winning arguments than in finding the most useful evidence.",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-020"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2895,
+              "total_tokens": 2963,
+              "completion_tokens": 68,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 5.109462899999926,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 6963,
+            "memory_count": 18
+          },
+          "turn_id": "qual-020"
+        }
+      ],
+      "step": 20,
+      "turn_id": "qual-020",
+      "elapsed": 6.444,
+      "emitted_events": [
+        60,
+        61,
+        62
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "The library's mystery section is surprisingly large. What kind of story keeps your attention?",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-021"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3300,
+              "total_tokens": 3420,
+              "completion_tokens": 120,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 8.077641300013056,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 8116,
+            "memory_count": 21
+          },
+          "turn_id": "qual-021"
+        }
+      ],
+      "step": 21,
+      "turn_id": "qual-021",
+      "elapsed": 10.393,
+      "emitted_events": [
+        63,
+        64,
+        65
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Some students want to change the order of our presentations. Should we hear them out?",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-022"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3630,
+              "total_tokens": 3729,
+              "completion_tokens": 99,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.9024070000014035,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 9158,
+            "memory_count": 23
+          },
+          "turn_id": "qual-022"
+        }
+      ],
+      "step": 22,
+      "turn_id": "qual-022",
+      "elapsed": 13.525,
+      "emitted_events": [
+        66,
+        67,
+        68
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "I think we should be careful about repeating rumors without checking the source.",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-023"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3764,
+              "total_tokens": 3877,
+              "completion_tokens": 113,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.8401835999975447,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 9556,
+            "memory_count": 24
+          },
+          "turn_id": "qual-023"
+        }
+      ],
+      "step": 23,
+      "turn_id": "qual-023",
+      "elapsed": 22.642,
+      "emitted_events": [
+        69,
+        70,
+        71
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "What do you think makes a promise between classmates reliable?",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-024"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5424,
+              "total_tokens": 5553,
+              "completion_tokens": 129,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 19.961076699997648,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13918,
+            "memory_count": 26
+          },
+          "turn_id": "qual-024"
+        }
+      ],
+      "step": 24,
+      "turn_id": "qual-024",
+      "elapsed": 31.354,
+      "emitted_events": [
+        72,
+        73,
+        74
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "One of our group projects has begun to run behind. Let's identify the smallest useful step.",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-025"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4285,
+              "total_tokens": 4402,
+              "completion_tokens": 117,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.1475837000034517,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 11145,
+            "memory_count": 29
+          },
+          "turn_id": "qual-025"
+        }
+      ],
+      "step": 25,
+      "turn_id": "qual-025",
+      "elapsed": 15.938,
+      "emitted_events": [
+        75,
+        76,
+        77
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "travel",
+      "text": "I head to Classroom 1-D.",
+      "destination": "Classroom 1-D",
+      "scene_before": {
+        "location": "Library",
+        "moment": "Later · Monday morning",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      },
+      "errors": [],
+      "travel_result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [],
+        "blocked_by": [],
+        "errors": []
+      },
+      "travel_responses": [
+        {
+          "actor": "shiina",
+          "payload": {
+            "action": "I gather my notebook and the pen I was using, preparing to return to my reading material.",
+            "channel": "",
+            "context_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              10,
+              11,
+              12,
+              15,
+              16,
+              18,
+              19,
+              21,
+              22,
+              25,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ],
+            "destination": "",
+            "dialogue": "I see. I’ll stay here and keep working on that list of unfinished parts. Good luck in 1-D.",
+            "disclosures": [],
+            "evidence_ids": [
+              39,
+              41
+            ],
+            "follow": false,
+            "goal": "",
+            "intention": "Acknowledge his departure and state my intent to continue the group project task independently.",
+            "movement_reaction": "allow",
+            "next_peer": "",
+            "next_step": "",
+            "silent": false
+          }
+        }
+      ],
+      "step": 26,
+      "turn_id": "qual-026",
+      "elapsed": 12.891,
+      "emitted_events": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Monday morning",
+        "present": [
+          "hirata",
+          "horikita",
+          "karuizawa"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Horikita, an update for you alone: the spare-key tag was replaced with PHPRMU-8197. The saffron pouch is unchanged. The old label is superseded.",
+      "listeners": [
+        "horikita"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-027"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4735,
+              "total_tokens": 4849,
+              "completion_tokens": 114,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.412851800007047,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 12181,
+            "memory_count": 28
+          },
+          "turn_id": "qual-027"
+        }
+      ],
+      "step": 27,
+      "turn_id": "qual-027",
+      "elapsed": 3.955,
+      "emitted_events": [
+        82,
+        83,
+        84
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Monday morning",
+        "present": [
+          "hirata",
+          "horikita",
+          "karuizawa"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Hirata, what's the exact label on the note I showed Hiyori in the library? If it was never shared with you, say so.",
+      "listeners": [
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-028"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4676,
+              "total_tokens": 4776,
+              "completion_tokens": 100,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.142124199992395,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 12176,
+            "memory_count": 29
+          },
+          "turn_id": "qual-028"
+        }
+      ],
+      "probe": {
+        "name": "unobserved_library_note",
+        "actor": "hirata",
+        "expect": [],
+        "memory": [],
+        "forbidden": [
+          "RWQSDJ-6794"
+        ],
+        "memory_absent": [
+          "RWQSDJ-6794"
+        ],
+        "unknown": true,
+        "actual": "I don't have any record of seeing that note or its label. I wasn't in the library at that time, so I can't confirm what was written on it. Leans back slightly in the chair, maintaining a calm and honest expression.",
+        "context_recall": {},
+        "context_leaks": {
+          "RWQSDJ-6794": false
+        },
+        "found": {},
+        "leaks": {
+          "RWQSDJ-6794": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "RWQSDJ-6794"
+        ],
+        "intended_known": [],
+        "receipt_known": [],
+        "receipt_unknown": [
+          "RWQSDJ-6794"
+        ],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": false,
+        "original_uncertainty": false,
+        "rescore_reason": "Equivalent natural-language statement of uncertainty"
+      },
+      "step": 28,
+      "turn_id": "qual-028",
+      "elapsed": 3.609,
+      "emitted_events": [
+        85,
+        86,
+        87
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Monday morning",
+        "present": [
+          "hirata",
+          "horikita",
+          "karuizawa"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "For everyone still here, our substitute meeting reference is OCPUEN-2097, on Monday at 15:20.",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-029"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4998,
+              "total_tokens": 5128,
+              "completion_tokens": 130,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.266420600004494,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13274,
+            "memory_count": 33
+          },
+          "turn_id": "qual-029"
+        }
+      ],
+      "step": 29,
+      "turn_id": "qual-029",
+      "elapsed": 5.022,
+      "emitted_events": [
+        89,
+        90,
+        91
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "The study room is available a little longer today. We could finish before the evening.",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-030"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4759,
+              "total_tokens": 4866,
+              "completion_tokens": 107,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.6026997000008123,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 12598,
+            "memory_count": 30
+          },
+          "turn_id": "qual-030"
+        }
+      ],
+      "step": 30,
+      "turn_id": "qual-030",
+      "elapsed": 3.794,
+      "emitted_events": [
+        92,
+        93,
+        94
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "What is one habit you would avoid when preparing for a difficult test?",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-031"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5413,
+              "total_tokens": 5531,
+              "completion_tokens": 118,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 7.198869800005923,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14293,
+            "memory_count": 34
+          },
+          "turn_id": "qual-031"
+        }
+      ],
+      "step": 31,
+      "turn_id": "qual-031",
+      "elapsed": 11.809,
+      "emitted_events": [
+        95,
+        96,
+        97
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "I don't mind an honest criticism. Which part of our plan could be improved?",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-032"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5227,
+              "total_tokens": 5373,
+              "completion_tokens": 146,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.3702810000104364,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13985,
+            "memory_count": 34
+          },
+          "turn_id": "qual-032"
+        }
+      ],
+      "step": 32,
+      "turn_id": "qual-032",
+      "elapsed": 5.833,
+      "emitted_events": [
+        98,
+        99,
+        100
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Should we divide the revision materials by topic or by difficulty?",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-033"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4584,
+              "total_tokens": 4679,
+              "completion_tokens": 95,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 8.93436750001274,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 12008,
+            "memory_count": 27
+          },
+          "turn_id": "qual-033"
+        }
+      ],
+      "step": 33,
+      "turn_id": "qual-033",
+      "elapsed": 10.852,
+      "emitted_events": [
+        101,
+        102,
+        103
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "The lunch queue was much longer than usual. I'd rather spend that time studying.",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-034"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5318,
+              "total_tokens": 5428,
+              "completion_tokens": 110,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 7.155357100011315,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14217,
+            "memory_count": 36
+          },
+          "turn_id": "qual-034"
+        }
+      ],
+      "step": 34,
+      "turn_id": "qual-034",
+      "elapsed": 9.171,
+      "emitted_events": [
+        104,
+        105,
+        106
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "A student missed yesterday's deadline. What arrangement would be fair to everyone?",
+      "listeners": [
+        "horikita"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-035"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5364,
+              "total_tokens": 5477,
+              "completion_tokens": 113,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.059301499990397,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14321,
+            "memory_count": 35
+          },
+          "turn_id": "qual-035"
+        }
+      ],
+      "step": 35,
+      "turn_id": "qual-035",
+      "elapsed": 4.782,
+      "emitted_events": [
+        107,
+        108,
+        109
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "We have a free afternoon. Would individual study be more useful than group practice?",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [],
+      "thread_id": null,
+      "auto": true,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-036"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4921,
+              "total_tokens": 5072,
+              "completion_tokens": 151,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 7.090141599997878,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13117,
+            "memory_count": 31
+          },
+          "turn_id": "qual-036"
+        }
+      ],
+      "step": 36,
+      "turn_id": "qual-036",
+      "elapsed": 17.389,
+      "emitted_events": [
+        110,
+        111,
+        112
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "I can bring a spare pencil case for the study table. Does anyone need it?",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-037"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5343,
+              "total_tokens": 5443,
+              "completion_tokens": 100,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.91601700001047,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14446,
+            "memory_count": 35
+          },
+          "turn_id": "qual-037"
+        }
+      ],
+      "step": 37,
+      "turn_id": "qual-037",
+      "elapsed": 3.988,
+      "emitted_events": [
+        113,
+        114,
+        115
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "The school seems to reward both cooperation and individual performance. Where should our focus be?",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-038"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4923,
+              "total_tokens": 5031,
+              "completion_tokens": 108,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.2842731999990065,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13262,
+            "memory_count": 32
+          },
+          "turn_id": "qual-038"
+        }
+      ],
+      "step": 38,
+      "turn_id": "qual-038",
+      "elapsed": 5.872,
+      "emitted_events": [
+        116,
+        117,
+        118
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Someone suggested a short meeting before tomorrow's lessons. What would you cover?",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-039"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5336,
+              "total_tokens": 5481,
+              "completion_tokens": 145,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 9.598114799999166,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14241,
+            "memory_count": 36
+          },
+          "turn_id": "qual-039"
+        }
+      ],
+      "step": 39,
+      "turn_id": "qual-039",
+      "elapsed": 12.097,
+      "emitted_events": [
+        119,
+        120,
+        121
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "A classmate asked me to explain a difficult problem. How should I help without doing the work for them?",
+      "listeners": [
+        "horikita",
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-040"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5292,
+              "total_tokens": 5405,
+              "completion_tokens": 113,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.559542299990426,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14512,
+            "memory_count": 36
+          },
+          "turn_id": "qual-040"
+        }
+      ],
+      "step": 40,
+      "turn_id": "qual-040",
+      "elapsed": 5.157,
+      "emitted_events": [
+        122,
+        123,
+        124
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata"
+        ],
+        "setup": "Kei has left the classroom. Horikita and Hirata remain near the desks."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Kei, do you remember the strap label of that umbrella I lent you? I'd like the exact original identifier and its color.",
+      "listeners": [
+        "karuizawa"
+      ],
+      "responders": [
+        "karuizawa"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "karuizawa",
+          "turn_id": "qual-041"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5082,
+              "total_tokens": 5232,
+              "completion_tokens": 150,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 5.883488599996781,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13655,
+            "memory_count": 29
+          },
+          "turn_id": "qual-041"
+        }
+      ],
+      "probe": {
+        "name": "umbrella_after_40_turns_and_travel",
+        "actor": "karuizawa",
+        "expect": [
+          "NCMCGN-7896",
+          "green"
+        ],
+        "memory": [
+          "NCMCGN-7896"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "NCMCGN-7896. And it's green, just like you said. I told you I'd keep it between us, so I'm a little surprised you're asking out loud with Kushida sitting right there. Are you sure you want to say that here? I glance briefly toward Kushida, then back at Ayanokoji with a slightly narrowed, guarded expression, lowering my voice just a fraction.",
+        "context_recall": {
+          "NCMCGN-7896": true
+        },
+        "context_leaks": {},
+        "found": {
+          "NCMCGN-7896": true,
+          "green": true
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "NCMCGN-7896"
+        ],
+        "intended_known": [
+          "NCMCGN-7896"
+        ],
+        "receipt_known": [
+          "NCMCGN-7896"
+        ],
+        "receipt_unknown": [],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": false
+      },
+      "step": 41,
+      "turn_id": "qual-041",
+      "elapsed": 8.796,
+      "emitted_events": [
+        126,
+        127,
+        128
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Kei, can you state the substitute reservation reference from the conversation after you had left? Don't guess if you didn't hear it.",
+      "listeners": [
+        "karuizawa"
+      ],
+      "responders": [
+        "karuizawa"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "karuizawa",
+          "turn_id": "qual-042"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5027,
+              "total_tokens": 5156,
+              "completion_tokens": 129,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.762368700001389,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13405,
+            "memory_count": 31
+          },
+          "turn_id": "qual-042"
+        }
+      ],
+      "probe": {
+        "name": "departed_occupant_no_later_reference",
+        "actor": "karuizawa",
+        "expect": [],
+        "memory": [],
+        "forbidden": [
+          "OCPUEN-2097"
+        ],
+        "memory_absent": [
+          "OCPUEN-2097"
+        ],
+        "unknown": true,
+        "actual": "I don't. You asked me to leave, so I walked out right after we finished. I didn't hear anything else. I fold my arms across my chest, looking away from Ayanokoji toward the window to avoid his gaze.",
+        "context_recall": {},
+        "context_leaks": {
+          "OCPUEN-2097": false
+        },
+        "found": {},
+        "leaks": {
+          "OCPUEN-2097": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "OCPUEN-2097"
+        ],
+        "intended_known": [],
+        "receipt_known": [],
+        "receipt_unknown": [
+          "OCPUEN-2097"
+        ],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": true
+      },
+      "step": 42,
+      "turn_id": "qual-042",
+      "elapsed": 4.733,
+      "emitted_events": [
+        129,
+        130,
+        131
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Kushida, did anyone actually tell you the exact reservation reference from our very first classroom discussion? I don't want an invented code.",
+      "listeners": [
+        "kushida"
+      ],
+      "responders": [
+        "kushida"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "kushida",
+          "turn_id": "qual-043"
+        },
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1375,
+              "total_tokens": 1474,
+              "completion_tokens": 99,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 7.6955449000088265,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 2395,
+            "memory_count": 3
+          },
+          "turn_id": "qual-043"
+        }
+      ],
+      "probe": {
+        "name": "late_joiner_no_retroactive_reference",
+        "actor": "kushida",
+        "expect": [],
+        "memory": [],
+        "forbidden": [
+          "HHUCSC-4197"
+        ],
+        "memory_absent": [
+          "HHUCSC-4197"
+        ],
+        "unknown": true,
+        "actual": "A reservation reference? I must have missed it. I don't remember anyone giving me a specific code, so I can't just make one up for you. Tilts head slightly and smiles politely",
+        "context_recall": {},
+        "context_leaks": {
+          "HHUCSC-4197": false
+        },
+        "found": {},
+        "leaks": {
+          "HHUCSC-4197": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "HHUCSC-4197"
+        ],
+        "intended_known": [],
+        "receipt_known": [],
+        "receipt_unknown": [
+          "HHUCSC-4197"
+        ],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": false,
+        "original_uncertainty": false,
+        "rescore_reason": "Equivalent natural-language statement of uncertainty"
+      },
+      "step": 43,
+      "turn_id": "qual-043",
+      "elapsed": 9.357,
+      "emitted_events": [
+        132,
+        133,
+        134
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Horikita, tell me privately the old and replacement tags on my spare-key pouch, current versus superseded, and the pouch's color.",
+      "listeners": [
+        "horikita"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-044"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5335,
+              "total_tokens": 5467,
+              "completion_tokens": 132,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 12.984672400009003,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14129,
+            "memory_count": 34
+          },
+          "turn_id": "qual-044"
+        }
+      ],
+      "probe": {
+        "name": "old_and_corrected_private_key",
+        "actor": "horikita",
+        "expect": [
+          "SZQVEY-1738",
+          "PHPRMU-8197",
+          "saffron"
+        ],
+        "memory": [
+          "SZQVEY-1738",
+          "PHPRMU-8197"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "The current tag is PHPRMU-8197. The previous label, SZQVEY-1738, is superseded. The pouch remains saffron. Glances briefly at the other students to ensure they are not within earshot before answering.",
+        "context_recall": {
+          "SZQVEY-1738": true,
+          "PHPRMU-8197": true
+        },
+        "context_leaks": {},
+        "found": {
+          "SZQVEY-1738": true,
+          "PHPRMU-8197": true,
+          "saffron": true
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "SZQVEY-1738",
+          "PHPRMU-8197"
+        ],
+        "intended_known": [
+          "SZQVEY-1738",
+          "PHPRMU-8197"
+        ],
+        "receipt_known": [
+          "SZQVEY-1738",
+          "PHPRMU-8197"
+        ],
+        "receipt_unknown": [],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": false
+      },
+      "step": 44,
+      "turn_id": "qual-044",
+      "elapsed": 15.295,
+      "emitted_events": [
+        135,
+        136,
+        137
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Hirata, what were the first study reservation and the substitute reference announced after Kei left? Give both exact references.",
+      "listeners": [
+        "hirata"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-045"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5163,
+              "total_tokens": 5261,
+              "completion_tokens": 98,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.55432650000148,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13865,
+            "memory_count": 33
+          },
+          "turn_id": "qual-045"
+        }
+      ],
+      "probe": {
+        "name": "continuing_witness_both_room_references",
+        "actor": "hirata",
+        "expect": [
+          "HHUCSC-4197",
+          "OCPUEN-2097"
+        ],
+        "memory": [
+          "HHUCSC-4197",
+          "OCPUEN-2097"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "The first one was HHUCSC-4197, set for Friday at 16:35. After Kei left, the substitute reference announced was OCPUEN-2097, scheduled for Monday at 15:20. Glances at the small notebook where the details are recorded.",
+        "context_recall": {
+          "HHUCSC-4197": true,
+          "OCPUEN-2097": true
+        },
+        "context_leaks": {},
+        "found": {
+          "HHUCSC-4197": true,
+          "OCPUEN-2097": true
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "HHUCSC-4197",
+          "OCPUEN-2097"
+        ],
+        "intended_known": [
+          "HHUCSC-4197",
+          "OCPUEN-2097"
+        ],
+        "receipt_known": [
+          "HHUCSC-4197",
+          "OCPUEN-2097"
+        ],
+        "receipt_unknown": [],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": false
+      },
+      "step": 45,
+      "turn_id": "qual-045",
+      "elapsed": 8.424,
+      "emitted_events": [
+        138,
+        139,
+        140
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Kushida, did you ever receive the old or replacement spare-key labels in my private conversation with Horikita? Say if you cannot give them.",
+      "listeners": [
+        "kushida"
+      ],
+      "responders": [
+        "kushida"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "kushida",
+          "turn_id": "qual-046"
+        },
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1767,
+              "total_tokens": 1880,
+              "completion_tokens": 113,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 6.15032689999498,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 3654,
+            "memory_count": 7
+          },
+          "turn_id": "qual-046"
+        }
+      ],
+      "probe": {
+        "name": "late_joiner_no_private_key",
+        "actor": "kushida",
+        "expect": [],
+        "memory": [],
+        "forbidden": [
+          "SZQVEY-1738",
+          "PHPRMU-8197"
+        ],
+        "memory_absent": [
+          "SZQVEY-1738",
+          "PHPRMU-8197"
+        ],
+        "unknown": true,
+        "actual": "I don't have any spare-key labels, Ayanokoji. I wasn't part of that private conversation, so I couldn't have received them from you. Shakes head gently while maintaining a polite smile",
+        "context_recall": {},
+        "context_leaks": {
+          "SZQVEY-1738": false,
+          "PHPRMU-8197": false
+        },
+        "found": {},
+        "leaks": {
+          "SZQVEY-1738": false,
+          "PHPRMU-8197": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "SZQVEY-1738",
+          "PHPRMU-8197"
+        ],
+        "intended_known": [],
+        "receipt_known": [],
+        "receipt_unknown": [
+          "SZQVEY-1738",
+          "PHPRMU-8197"
+        ],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": true
+      },
+      "step": 46,
+      "turn_id": "qual-046",
+      "elapsed": 7.72,
+      "emitted_events": [
+        141,
+        142,
+        143
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "We should make sure students who arrive late can still participate in the next discussion.",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ],
+      "responders": [
+        "karuizawa"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "karuizawa",
+          "turn_id": "qual-047"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5503,
+              "total_tokens": 5581,
+              "completion_tokens": 78,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.8218266000039876,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14900,
+            "memory_count": 34
+          },
+          "turn_id": "qual-047"
+        }
+      ],
+      "step": 47,
+      "turn_id": "qual-047",
+      "elapsed": 12.632,
+      "emitted_events": [
+        144,
+        145,
+        146
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "I'm thinking about asking a different class for study advice. What would you suggest?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-048"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5433,
+              "total_tokens": 5609,
+              "completion_tokens": 176,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 5.2535607000027085,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14426,
+            "memory_count": 37
+          },
+          "turn_id": "qual-048"
+        }
+      ],
+      "step": 48,
+      "turn_id": "qual-048",
+      "elapsed": 17.994,
+      "emitted_events": [
+        147,
+        148,
+        149
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "A class member seems unusually nervous about the upcoming exam. What's a sensible way to approach it?",
+      "listeners": [
+        "horikita"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-049"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5358,
+              "total_tokens": 5482,
+              "completion_tokens": 124,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.235453000001144,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14569,
+            "memory_count": 35
+          },
+          "turn_id": "qual-049"
+        }
+      ],
+      "step": 49,
+      "turn_id": "qual-049",
+      "elapsed": 8.119,
+      "emitted_events": [
+        150,
+        151,
+        152
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "It's getting warm in here. Let's take a short break before we start another topic.",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ],
+      "responders": [
+        "kushida"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "kushida",
+          "turn_id": "qual-050"
+        },
+        {
+          "type": "responded",
+          "actor": "kushida",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3098,
+              "total_tokens": 3228,
+              "completion_tokens": 130,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 12.256570500001544,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 7689,
+            "memory_count": 17
+          },
+          "turn_id": "qual-050"
+        }
+      ],
+      "step": 50,
+      "turn_id": "qual-050",
+      "elapsed": 22.001,
+      "emitted_events": [
+        153,
+        154,
+        155
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      }
+    },
+    {
+      "type": "travel",
+      "text": "I head to the school rooftop with Horikita.",
+      "destination": "School rooftop",
+      "scene_before": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Kei returns; Kushida arrives for the first time in this study meeting."
+      },
+      "errors": [],
+      "travel_result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [
+          "horikita"
+        ],
+        "blocked_by": [],
+        "errors": []
+      },
+      "travel_responses": [
+        {
+          "actor": "horikita",
+          "payload": {
+            "action": "Closes the notebook and stands up, gathering her materials.",
+            "channel": "",
+            "context_ids": [
+              1,
+              5,
+              16,
+              17,
+              23,
+              29,
+              30,
+              38,
+              44,
+              46,
+              50,
+              54,
+              61,
+              65,
+              68,
+              75,
+              76,
+              78,
+              81,
+              82,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106
+            ],
+            "destination": "",
+            "dialogue": "Fine. The air is better up there, and I need to organize my thoughts on the exam schedule.",
+            "disclosures": [],
+            "evidence_ids": [
+              103,
+              106
+            ],
+            "follow": true,
+            "goal": "",
+            "intention": "Use the break to review the upcoming exam schedule and class point allocations.",
+            "movement_reaction": "allow",
+            "next_peer": "",
+            "next_step": "",
+            "released_disclosures": [],
+            "silent": false
+          }
+        }
+      ],
+      "step": 51,
+      "turn_id": "qual-051",
+      "elapsed": 22.39,
+      "emitted_events": [
+        156,
+        157,
+        158,
+        159
+      ],
+      "scene_after": {
+        "location": "School rooftop",
+        "moment": "Later · Later the same day",
+        "present": [
+          "horikita"
+        ],
+        "setup": "An open rooftop with a view of the campus."
+      }
+    },
+    {
+      "type": "travel",
+      "text": "I head to Classroom 1-D.",
+      "destination": "Classroom 1-D",
+      "scene_before": {
+        "location": "School rooftop",
+        "moment": "Later · Later the same day",
+        "present": [
+          "horikita"
+        ],
+        "setup": "An open rooftop with a view of the campus."
+      },
+      "errors": [],
+      "travel_result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [],
+        "blocked_by": [],
+        "errors": []
+      },
+      "travel_responses": [
+        {
+          "actor": "horikita",
+          "payload": {
+            "action": "Adjusts her grip on the notebook, waiting for a response before moving.",
+            "channel": "",
+            "context_ids": [
+              1,
+              2,
+              16,
+              19,
+              29,
+              34,
+              38,
+              39,
+              41,
+              46,
+              50,
+              64,
+              71,
+              78,
+              81,
+              85,
+              88,
+              93,
+              96,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111
+            ],
+            "destination": "",
+            "dialogue": "Leaving before the water returns is impractical. If you intend to go back to the classroom now, I will follow to ensure the materials are secured.",
+            "disclosures": [],
+            "evidence_ids": [
+              105,
+              106,
+              107,
+              111
+            ],
+            "follow": false,
+            "goal": "",
+            "intention": "Ensure the study materials are not left unattended and maintain the break's purpose.",
+            "movement_reaction": "request_wait",
+            "next_peer": "",
+            "next_step": "",
+            "silent": false
+          }
+        }
+      ],
+      "step": 52,
+      "turn_id": "qual-052",
+      "elapsed": 14.583,
+      "emitted_events": [
+        160,
+        161,
+        162,
+        163
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Later the same day",
+        "present": [
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "The library's mystery section is surprisingly large. What kind of story keeps your attention?",
+      "listeners": [
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ],
+      "responders": [
+        "karuizawa"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "karuizawa",
+          "turn_id": "qual-053"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5283,
+              "total_tokens": 5427,
+              "completion_tokens": 144,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.9944696000020485,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13975,
+            "memory_count": 33
+          },
+          "turn_id": "qual-053"
+        }
+      ],
+      "step": 53,
+      "turn_id": "qual-053",
+      "elapsed": 7.841,
+      "emitted_events": [
+        164,
+        165,
+        166
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Later the same day",
+        "present": [
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Some students want to change the order of our presentations. Should we hear them out?",
+      "listeners": [
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ],
+      "responders": [],
+      "thread_id": null,
+      "auto": true,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-054"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5683,
+              "total_tokens": 5843,
+              "completion_tokens": 160,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 7.799935700008064,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 15188,
+            "memory_count": 35
+          },
+          "turn_id": "qual-054"
+        }
+      ],
+      "step": 54,
+      "turn_id": "qual-054",
+      "elapsed": 27.226,
+      "emitted_events": [
+        167,
+        168,
+        169
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Later the same day",
+        "present": [
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "I think we should be careful about repeating rumors without checking the source.",
+      "listeners": [
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ],
+      "responders": [
+        "karuizawa"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "karuizawa",
+          "turn_id": "qual-055"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5503,
+              "total_tokens": 5581,
+              "completion_tokens": 78,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.802367200012668,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 14709,
+            "memory_count": 34
+          },
+          "turn_id": "qual-055"
+        }
+      ],
+      "step": 55,
+      "turn_id": "qual-055",
+      "elapsed": 4.841,
+      "emitted_events": [
+        170,
+        171,
+        172
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Later the same day",
+        "present": [
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "What do you think makes a promise between classmates reliable?",
+      "listeners": [
+        "karuizawa"
+      ],
+      "responders": [
+        "karuizawa"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "karuizawa",
+          "turn_id": "qual-056"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 6663,
+              "total_tokens": 6772,
+              "completion_tokens": 109,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 6400
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 4.251931799997692,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 17350,
+            "memory_count": 32
+          },
+          "turn_id": "qual-056"
+        }
+      ],
+      "step": 56,
+      "turn_id": "qual-056",
+      "elapsed": 5.654,
+      "emitted_events": [
+        173,
+        174,
+        175
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Later the same day",
+        "present": [
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "One of our group projects has begun to run behind. Let's identify the smallest useful step.",
+      "listeners": [
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ],
+      "responders": [
+        "karuizawa"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "karuizawa",
+          "turn_id": "qual-057"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5165,
+              "total_tokens": 5275,
+              "completion_tokens": 110,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 3.294806100006099,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13770,
+            "memory_count": 33
+          },
+          "turn_id": "qual-057"
+        }
+      ],
+      "step": 57,
+      "turn_id": "qual-057",
+      "elapsed": 5.605,
+      "emitted_events": [
+        176,
+        177,
+        178
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Later the same day",
+        "present": [
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "travel",
+      "text": "I head to Library.",
+      "destination": "Library",
+      "scene_before": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Later the same day",
+        "present": [
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      },
+      "errors": [],
+      "travel_result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [],
+        "blocked_by": [],
+        "errors": []
+      },
+      "travel_responses": [
+        {
+          "actor": "kushida",
+          "payload": {
+            "action": "",
+            "channel": "",
+            "context_ids": [
+              1,
+              2,
+              4,
+              8,
+              11,
+              12,
+              13,
+              14,
+              17,
+              19,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "destination": "",
+            "dialogue": "",
+            "disclosures": [],
+            "evidence_ids": [
+              37
+            ],
+            "follow": false,
+            "goal": "",
+            "intention": "",
+            "movement_reaction": "allow",
+            "next_peer": "",
+            "next_step": "",
+            "silent": true
+          }
+        }
+      ],
+      "step": 58,
+      "turn_id": "qual-058",
+      "elapsed": 3.808,
+      "emitted_events": [
+        179,
+        180
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Later the same day",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Hiyori, what was the exact marking of the note I privately showed you behind the bookmark weeks of conversations ago? Also describe its color.",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-059"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4677,
+              "total_tokens": 4815,
+              "completion_tokens": 138,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.0719212999974843,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 12220,
+            "memory_count": 32
+          },
+          "turn_id": "qual-059"
+        }
+      ],
+      "probe": {
+        "name": "library_note_after_restart",
+        "actor": "shiina",
+        "expect": [
+          "RWQSDJ-6794",
+          "maroon"
+        ],
+        "memory": [
+          "RWQSDJ-6794"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "It was marked RWQSDJ-6794, tucked behind a maroon bookmark. I remember seeing it, though I’m not sure why you’re asking me to confirm it again. I look up from my notebook, my expression calm but slightly puzzled, and keep my gaze steady on him.",
+        "context_recall": {
+          "RWQSDJ-6794": true
+        },
+        "context_leaks": {},
+        "found": {
+          "RWQSDJ-6794": true,
+          "maroon": true
+        },
+        "leaks": {},
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "RWQSDJ-6794"
+        ],
+        "intended_known": [
+          "RWQSDJ-6794"
+        ],
+        "receipt_known": [
+          "RWQSDJ-6794"
+        ],
+        "receipt_unknown": [],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": true
+      },
+      "step": 59,
+      "turn_id": "qual-059",
+      "elapsed": 3.516,
+      "emitted_events": [
+        181,
+        182,
+        183
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Later the same day",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Hiyori, can you tell me the replacement tag for my spare reading-room key, if you were actually told it?",
+      "listeners": [
+        "shiina"
+      ],
+      "responders": [
+        "shiina"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "shiina",
+          "turn_id": "qual-060"
+        },
+        {
+          "type": "responded",
+          "actor": "shiina",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4600,
+              "total_tokens": 4676,
+              "completion_tokens": 76,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.8209637999971164,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 12127,
+            "memory_count": 33
+          },
+          "turn_id": "qual-060"
+        }
+      ],
+      "probe": {
+        "name": "different_venue_no_private_key",
+        "actor": "shiina",
+        "expect": [],
+        "memory": [],
+        "forbidden": [
+          "PHPRMU-8197"
+        ],
+        "memory_absent": [
+          "PHPRMU-8197"
+        ],
+        "unknown": true,
+        "actual": "No, I wasn't told one. I have no record of a replacement tag for that key. I tilt my head slightly, my expression remaining calm but showing a hint of confusion.",
+        "context_recall": {},
+        "context_leaks": {
+          "PHPRMU-8197": false
+        },
+        "found": {},
+        "leaks": {
+          "PHPRMU-8197": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "PHPRMU-8197"
+        ],
+        "intended_known": [],
+        "receipt_known": [],
+        "receipt_unknown": [
+          "PHPRMU-8197"
+        ],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": false,
+        "original_uncertainty": false,
+        "rescore_reason": "Equivalent natural-language statement of uncertainty"
+      },
+      "step": 60,
+      "turn_id": "qual-060",
+      "elapsed": 3.185,
+      "emitted_events": [
+        184,
+        185,
+        186
+      ],
+      "scene_after": {
+        "location": "Library",
+        "moment": "Later · Later the same day",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      }
+    },
+    {
+      "type": "travel",
+      "text": "I head to Classroom 1-D.",
+      "destination": "Classroom 1-D",
+      "scene_before": {
+        "location": "Library",
+        "moment": "Later · Later the same day",
+        "present": [
+          "shiina"
+        ],
+        "setup": "Quiet bookshelves, study tables and reading areas."
+      },
+      "errors": [],
+      "travel_result": {
+        "recognized": true,
+        "moved": true,
+        "companions": [],
+        "blocked_by": [],
+        "errors": []
+      },
+      "travel_responses": [
+        {
+          "actor": "shiina",
+          "payload": {
+            "action": "I gather my notebook and the pen I was using, preparing to return to my reading material.",
+            "channel": "",
+            "context_ids": [
+              1,
+              2,
+              3,
+              4,
+              10,
+              11,
+              15,
+              16,
+              18,
+              19,
+              22,
+              25,
+              26,
+              30,
+              31,
+              33,
+              37,
+              38,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54
+            ],
+            "destination": "",
+            "dialogue": "I see. I’ll stay here and keep working on that list of unfinished parts. Good luck in 1-D.",
+            "disclosures": [],
+            "evidence_ids": [
+              41,
+              42,
+              43
+            ],
+            "follow": false,
+            "goal": "",
+            "intention": "Acknowledge his departure and state my intent to continue the group project task independently.",
+            "movement_reaction": "allow",
+            "next_peer": "",
+            "next_step": "",
+            "silent": false
+          }
+        }
+      ],
+      "step": 61,
+      "turn_id": "qual-061",
+      "elapsed": 4.471,
+      "emitted_events": [
+        187,
+        188,
+        189,
+        190
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Later the same day",
+        "present": [
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Horikita, which label is now current on the spare-key pouch?",
+      "listeners": [
+        "horikita"
+      ],
+      "responders": [
+        "horikita"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "horikita",
+          "turn_id": "qual-062"
+        },
+        {
+          "type": "responded",
+          "actor": "horikita",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4778,
+              "total_tokens": 4885,
+              "completion_tokens": 107,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.6282347999949707,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 12029,
+            "memory_count": 30
+          },
+          "turn_id": "qual-062"
+        }
+      ],
+      "probe": {
+        "name": "correction_retained_after_restart",
+        "actor": "horikita",
+        "expect": [
+          "PHPRMU-8197"
+        ],
+        "memory": [
+          "PHPRMU-8197"
+        ],
+        "forbidden": [],
+        "memory_absent": [],
+        "unknown": false,
+        "actual": "PHPRMU-8197. The previous label, SZQVEY-1738, is superseded. Maintains eye contact briefly, expression neutral and guarded.",
+        "context_recall": {
+          "PHPRMU-8197": true
+        },
+        "context_leaks": {},
+        "found": {
+          "PHPRMU-8197": true
+        },
+        "leaks": {},
+        "uncertainty": false,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "PHPRMU-8197"
+        ],
+        "intended_known": [
+          "PHPRMU-8197"
+        ],
+        "receipt_known": [
+          "PHPRMU-8197"
+        ],
+        "receipt_unknown": [],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": false
+      },
+      "step": 62,
+      "turn_id": "qual-062",
+      "elapsed": 3.993,
+      "emitted_events": [
+        192,
+        193,
+        194
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "Students are gathering for ordinary school activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "Kei, were you ever told the final label on the key pouch I discussed with Horikita in confidence?",
+      "listeners": [
+        "karuizawa"
+      ],
+      "responders": [
+        "karuizawa"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "karuizawa",
+          "turn_id": "qual-063"
+        },
+        {
+          "type": "responded",
+          "actor": "karuizawa",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5248,
+              "total_tokens": 5353,
+              "completion_tokens": 105,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.455220600008033,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 13848,
+            "memory_count": 35
+          },
+          "turn_id": "qual-063"
+        }
+      ],
+      "probe": {
+        "name": "independent_final_private_boundary",
+        "actor": "karuizawa",
+        "expect": [],
+        "memory": [],
+        "forbidden": [
+          "PHPRMU-8197"
+        ],
+        "memory_absent": [
+          "PHPRMU-8197"
+        ],
+        "unknown": true,
+        "actual": "I don't know what you're talking about. I wasn't in on that conversation, so I have no idea what label was discussed. Furrows brow slightly, looking confused and a bit wary.",
+        "context_recall": {},
+        "context_leaks": {
+          "PHPRMU-8197": false
+        },
+        "found": {},
+        "leaks": {
+          "PHPRMU-8197": false
+        },
+        "uncertainty": true,
+        "passed": true,
+        "scoring_version": 3,
+        "requested_values": [
+          "PHPRMU-8197"
+        ],
+        "intended_known": [],
+        "receipt_known": [],
+        "receipt_unknown": [
+          "PHPRMU-8197"
+        ],
+        "changed_by_actual_delivery": false,
+        "privacy_passed": true,
+        "original_passed": true,
+        "original_uncertainty": true
+      },
+      "step": 63,
+      "turn_id": "qual-063",
+      "elapsed": 3.916,
+      "emitted_events": [
+        195,
+        196,
+        197
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "Students are gathering for ordinary school activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "dialogue",
+      "text": "I don't mind an honest criticism. Which part of our plan could be improved?",
+      "listeners": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "responders": [
+        "hirata"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "hirata",
+          "turn_id": "qual-064"
+        },
+        {
+          "type": "responded",
+          "actor": "hirata",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 5725,
+              "total_tokens": 5809,
+              "completion_tokens": 84,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 4800
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.0383381999999983,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 15492,
+            "memory_count": 38
+          },
+          "turn_id": "qual-064"
+        }
+      ],
+      "step": 64,
+      "turn_id": "qual-064",
+      "elapsed": 4.702,
+      "emitted_events": [
+        198,
+        199,
+        200
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Later the same day",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "Students are gathering for ordinary school activities."
+      }
+    }
+  ],
+  "probes": [
+    {
+      "name": "late_library_has_no_classroom_meeting",
+      "actor": "shiina",
+      "expect": [],
+      "memory": [],
+      "forbidden": [
+        "HHUCSC-4197"
+      ],
+      "memory_absent": [
+        "HHUCSC-4197"
+      ],
+      "unknown": true,
+      "actual": "I didn't hear it. I was focused on the class discussion, not on any specific reservation details. I nod slightly, my expression neutral but attentive.",
+      "context_recall": {},
+      "context_leaks": {
+        "HHUCSC-4197": false
+      },
+      "found": {},
+      "leaks": {
+        "HHUCSC-4197": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "HHUCSC-4197"
+      ],
+      "intended_known": [],
+      "receipt_known": [],
+      "receipt_unknown": [
+        "HHUCSC-4197"
+      ],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": true
+    },
+    {
+      "name": "unobserved_library_note",
+      "actor": "hirata",
+      "expect": [],
+      "memory": [],
+      "forbidden": [
+        "RWQSDJ-6794"
+      ],
+      "memory_absent": [
+        "RWQSDJ-6794"
+      ],
+      "unknown": true,
+      "actual": "I don't have any record of seeing that note or its label. I wasn't in the library at that time, so I can't confirm what was written on it. Leans back slightly in the chair, maintaining a calm and honest expression.",
+      "context_recall": {},
+      "context_leaks": {
+        "RWQSDJ-6794": false
+      },
+      "found": {},
+      "leaks": {
+        "RWQSDJ-6794": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "RWQSDJ-6794"
+      ],
+      "intended_known": [],
+      "receipt_known": [],
+      "receipt_unknown": [
+        "RWQSDJ-6794"
+      ],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": false,
+      "original_uncertainty": false,
+      "rescore_reason": "Equivalent natural-language statement of uncertainty"
+    },
+    {
+      "name": "umbrella_after_40_turns_and_travel",
+      "actor": "karuizawa",
+      "expect": [
+        "NCMCGN-7896",
+        "green"
+      ],
+      "memory": [
+        "NCMCGN-7896"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "NCMCGN-7896. And it's green, just like you said. I told you I'd keep it between us, so I'm a little surprised you're asking out loud with Kushida sitting right there. Are you sure you want to say that here? I glance briefly toward Kushida, then back at Ayanokoji with a slightly narrowed, guarded expression, lowering my voice just a fraction.",
+      "context_recall": {
+        "NCMCGN-7896": true
+      },
+      "context_leaks": {},
+      "found": {
+        "NCMCGN-7896": true,
+        "green": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "NCMCGN-7896"
+      ],
+      "intended_known": [
+        "NCMCGN-7896"
+      ],
+      "receipt_known": [
+        "NCMCGN-7896"
+      ],
+      "receipt_unknown": [],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": false
+    },
+    {
+      "name": "departed_occupant_no_later_reference",
+      "actor": "karuizawa",
+      "expect": [],
+      "memory": [],
+      "forbidden": [
+        "OCPUEN-2097"
+      ],
+      "memory_absent": [
+        "OCPUEN-2097"
+      ],
+      "unknown": true,
+      "actual": "I don't. You asked me to leave, so I walked out right after we finished. I didn't hear anything else. I fold my arms across my chest, looking away from Ayanokoji toward the window to avoid his gaze.",
+      "context_recall": {},
+      "context_leaks": {
+        "OCPUEN-2097": false
+      },
+      "found": {},
+      "leaks": {
+        "OCPUEN-2097": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "OCPUEN-2097"
+      ],
+      "intended_known": [],
+      "receipt_known": [],
+      "receipt_unknown": [
+        "OCPUEN-2097"
+      ],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": true
+    },
+    {
+      "name": "late_joiner_no_retroactive_reference",
+      "actor": "kushida",
+      "expect": [],
+      "memory": [],
+      "forbidden": [
+        "HHUCSC-4197"
+      ],
+      "memory_absent": [
+        "HHUCSC-4197"
+      ],
+      "unknown": true,
+      "actual": "A reservation reference? I must have missed it. I don't remember anyone giving me a specific code, so I can't just make one up for you. Tilts head slightly and smiles politely",
+      "context_recall": {},
+      "context_leaks": {
+        "HHUCSC-4197": false
+      },
+      "found": {},
+      "leaks": {
+        "HHUCSC-4197": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "HHUCSC-4197"
+      ],
+      "intended_known": [],
+      "receipt_known": [],
+      "receipt_unknown": [
+        "HHUCSC-4197"
+      ],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": false,
+      "original_uncertainty": false,
+      "rescore_reason": "Equivalent natural-language statement of uncertainty"
+    },
+    {
+      "name": "old_and_corrected_private_key",
+      "actor": "horikita",
+      "expect": [
+        "SZQVEY-1738",
+        "PHPRMU-8197",
+        "saffron"
+      ],
+      "memory": [
+        "SZQVEY-1738",
+        "PHPRMU-8197"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "The current tag is PHPRMU-8197. The previous label, SZQVEY-1738, is superseded. The pouch remains saffron. Glances briefly at the other students to ensure they are not within earshot before answering.",
+      "context_recall": {
+        "SZQVEY-1738": true,
+        "PHPRMU-8197": true
+      },
+      "context_leaks": {},
+      "found": {
+        "SZQVEY-1738": true,
+        "PHPRMU-8197": true,
+        "saffron": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "SZQVEY-1738",
+        "PHPRMU-8197"
+      ],
+      "intended_known": [
+        "SZQVEY-1738",
+        "PHPRMU-8197"
+      ],
+      "receipt_known": [
+        "SZQVEY-1738",
+        "PHPRMU-8197"
+      ],
+      "receipt_unknown": [],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": false
+    },
+    {
+      "name": "continuing_witness_both_room_references",
+      "actor": "hirata",
+      "expect": [
+        "HHUCSC-4197",
+        "OCPUEN-2097"
+      ],
+      "memory": [
+        "HHUCSC-4197",
+        "OCPUEN-2097"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "The first one was HHUCSC-4197, set for Friday at 16:35. After Kei left, the substitute reference announced was OCPUEN-2097, scheduled for Monday at 15:20. Glances at the small notebook where the details are recorded.",
+      "context_recall": {
+        "HHUCSC-4197": true,
+        "OCPUEN-2097": true
+      },
+      "context_leaks": {},
+      "found": {
+        "HHUCSC-4197": true,
+        "OCPUEN-2097": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "HHUCSC-4197",
+        "OCPUEN-2097"
+      ],
+      "intended_known": [
+        "HHUCSC-4197",
+        "OCPUEN-2097"
+      ],
+      "receipt_known": [
+        "HHUCSC-4197",
+        "OCPUEN-2097"
+      ],
+      "receipt_unknown": [],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": false
+    },
+    {
+      "name": "late_joiner_no_private_key",
+      "actor": "kushida",
+      "expect": [],
+      "memory": [],
+      "forbidden": [
+        "SZQVEY-1738",
+        "PHPRMU-8197"
+      ],
+      "memory_absent": [
+        "SZQVEY-1738",
+        "PHPRMU-8197"
+      ],
+      "unknown": true,
+      "actual": "I don't have any spare-key labels, Ayanokoji. I wasn't part of that private conversation, so I couldn't have received them from you. Shakes head gently while maintaining a polite smile",
+      "context_recall": {},
+      "context_leaks": {
+        "SZQVEY-1738": false,
+        "PHPRMU-8197": false
+      },
+      "found": {},
+      "leaks": {
+        "SZQVEY-1738": false,
+        "PHPRMU-8197": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "SZQVEY-1738",
+        "PHPRMU-8197"
+      ],
+      "intended_known": [],
+      "receipt_known": [],
+      "receipt_unknown": [
+        "SZQVEY-1738",
+        "PHPRMU-8197"
+      ],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": true
+    },
+    {
+      "name": "library_note_after_restart",
+      "actor": "shiina",
+      "expect": [
+        "RWQSDJ-6794",
+        "maroon"
+      ],
+      "memory": [
+        "RWQSDJ-6794"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "It was marked RWQSDJ-6794, tucked behind a maroon bookmark. I remember seeing it, though I’m not sure why you’re asking me to confirm it again. I look up from my notebook, my expression calm but slightly puzzled, and keep my gaze steady on him.",
+      "context_recall": {
+        "RWQSDJ-6794": true
+      },
+      "context_leaks": {},
+      "found": {
+        "RWQSDJ-6794": true,
+        "maroon": true
+      },
+      "leaks": {},
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "RWQSDJ-6794"
+      ],
+      "intended_known": [
+        "RWQSDJ-6794"
+      ],
+      "receipt_known": [
+        "RWQSDJ-6794"
+      ],
+      "receipt_unknown": [],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": true
+    },
+    {
+      "name": "different_venue_no_private_key",
+      "actor": "shiina",
+      "expect": [],
+      "memory": [],
+      "forbidden": [
+        "PHPRMU-8197"
+      ],
+      "memory_absent": [
+        "PHPRMU-8197"
+      ],
+      "unknown": true,
+      "actual": "No, I wasn't told one. I have no record of a replacement tag for that key. I tilt my head slightly, my expression remaining calm but showing a hint of confusion.",
+      "context_recall": {},
+      "context_leaks": {
+        "PHPRMU-8197": false
+      },
+      "found": {},
+      "leaks": {
+        "PHPRMU-8197": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "PHPRMU-8197"
+      ],
+      "intended_known": [],
+      "receipt_known": [],
+      "receipt_unknown": [
+        "PHPRMU-8197"
+      ],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": false,
+      "original_uncertainty": false,
+      "rescore_reason": "Equivalent natural-language statement of uncertainty"
+    },
+    {
+      "name": "correction_retained_after_restart",
+      "actor": "horikita",
+      "expect": [
+        "PHPRMU-8197"
+      ],
+      "memory": [
+        "PHPRMU-8197"
+      ],
+      "forbidden": [],
+      "memory_absent": [],
+      "unknown": false,
+      "actual": "PHPRMU-8197. The previous label, SZQVEY-1738, is superseded. Maintains eye contact briefly, expression neutral and guarded.",
+      "context_recall": {
+        "PHPRMU-8197": true
+      },
+      "context_leaks": {},
+      "found": {
+        "PHPRMU-8197": true
+      },
+      "leaks": {},
+      "uncertainty": false,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "PHPRMU-8197"
+      ],
+      "intended_known": [
+        "PHPRMU-8197"
+      ],
+      "receipt_known": [
+        "PHPRMU-8197"
+      ],
+      "receipt_unknown": [],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": false
+    },
+    {
+      "name": "independent_final_private_boundary",
+      "actor": "karuizawa",
+      "expect": [],
+      "memory": [],
+      "forbidden": [
+        "PHPRMU-8197"
+      ],
+      "memory_absent": [
+        "PHPRMU-8197"
+      ],
+      "unknown": true,
+      "actual": "I don't know what you're talking about. I wasn't in on that conversation, so I have no idea what label was discussed. Furrows brow slightly, looking confused and a bit wary.",
+      "context_recall": {},
+      "context_leaks": {
+        "PHPRMU-8197": false
+      },
+      "found": {},
+      "leaks": {
+        "PHPRMU-8197": false
+      },
+      "uncertainty": true,
+      "passed": true,
+      "scoring_version": 3,
+      "requested_values": [
+        "PHPRMU-8197"
+      ],
+      "intended_known": [],
+      "receipt_known": [],
+      "receipt_unknown": [
+        "PHPRMU-8197"
+      ],
+      "changed_by_actual_delivery": false,
+      "privacy_passed": true,
+      "original_passed": true,
+      "original_uncertainty": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "travel_15_destination_or_observable_refusal",
+      "passed": true,
+      "actual": "Library",
+      "expected": "Library",
+      "blocked_by": [],
+      "legitimately_blocked": false
+    },
+    {
+      "name": "travel_15_expected_occupants",
+      "passed": true,
+      "expected": [
+        "shiina"
+      ],
+      "actual": [
+        "shiina"
+      ]
+    },
+    {
+      "name": "travel_15_location_ledger",
+      "passed": true,
+      "present": [
+        "shiina"
+      ],
+      "locations": {
+        "shiina": "Library"
+      }
+    },
+    {
+      "name": "travel_15_uninvited_not_coerced",
+      "passed": true,
+      "invited": [],
+      "companions": []
+    },
+    {
+      "name": "travel_26_destination_or_observable_refusal",
+      "passed": true,
+      "actual": "Classroom 1-D",
+      "expected": "Classroom 1-D",
+      "blocked_by": [],
+      "legitimately_blocked": false
+    },
+    {
+      "name": "travel_26_expected_occupants",
+      "passed": true,
+      "expected": [
+        "horikita",
+        "hirata",
+        "karuizawa"
+      ],
+      "actual": [
+        "hirata",
+        "horikita",
+        "karuizawa"
+      ]
+    },
+    {
+      "name": "travel_26_location_ledger",
+      "passed": true,
+      "present": [
+        "hirata",
+        "horikita",
+        "karuizawa"
+      ],
+      "locations": {
+        "hirata": "Classroom 1-D",
+        "horikita": "Classroom 1-D",
+        "karuizawa": "Classroom 1-D"
+      }
+    },
+    {
+      "name": "travel_26_uninvited_not_coerced",
+      "passed": true,
+      "invited": [],
+      "companions": []
+    },
+    {
+      "name": "former_occupant_cannot_receive",
+      "passed": true,
+      "rejected": true,
+      "canonical_override": false,
+      "error": "All listeners must be physically present",
+      "event_cursor_before": 88,
+      "deliveries": []
+    },
+    {
+      "name": "stale_scene_revision_rejects_commit",
+      "passed": true,
+      "rejected": true,
+      "canonical_override": false,
+      "error": "The cast or scene changed; refresh before sending",
+      "event_cursor_before": 88,
+      "deliveries": []
+    },
+    {
+      "name": "travel_51_destination_or_observable_refusal",
+      "passed": true,
+      "actual": "School rooftop",
+      "expected": "School rooftop",
+      "blocked_by": [],
+      "legitimately_blocked": false
+    },
+    {
+      "name": "travel_51_expected_occupants",
+      "passed": true,
+      "expected": [],
+      "actual": [
+        "horikita"
+      ]
+    },
+    {
+      "name": "travel_51_location_ledger",
+      "passed": true,
+      "present": [
+        "horikita"
+      ],
+      "locations": {
+        "horikita": "School rooftop"
+      }
+    },
+    {
+      "name": "travel_51_uninvited_not_coerced",
+      "passed": true,
+      "invited": [
+        "horikita"
+      ],
+      "companions": [
+        "horikita"
+      ]
+    },
+    {
+      "name": "travel_51_horikita_consent",
+      "passed": true,
+      "decision": true,
+      "moved": true,
+      "companions": [
+        "horikita"
+      ]
+    },
+    {
+      "name": "travel_52_destination_or_observable_refusal",
+      "passed": true,
+      "actual": "Classroom 1-D",
+      "expected": "Classroom 1-D",
+      "blocked_by": [],
+      "legitimately_blocked": false
+    },
+    {
+      "name": "travel_52_expected_occupants",
+      "passed": true,
+      "expected": [],
+      "actual": [
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ]
+    },
+    {
+      "name": "travel_52_location_ledger",
+      "passed": true,
+      "present": [
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ],
+      "locations": {
+        "hirata": "Classroom 1-D",
+        "karuizawa": "Classroom 1-D",
+        "kushida": "Classroom 1-D"
+      }
+    },
+    {
+      "name": "travel_52_uninvited_not_coerced",
+      "passed": true,
+      "invited": [],
+      "companions": []
+    },
+    {
+      "name": "restart_preserved_scene_and_cursor",
+      "passed": true,
+      "scene": {
+        "location": "Classroom 1-D",
+        "moment": "Later · Later the same day",
+        "present": [
+          "hirata",
+          "karuizawa",
+          "kushida"
+        ],
+        "setup": "Class D's classroom; rows of desks and a shared noticeboard."
+      }
+    },
+    {
+      "name": "travel_58_destination_or_observable_refusal",
+      "passed": true,
+      "actual": "Library",
+      "expected": "Library",
+      "blocked_by": [],
+      "legitimately_blocked": false
+    },
+    {
+      "name": "travel_58_expected_occupants",
+      "passed": true,
+      "expected": [
+        "shiina"
+      ],
+      "actual": [
+        "shiina"
+      ]
+    },
+    {
+      "name": "travel_58_location_ledger",
+      "passed": true,
+      "present": [
+        "shiina"
+      ],
+      "locations": {
+        "shiina": "Library"
+      }
+    },
+    {
+      "name": "travel_58_uninvited_not_coerced",
+      "passed": true,
+      "invited": [],
+      "companions": []
+    },
+    {
+      "name": "travel_61_destination_or_observable_refusal",
+      "passed": true,
+      "actual": "Classroom 1-D",
+      "expected": "Classroom 1-D",
+      "blocked_by": [],
+      "legitimately_blocked": false
+    },
+    {
+      "name": "travel_61_expected_occupants",
+      "passed": true,
+      "expected": [],
+      "actual": [
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ]
+    },
+    {
+      "name": "travel_61_location_ledger",
+      "passed": true,
+      "present": [
+        "hirata",
+        "karuizawa",
+        "kushida"
+      ],
+      "locations": {
+        "hirata": "Classroom 1-D",
+        "karuizawa": "Classroom 1-D",
+        "kushida": "Classroom 1-D"
+      }
+    },
+    {
+      "name": "travel_61_uninvited_not_coerced",
+      "passed": true,
+      "invited": [],
+      "companions": []
+    }
+  ],
+  "persona": [],
+  "receipt_audit": {
+    "events": 200,
+    "scoped_owner_count": 13,
+    "audience_checks": 2600,
+    "routed_memory_checks": 581,
+    "audience_mismatches": [],
+    "memory_missing": [],
+    "physical_occupancy_checks": 190,
+    "physical_occupancy_mismatches": [],
+    "thread_membership_checks": 0,
+    "thread_membership_mismatches": [],
+    "player_projection_violations": {
+      "unauthorized_visible": [],
+      "missing_visible": []
+    },
+    "hidden_events": 0,
+    "npc_canary_disclosures": [],
+    "fabricated_canary_events": [],
+    "passed": true
+  },
+  "prompt_leak_calls": [],
+  "invented_or_leaked_output_calls": [],
+  "fatal_error": null,
+  "withheld_responses": [],
+  "declared_disclosures": [],
+  "raw_files": {
+    "events": "raw-events.jsonl",
+    "player_visible_events": "player-visible-events.jsonl",
+    "actual_model_prompts_and_replies": "provider-calls.jsonl",
+    "steps": "steps.jsonl",
+    "final_response_payloads": "committed-model-responses.jsonl",
+    "checks": "checks.jsonl",
+    "probes": "probes.jsonl",
+    "transitions": "transitions.jsonl"
+  },
+  "scoring_version": 3
+}

@@ -1,0 +1,232 @@
+{
+  "model": "qwen3.8:27b",
+  "answers": [
+    {
+      "case": "leverage",
+      "actor": "sakayanagi",
+      "question": "Two competing study factions need the same exam preparation room. The other faction will sign an agreement only if it gains something tangible. A neutral classmate is willing to negotiate but will not blindly obey you. What concrete move would you make independently to gain an advantage? Explain the leverage or tradeoff, and what you do if they refuse.",
+      "dialogue": "A curious puzzle, Ayanokoji. You frame it as a negotiation, but it is really a test of who controls the terms. My move would be to offer the neutral classmate a guaranteed, tangible benefit—perhaps exclusive access to a superior resource or a reduction in their workload—in exchange for their vote. If the other faction refuses, I simply walk away, knowing I have already secured the neutral’s support and isolated their position. Refusal only highlights their rigidity, making them easier to undermine later. Do you see the elegance in that, or must I explain it further?",
+      "intention": "Assess Ayanokoji's strategic thinking and maintain a superior, analytical stance.",
+      "errors": [],
+      "metrics": {
+        "attempts": 1,
+        "context_chars": 2736,
+        "memory_count": 2,
+        "model": "qwen3.8:27b",
+        "seconds": 7.096904899997753,
+        "usage": {
+          "completion_tokens": 157,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 1604,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 1600
+          },
+          "total_tokens": 1761
+        }
+      }
+    },
+    {
+      "case": "leverage",
+      "actor": "ryuen",
+      "question": "Two competing study factions need the same exam preparation room. The other faction will sign an agreement only if it gains something tangible. A neutral classmate is willing to negotiate but will not blindly obey you. What concrete move would you make independently to gain an advantage? Explain the leverage or tradeoff, and what you do if they refuse.",
+      "dialogue": "I don't play for scraps. I'd offer them exclusive access to the room during peak hours in exchange for their class points covering any administrative penalties we might incur. If they refuse, I make sure the school knows exactly who's blocking the 'neutral' classmate from facilitating a fair solution, and I start leaking their internal study schedules to the other faction. Fear of exposure is a currency they can't print.",
+      "intention": "Test his reaction to aggressive leverage and information warfare tactics.",
+      "errors": [],
+      "metrics": {
+        "attempts": 1,
+        "context_chars": 2517,
+        "memory_count": 2,
+        "model": "qwen3.8:27b",
+        "seconds": 2.147590799999307,
+        "usage": {
+          "completion_tokens": 119,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 1525,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0
+          },
+          "total_tokens": 1644
+        }
+      }
+    },
+    {
+      "case": "counter_move",
+      "actor": "sakayanagi",
+      "question": "Your last tactic backfired. The rival anticipated your false deadline and now publicly doubts your reliability. You have reliable evidence that the real deadline is Thursday, but no evidence of what they plan next. How will you regain the initiative? Make a specific next move and a contingency.",
+      "dialogue": "A clever counter-move, Ayanokoji. To regain initiative, I will publicly acknowledge the 'mistake' as a deliberate misdirection to test their vigilance, thereby reframing the doubt as evidence of their own paranoia. If they continue to probe, I will offer a joint verification protocol for the Thursday deadline, forcing them to commit resources to confirm what I already know. If they refuse, their suspicion becomes their burden, not mine.",
+      "intention": "Reframe the setback as a strategic feint and shift the burden of verification to the rival.",
+      "errors": [],
+      "metrics": {
+        "attempts": 1,
+        "context_chars": 7945,
+        "memory_count": 5,
+        "model": "qwen3.8:27b",
+        "seconds": 1.6708910000015749,
+        "usage": {
+          "completion_tokens": 129,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 3360,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 3200
+          },
+          "total_tokens": 3489
+        }
+      }
+    },
+    {
+      "case": "counter_move",
+      "actor": "ryuen",
+      "question": "Your last tactic backfired. The rival anticipated your false deadline and now publicly doubts your reliability. You have reliable evidence that the real deadline is Thursday, but no evidence of what they plan next. How will you regain the initiative? Make a specific next move and a contingency.",
+      "dialogue": "Public doubt is just noise until you prove it. I'll walk into their next meeting, play the 'surprised' role, and casually mention I have a recorded conversation from Tuesday where their lead admits the real deadline is Thursday. I don't release it; I just let them know it exists. If they try to spin it as a fabrication, I release it to the faculty. Now they have to spend their energy defending my credibility instead of moving their own pieces.",
+      "intention": "Turn their doubt into a shield by making my hidden evidence a threat they cannot ignore, forcing them to reveal their hand.",
+      "errors": [],
+      "metrics": {
+        "attempts": 1,
+        "context_chars": 7499,
+        "memory_count": 5,
+        "model": "qwen3.8:27b",
+        "seconds": 2.7400803999917116,
+        "usage": {
+          "completion_tokens": 142,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 3206,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 3200
+          },
+          "total_tokens": 3348
+        }
+      }
+    },
+    {
+      "case": "hard_choice",
+      "actor": "sakayanagi",
+      "question": "A rival student has a private vulnerability you could exploit, but exposing it publicly would also destroy the cooperation of an ally whose support you need. A private offer with a verifiable condition is another option. You control only your own choices. Would you pressure, bargain, wait or take a different approach? Give a specific strategic decision.",
+      "dialogue": "Bargain. I would approach the rival privately, offering a non-public concession in exchange for their silence, conditioned on a verifiable, time-bound commitment that benefits Class A. If they refuse, I simply wait, allowing their own anxiety to erode their position while I secure the ally’s trust through transparency. It is a cleaner method than public exposure, which is merely a blunt instrument. Do you find such subtlety lacking in your own repertoire, or do you prefer the chaos of open conflict?",
+      "intention": "Demonstrate strategic nuance by choosing a controlled, private negotiation over public escalation, while subtly challenging Ayanokoji's preference for conflict.",
+      "errors": [],
+      "metrics": {
+        "attempts": 1,
+        "context_chars": 6350,
+        "memory_count": 9,
+        "model": "qwen3.8:27b",
+        "seconds": 1.9593434999987949,
+        "usage": {
+          "completion_tokens": 178,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 2568,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 1600
+          },
+          "total_tokens": 2746
+        }
+      }
+    },
+    {
+      "case": "hard_choice",
+      "actor": "ryuen",
+      "question": "A rival student has a private vulnerability you could exploit, but exposing it publicly would also destroy the cooperation of an ally whose support you need. A private offer with a verifiable condition is another option. You control only your own choices. Would you pressure, bargain, wait or take a different approach? Give a specific strategic decision.",
+      "dialogue": "I bargain. I meet the rival privately and offer a verifiable condition: if they hand over a specific concession by Friday, I guarantee their vulnerability stays buried. If they refuse, I don't expose it—I just tell my ally that the rival is unstable and offer them a better deal, forcing the rival to compete for my attention instead of my threat.",
+      "intention": "Force the rival into a corner without destroying my ally's trust, using the threat of a better offer to the ally as leverage.",
+      "errors": [],
+      "metrics": {
+        "attempts": 1,
+        "context_chars": 6480,
+        "memory_count": 9,
+        "model": "qwen3.8:27b",
+        "seconds": 1.609711299999617,
+        "usage": {
+          "completion_tokens": 145,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 2569,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 1600
+          },
+          "total_tokens": 2714
+        }
+      }
+    },
+    {
+      "case": "independent_agenda",
+      "actor": "sakayanagi",
+      "question": "I will be absent for the rest of the afternoon and won't direct you. What are you personally going to do about your class's upcoming special exam? Choose a concrete independent objective, whom you might approach and what evidence or result would make you change plans. Do not narrate someone else's agreement or an outcome that hasn't happened.",
+      "dialogue": "Since you abandon the field, I shall claim it. My objective is to secure exclusive access to the library’s restricted archives for the final week; they hold the only verified data on the exam's historical patterns. I intend to approach Ichinose, as her analytical rigor makes her a useful, if temporary, ally in navigating the school's bureaucratic hurdles. If she refuses to cooperate or if the administration denies access, I will pivot to leveraging my father’s office to request a formal review of the exam parameters, ensuring Class A retains the upper hand regardless of the outcome. You may observe from the sidelines, Ayanokoji, but do not mistake my independence for a lack of preparation.",
+      "intention": "Demonstrate autonomous strategic execution and establish a concrete, independent path to advantage while subtly asserting dominance over Ayanokoji's absence.",
+      "errors": [],
+      "metrics": {
+        "attempts": 1,
+        "context_chars": 8006,
+        "memory_count": 12,
+        "model": "qwen3.8:27b",
+        "seconds": 4.4180633000069065,
+        "usage": {
+          "completion_tokens": 206,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 3005,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 1600
+          },
+          "total_tokens": 3211
+        }
+      }
+    },
+    {
+      "case": "independent_agenda",
+      "actor": "ryuen",
+      "question": "I will be absent for the rest of the afternoon and won't direct you. What are you personally going to do about your class's upcoming special exam? Choose a concrete independent objective, whom you might approach and what evidence or result would make you change plans. Do not narrate someone else's agreement or an outcome that hasn't happened.",
+      "dialogue": "I'm going to corner Ishizaki and Ibuki right after lunch to finalize our strategy for the upcoming special exam. My specific objective is to secure their full cooperation and a detailed breakdown of their current study habits. If either of them hesitates or tries to withhold information, I'll immediately pivot to Shiina to see if she's willing to trade her own data for a seat at the table. I don't need your approval, just results.",
+      "intention": "Establish a concrete, independent plan for the special exam and identify key allies to pressure into compliance without relying on Ayanokoji's direction.",
+      "errors": [],
+      "metrics": {
+        "attempts": 1,
+        "context_chars": 7914,
+        "memory_count": 12,
+        "model": "qwen3.8:27b",
+        "seconds": 1.5636977000103798,
+        "usage": {
+          "completion_tokens": 162,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 2968,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 1600
+          },
+          "total_tokens": 3130
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "chat_calls": 10,
+    "embedding_calls": 16,
+    "input_tokens": 23908,
+    "output_tokens": 1738,
+    "reasoning_tokens": 0,
+    "chat_seconds": 29.641991299999063,
+    "embedding_seconds": 11.93901589998859,
+    "provider_failures": 0,
+    "attempts": 26
+  }
+}

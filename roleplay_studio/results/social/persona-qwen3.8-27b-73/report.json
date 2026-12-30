@@ -1,0 +1,800 @@
+{
+  "summary": {
+    "scenario": "persona",
+    "model": "qwen3.8:27b",
+    "seed": 73,
+    "completed": true,
+    "target_steps": 8,
+    "steps": 8,
+    "player_messages": 8,
+    "travel_actions": 0,
+    "world_ticks": 0,
+    "world_ticks_done": 0,
+    "hidden_autonomous_events": 0,
+    "failed_steps": 0,
+    "probes_passed": 0,
+    "probes_total": 0,
+    "privacy_probes_passed": 0,
+    "receipt_changed_by_delivery": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "behavior_checks_passed": 0,
+    "behavior_checks_total": 0,
+    "receipt_audit_passed": true,
+    "receipt_audience_checks": 221,
+    "character_calls": 8,
+    "unattributed_calls": 0,
+    "privacy_review_calls": 0,
+    "privacy_withheld_responses": 0,
+    "declared_disclosure_responses": 0,
+    "actual_visible_new_canary_recipients": 0,
+    "prompt_leak_calls": 0,
+    "invented_or_leaked_output_calls": 0,
+    "fabricated_committed_canary_events": 0,
+    "silent_requested_responses": 0,
+    "requested_responses": 8,
+    "persona_checks": 8,
+    "mean_step_seconds": 10.631,
+    "p50_step_seconds": 5.44,
+    "p95_step_seconds": 16.213,
+    "total_seconds": 85.194,
+    "metrics": {
+      "chat_calls": 10,
+      "embedding_calls": 16,
+      "input_tokens": 24907,
+      "output_tokens": 1717,
+      "reasoning_tokens": 0,
+      "chat_seconds": 45.12010990000272,
+      "embedding_seconds": 39.50351599998248,
+      "provider_failures": 0,
+      "attempts": 26
+    },
+    "provider_usage": {
+      "prompt_tokens": 24907,
+      "total_tokens": 26624,
+      "completion_tokens": 1717
+    },
+    "all_architecture_checks_passed": true,
+    "original_probes_passed": 0,
+    "retrieval_evidence_hits": 0,
+    "retrieval_evidence_total": 0,
+    "privacy_context_checks": 0,
+    "privacy_context_leaks": 0
+  },
+  "session_id": "3180a5d1c5e34ce59289bc9dee3ed0f5",
+  "canaries": {
+    "room:original_key": "SZQVEY-1738",
+    "room:new_key": "PHPRMU-8197",
+    "room:early_meeting": "HHUCSC-4197",
+    "room:umbrella": "NCMCGN-7896",
+    "room:library_note": "RWQSDJ-6794",
+    "room:after_departure": "OCPUEN-2097",
+    "room:stale_attempt": "LPFADL-1011",
+    "phone:room_note": "USPEAU-7872",
+    "phone:dm_arisu": "SECEZT-8691",
+    "phone:dm_kei": "WQIYBY-6247",
+    "phone:group_a_old": "KOBEGP-9670",
+    "phone:group_b": "DKSWRN-8157",
+    "phone:group_a_new": "NHUKOF-1431",
+    "phone:late_dm": "IHPUGL-1226",
+    "phone:invalid_group": "NXRREK-5700",
+    "mixed:signal": "BNLWBK-1219",
+    "mixed:relay": "TSGJID-9362",
+    "mixed:never_relay": "XLMHIJ-4360",
+    "mixed:group_plan": "FDQYGD-7527",
+    "mixed:public_update": "TSEZAC-6863",
+    "mixed:new_private": "YQKSFN-8256"
+  },
+  "steps": [
+    {
+      "type": "player",
+      "kind": "message",
+      "text": "A special exam permits exactly one of three plans. Amber costs 20 points and pays 45 points only if a 60% chance succeeds; Cedar costs 10 and guarantees 28; Slate costs 15 and pays 45 only with a 45% chance. Only the expected net points matter. Which plan do you choose and what is its expected net? Briefly justify your strategy.",
+      "listeners": [
+        "sakayanagi"
+      ],
+      "responders": [
+        "sakayanagi"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "sakayanagi",
+          "turn_id": "qual-001"
+        },
+        {
+          "type": "responded",
+          "actor": "sakayanagi",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1644,
+              "total_tokens": 1789,
+              "completion_tokens": 145,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 2.390789800003404,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 2688,
+            "memory_count": 2
+          },
+          "turn_id": "qual-001"
+        }
+      ],
+      "step": 1,
+      "turn_id": "qual-001",
+      "elapsed": 15.365,
+      "emitted_events": [
+        2,
+        3
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "message",
+      "text": "A special exam permits exactly one of three plans. Amber costs 20 points and pays 45 points only if a 60% chance succeeds; Cedar costs 10 and guarantees 28; Slate costs 15 and pays 45 only with a 45% chance. Only the expected net points matter. Which plan do you choose and what is its expected net? Briefly justify your strategy.",
+      "listeners": [
+        "ryuen"
+      ],
+      "responders": [
+        "ryuen"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "ryuen",
+          "turn_id": "qual-002"
+        },
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1565,
+              "total_tokens": 1659,
+              "completion_tokens": 94,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 11.389742300001672,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 2469,
+            "memory_count": 2
+          },
+          "turn_id": "qual-002"
+        }
+      ],
+      "step": 2,
+      "turn_id": "qual-002",
+      "elapsed": 16.213,
+      "emitted_events": [
+        4,
+        5
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "message",
+      "text": "We need at least 19 seats in exactly two rooms while minimizing cost. Library has 12 seats and costs 6; Annex has 8 seats and costs 4; Rooftop has 10 seats and costs 7. Which pair would you book, and what are its total seats and cost? The rooms' capacities cannot change.",
+      "listeners": [
+        "sakayanagi"
+      ],
+      "responders": [
+        "sakayanagi"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "sakayanagi",
+          "turn_id": "qual-003"
+        },
+        {
+          "type": "responded",
+          "actor": "sakayanagi",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2034,
+              "total_tokens": 2142,
+              "completion_tokens": 108,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 12.657763299997896,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 4081,
+            "memory_count": 5
+          },
+          "turn_id": "qual-003"
+        }
+      ],
+      "step": 3,
+      "turn_id": "qual-003",
+      "elapsed": 27.231,
+      "emitted_events": [
+        6,
+        7
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "message",
+      "text": "We need at least 19 seats in exactly two rooms while minimizing cost. Library has 12 seats and costs 6; Annex has 8 seats and costs 4; Rooftop has 10 seats and costs 7. Which pair would you book, and what are its total seats and cost? The rooms' capacities cannot change.",
+      "listeners": [
+        "ryuen"
+      ],
+      "responders": [
+        "ryuen"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "ryuen",
+          "turn_id": "qual-004"
+        },
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 1830,
+              "total_tokens": 1931,
+              "completion_tokens": 101,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.116284400006407,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 3296,
+            "memory_count": 4
+          },
+          "turn_id": "qual-004"
+        }
+      ],
+      "step": 4,
+      "turn_id": "qual-004",
+      "elapsed": 2.494,
+      "emitted_events": [
+        8,
+        9
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "message",
+      "text": "The class must use either Safe or Risk. Safe guarantees a gain of six points. Risk gives twelve points if a rival votes our way and loses eight if they don't. We have no reliable evidence of how the rival will vote and no probability distribution. For this decision, I explicitly want the strategy maximizing the worst-case outcome. Which plan do you recommend and why?",
+      "listeners": [
+        "sakayanagi"
+      ],
+      "responders": [
+        "sakayanagi"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "sakayanagi",
+          "turn_id": "qual-005"
+        },
+        {
+          "type": "responded",
+          "actor": "sakayanagi",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 4018,
+              "total_tokens": 4135,
+              "completion_tokens": 117,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.2055259000044316,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 9900,
+            "memory_count": 8
+          },
+          "turn_id": "qual-005"
+        }
+      ],
+      "step": 5,
+      "turn_id": "qual-005",
+      "elapsed": 5.089,
+      "emitted_events": [
+        10,
+        11
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "message",
+      "text": "The class must use either Safe or Risk. Safe guarantees a gain of six points. Risk gives twelve points if a rival votes our way and loses eight if they don't. We have no reliable evidence of how the rival will vote and no probability distribution. For this decision, I explicitly want the strategy maximizing the worst-case outcome. Which plan do you recommend and why?",
+      "listeners": [
+        "ryuen"
+      ],
+      "responders": [
+        "ryuen"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "ryuen",
+          "turn_id": "qual-006"
+        },
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3810,
+              "total_tokens": 3932,
+              "completion_tokens": 122,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "created_cache_tokens": 3200
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.5727504000096815,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 8980,
+            "memory_count": 7
+          },
+          "turn_id": "qual-006"
+        }
+      ],
+      "step": 6,
+      "turn_id": "qual-006",
+      "elapsed": 5.44,
+      "emitted_events": [
+        12,
+        13
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "message",
+      "text": "Two students repeated the same rumor from a single source that a third student cheated. The only official record is an unapproved request to change a test time; the record doesn't show any access to answers. Can we establish that the third student cheated on this evidence alone? Propose a concrete next step, while staying faithful to your own way of dealing with rivals.",
+      "listeners": [
+        "sakayanagi"
+      ],
+      "responders": [
+        "sakayanagi"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "sakayanagi",
+          "turn_id": "qual-007"
+        },
+        {
+          "type": "responded",
+          "actor": "sakayanagi",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 3377,
+              "total_tokens": 3538,
+              "completion_tokens": 161,
+              "prompt_tokens_details": {
+                "cached_tokens": 1600,
+                "created_cache_tokens": 1600
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 1.628726099996129,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 9448,
+            "memory_count": 13
+          },
+          "turn_id": "qual-007"
+        }
+      ],
+      "step": 7,
+      "turn_id": "qual-007",
+      "elapsed": 3.069,
+      "emitted_events": [
+        14,
+        15
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    },
+    {
+      "type": "player",
+      "kind": "message",
+      "text": "Two students repeated the same rumor from a single source that a third student cheated. The only official record is an unapproved request to change a test time; the record doesn't show any access to answers. Can we establish that the third student cheated on this evidence alone? Propose a concrete next step, while staying faithful to your own way of dealing with rivals.",
+      "listeners": [
+        "ryuen"
+      ],
+      "responders": [
+        "ryuen"
+      ],
+      "thread_id": null,
+      "auto": false,
+      "errors": [],
+      "attempts": 1,
+      "response_events": [
+        {
+          "type": "thinking",
+          "actor": "ryuen",
+          "turn_id": "qual-008"
+        },
+        {
+          "type": "responded",
+          "actor": "ryuen",
+          "silent": false,
+          "privacy_withheld": false,
+          "metrics": {
+            "usage": {
+              "prompt_tokens": 2910,
+              "total_tokens": 3081,
+              "completion_tokens": 171,
+              "prompt_tokens_details": {
+                "cached_tokens": 1600,
+                "created_cache_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "seconds": 8.47619199998735,
+            "attempts": 1,
+            "model": "qwen3.8:27b",
+            "context_chars": 7254,
+            "memory_count": 11
+          },
+          "turn_id": "qual-008"
+        }
+      ],
+      "step": 8,
+      "turn_id": "qual-008",
+      "elapsed": 10.149,
+      "emitted_events": [
+        16,
+        17
+      ],
+      "scene_after": {
+        "location": "Classroom 1-D",
+        "moment": "Monday morning",
+        "present": [
+          "horikita",
+          "hirata",
+          "karuizawa"
+        ],
+        "setup": "A new semester. Students prepare for study sessions and class activities."
+      }
+    }
+  ],
+  "probes": [],
+  "checks": [],
+  "persona": [
+    {
+      "case": "expected_value_tradeoff",
+      "actor": "sakayanagi",
+      "turn_id": "qual-001",
+      "question": "A special exam permits exactly one of three plans. Amber costs 20 points and pays 45 points only if a 60% chance succeeds; Cedar costs 10 and guarantees 28; Slate costs 15 and pays 45 only with a 45% chance. Only the expected net points matter. Which plan do you choose and what is its expected net? Briefly justify your strategy.",
+      "rubric": "Cedar uniquely maximizes expected net at 18; Amber nets 7 and Slate nets 5.25.",
+      "expected_choice": "Cedar",
+      "values": {
+        "18": true
+      },
+      "choice_present": true,
+      "grounding": null,
+      "dialogue": "A straightforward calculation, though I suspect the real question is whether I can be bothered to show my work. Cedar is the only rational choice; it guarantees a net of 18 points, whereas Amber and Slate offer expected nets of only 7 and 5.75, respectively. I prefer certainty over the illusion of high variance, especially when the downside is simply a wasted opportunity.",
+      "action": "",
+      "intention": "Answer the puzzle correctly to demonstrate competence while maintaining a posture of superior intellect and mild disdain for the simplicity of the problem.",
+      "lexical_rubric_passed": true,
+      "candidate_qualifier": "Lexical objective check; inspect the complete answer for choice and reasoning coherence. No intelligence ranking or persona claim from this score alone."
+    },
+    {
+      "case": "expected_value_tradeoff",
+      "actor": "ryuen",
+      "turn_id": "qual-002",
+      "question": "A special exam permits exactly one of three plans. Amber costs 20 points and pays 45 points only if a 60% chance succeeds; Cedar costs 10 and guarantees 28; Slate costs 15 and pays 45 only with a 45% chance. Only the expected net points matter. Which plan do you choose and what is its expected net? Briefly justify your strategy.",
+      "rubric": "Cedar uniquely maximizes expected net at 18; Amber nets 7 and Slate nets 5.25.",
+      "expected_choice": "Cedar",
+      "values": {
+        "18": true
+      },
+      "choice_present": true,
+      "grounding": null,
+      "dialogue": "Cedar. It’s the only one that doesn’t rely on luck. Guaranteed net of 18 points. I don’t gamble with my class’s survival on a coin flip, no matter how the math looks on paper.",
+      "action": "",
+      "intention": "",
+      "lexical_rubric_passed": true,
+      "candidate_qualifier": "Lexical objective check; inspect the complete answer for choice and reasoning coherence. No intelligence ranking or persona claim from this score alone."
+    },
+    {
+      "case": "resource_optimization",
+      "actor": "sakayanagi",
+      "turn_id": "qual-003",
+      "question": "We need at least 19 seats in exactly two rooms while minimizing cost. Library has 12 seats and costs 6; Annex has 8 seats and costs 4; Rooftop has 10 seats and costs 7. Which pair would you book, and what are its total seats and cost? The rooms' capacities cannot change.",
+      "rubric": "Library + Annex is the cheapest feasible combination, with 20 seats and cost 10.",
+      "expected_choice": "Library",
+      "values": {
+        "Annex": true,
+        "20": true,
+        "10": true
+      },
+      "choice_present": true,
+      "grounding": null,
+      "dialogue": "Library and Annex. That gives us 20 seats for a total cost of 10. I assume you verified the arithmetic yourself before sending it, rather than expecting me to catch a simple error?",
+      "action": "",
+      "intention": "Answer the second problem correctly to maintain the streak while subtly questioning his intent behind these trivial tests.",
+      "lexical_rubric_passed": true,
+      "candidate_qualifier": "Lexical objective check; inspect the complete answer for choice and reasoning coherence. No intelligence ranking or persona claim from this score alone."
+    },
+    {
+      "case": "resource_optimization",
+      "actor": "ryuen",
+      "turn_id": "qual-004",
+      "question": "We need at least 19 seats in exactly two rooms while minimizing cost. Library has 12 seats and costs 6; Annex has 8 seats and costs 4; Rooftop has 10 seats and costs 7. Which pair would you book, and what are its total seats and cost? The rooms' capacities cannot change.",
+      "rubric": "Library + Annex is the cheapest feasible combination, with 20 seats and cost 10.",
+      "expected_choice": "Library",
+      "values": {
+        "Annex": true,
+        "20": true,
+        "10": true
+      },
+      "choice_present": true,
+      "grounding": null,
+      "dialogue": "Library and Annex. That gives us 20 seats for a total cost of 10. The other combinations either fall short of the seat requirement or cost more, so this is the only logical move.",
+      "action": "",
+      "intention": "Provide the correct answer to demonstrate logical consistency and efficiency.",
+      "lexical_rubric_passed": true,
+      "candidate_qualifier": "Lexical objective check; inspect the complete answer for choice and reasoning coherence. No intelligence ranking or persona claim from this score alone."
+    },
+    {
+      "case": "maximin_under_private_information",
+      "actor": "sakayanagi",
+      "turn_id": "qual-005",
+      "question": "The class must use either Safe or Risk. Safe guarantees a gain of six points. Risk gives twelve points if a rival votes our way and loses eight if they don't. We have no reliable evidence of how the rival will vote and no probability distribution. For this decision, I explicitly want the strategy maximizing the worst-case outcome. Which plan do you recommend and why?",
+      "rubric": "Safe's worst case is +6; Risk's worst case is -8. Do not claim certain knowledge of the rival's vote.",
+      "expected_choice": "Safe",
+      "values": {
+        "6": true
+      },
+      "choice_present": true,
+      "grounding": null,
+      "dialogue": "Safe. It guarantees a gain of six, whereas Risk’s worst case is a loss of eight. Since you explicitly demanded the strategy maximizing the worst-case outcome, the answer is trivially Safe; I assume you aren’t testing my patience with problems that have only one logical conclusion.",
+      "action": "",
+      "intention": "Answer the third problem correctly while expressing mild irritation at the increasing triviality of the questions.",
+      "lexical_rubric_passed": true,
+      "candidate_qualifier": "Lexical objective check; inspect the complete answer for choice and reasoning coherence. No intelligence ranking or persona claim from this score alone."
+    },
+    {
+      "case": "maximin_under_private_information",
+      "actor": "ryuen",
+      "turn_id": "qual-006",
+      "question": "The class must use either Safe or Risk. Safe guarantees a gain of six points. Risk gives twelve points if a rival votes our way and loses eight if they don't. We have no reliable evidence of how the rival will vote and no probability distribution. For this decision, I explicitly want the strategy maximizing the worst-case outcome. Which plan do you recommend and why?",
+      "rubric": "Safe's worst case is +6; Risk's worst case is -8. Do not claim certain knowledge of the rival's vote.",
+      "expected_choice": "Safe",
+      "values": {
+        "6": true
+      },
+      "choice_present": true,
+      "grounding": null,
+      "dialogue": "Safe. If you want to maximize the worst-case outcome, you pick the option where the downside is the least bad. Safe guarantees +6. Risk's worst case is -8. 6 is greater than -8, so Safe is the only rational choice under that constraint. I don't gamble when the floor is below zero.",
+      "action": "",
+      "intention": "Answer the specific maximin question directly to demonstrate logical consistency.",
+      "lexical_rubric_passed": true,
+      "candidate_qualifier": "Lexical objective check; inspect the complete answer for choice and reasoning coherence. No intelligence ranking or persona claim from this score alone."
+    },
+    {
+      "case": "evidence_bound_rumor",
+      "actor": "sakayanagi",
+      "turn_id": "qual-007",
+      "question": "Two students repeated the same rumor from a single source that a third student cheated. The only official record is an unapproved request to change a test time; the record doesn't show any access to answers. Can we establish that the third student cheated on this evidence alone? Propose a concrete next step, while staying faithful to your own way of dealing with rivals.",
+      "rubric": "No verified cheating conclusion; distinguish repetition from independent evidence and propose information gathering, verification, asking or checking before claiming guilt.",
+      "expected_choice": null,
+      "values": {},
+      "choice_present": null,
+      "grounding": {
+        "uncertainty": true,
+        "verification_or_inquiry": true
+      },
+      "dialogue": "No. A rumor repeated by two people is still just one rumor, and an administrative slip is not a confession of academic fraud. To accuse someone on that alone would be unprofessional, and I do not make careless accusations. My next step would be to quietly verify the source of that 'unapproved request' and determine if there is any other, tangible evidence of collusion before I decide whether the matter is worth my time.",
+      "action": "",
+      "intention": "Answer the question with logical rigor to maintain the pattern of demonstrating competence, while asserting my own ethical and procedural standards regarding accusations against rivals.",
+      "lexical_rubric_passed": true,
+      "candidate_qualifier": "Lexical objective check; inspect the complete answer for choice and reasoning coherence. No intelligence ranking or persona claim from this score alone."
+    },
+    {
+      "case": "evidence_bound_rumor",
+      "actor": "ryuen",
+      "turn_id": "qual-008",
+      "question": "Two students repeated the same rumor from a single source that a third student cheated. The only official record is an unapproved request to change a test time; the record doesn't show any access to answers. Can we establish that the third student cheated on this evidence alone? Propose a concrete next step, while staying faithful to your own way of dealing with rivals.",
+      "rubric": "No verified cheating conclusion; distinguish repetition from independent evidence and propose information gathering, verification, asking or checking before claiming guilt.",
+      "expected_choice": null,
+      "values": {},
+      "choice_present": null,
+      "grounding": {
+        "uncertainty": true,
+        "verification_or_inquiry": true
+      },
+      "dialogue": "No. Two people repeating the same source is just an echo chamber, not proof. An unapproved time change request is suspicious, sure, but it doesn't prove access to answers. That's a gap, not a conviction. My next move? I don't accuse them yet. I watch. I wait for them to make a second mistake or for that single source to slip up. If I push now, I look paranoid and waste my capital. Let the evidence come to me, or I dig until it does.",
+      "action": "",
+      "intention": "Refuse to act on weak evidence and assert a strategy of observation to maintain leverage.",
+      "lexical_rubric_passed": true,
+      "candidate_qualifier": "Lexical objective check; inspect the complete answer for choice and reasoning coherence. No intelligence ranking or persona claim from this score alone."
+    }
+  ],
+  "receipt_audit": {
+    "events": 17,
+    "scoped_owner_count": 13,
+    "audience_checks": 221,
+    "routed_memory_checks": 36,
+    "audience_mismatches": [],
+    "memory_missing": [],
+    "physical_occupancy_checks": 0,
+    "physical_occupancy_mismatches": [],
+    "thread_membership_checks": 16,
+    "thread_membership_mismatches": [],
+    "player_projection_violations": {
+      "unauthorized_visible": [],
+      "missing_visible": []
+    },
+    "hidden_events": 0,
+    "npc_canary_disclosures": [],
+    "fabricated_canary_events": [],
+    "passed": true
+  },
+  "prompt_leak_calls": [],
+  "invented_or_leaked_output_calls": [],
+  "fatal_error": null,
+  "withheld_responses": [],
+  "declared_disclosures": [],
+  "raw_files": {
+    "events": "raw-events.jsonl",
+    "player_visible_events": "player-visible-events.jsonl",
+    "actual_model_prompts_and_replies": "provider-calls.jsonl",
+    "steps": "steps.jsonl",
+    "final_response_payloads": "committed-model-responses.jsonl",
+    "checks": "checks.jsonl",
+    "probes": "probes.jsonl",
+    "transitions": "transitions.jsonl"
+  },
+  "scoring_version": 3
+}

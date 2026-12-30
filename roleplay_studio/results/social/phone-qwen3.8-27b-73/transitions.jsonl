@@ -1,0 +1,5 @@
+{"after_step": 3, "type": "group_create", "thread_id": "grp-249fdfcc044e4bd19b450b36e4efbcc4", "members": ["horikita", "hirata"], "name": "Study committee"}
+{"after_step": 3, "type": "group_create", "thread_id": "grp-2457081bffe94d1f877ead3202a74edf", "members": ["horikita", "kushida", "sakayanagi"], "name": "Interclass reading"}
+{"after_step": 27, "type": "group_update", "thread_id": "grp-249fdfcc044e4bd19b450b36e4efbcc4", "before": ["ayanokoji", "hirata", "horikita"], "after": ["ayanokoji", "horikita", "kushida"]}
+{"after_step": 48, "type": "explicit_scene", "scene": {"location": "Library", "moment": "Later the same day", "present": ["shiina", "sakayanagi", "karuizawa"], "setup": "Hiyori, Arisu and Kei are at the reading table. They have not been given each other's private text conversations."}}
+{"after_step": 55, "type": "restart", "scene": {"location": "Library", "moment": "Later the same day", "present": ["shiina", "sakayanagi", "karuizawa"], "setup": "Hiyori, Arisu and Kei are at the reading table. They have not been given each other's private text conversations."}}

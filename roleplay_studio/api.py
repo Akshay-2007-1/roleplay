@@ -105,6 +105,10 @@ class ModelInput(BaseModel):
     model: str
 
 
+class ActorModelInput(BaseModel):
+    model: str | None=None
+
+
 class RecallInput(BaseModel):
     actor: str
     query: str = Field(min_length=1,max_length=2000)
@@ -170,6 +174,12 @@ def set_scene(session_id:str, request:SceneInput):
 def set_model(session_id:str, request:ModelInput):
     try: return get_session(session_id).update_model(request.model)
     except ValueError as exc: raise HTTPException(400,str(exc)) from None
+
+
+@app.put("/api/sessions/{session_id}/actors/{actor}/model")
+def set_actor_model(session_id:str,actor:str,request:ActorModelInput):
+    try:return get_session(session_id).set_actor_model(actor,request.model)
+    except ValueError as exc:raise HTTPException(400,str(exc)) from None
 
 
 @app.get("/api/sessions/{session_id}/phone")
@@ -300,6 +310,18 @@ def benchmarks():
                                "summary":data.get("summary"),"metrics":data.get("metrics",{}),
                                "probes":[{k:v for k,v in p.items() if k in {"name","passed","actual","context_recall","context_leaks","leaks","expect","found","uncertainty"}} for p in probes]}
             except (OSError,ValueError): continue
+    for path in (HERE/"results"/"social").glob("*/report.json"):
+        try:
+            data=json.loads(path.read_text(encoding="utf-8"));summary=data["summary"]
+            run="campus-"+summary["scenario"]; model=summary["model"]
+            probes=[{k:v for k,v in p.items() if k in {"name","passed","actual","context_recall","context_leaks","leaks","expect","found","uncertainty"}} for p in data["probes"]]
+            if summary["scenario"]=="persona":
+                probes=[{"name":p["actor"]+" · "+p["case"],"passed":p["lexical_rubric_passed"],"actual":p["dialogue"]} for p in data.get("persona",[])]
+            result[(run,model,summary["seed"])]=dict(run=run,model=model,seed=summary["seed"],kind="campus",
+                turns=summary["steps"],target_turns=summary["target_steps"],complete=bool(summary["completed"]),status="completed",
+                summary={**summary,"mean_turn_seconds":summary["mean_step_seconds"]},metrics=summary["metrics"],
+                probes=probes)
+        except (OSError,ValueError,KeyError,TypeError):continue
     return list(result.values())
 
 

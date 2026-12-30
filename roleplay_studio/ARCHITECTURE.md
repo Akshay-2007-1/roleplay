@@ -56,13 +56,19 @@ flowchart TB
 
 Every event is saved with a stable ID and an immutable audience before MASM delivery. Rooms and phone groups are separate. Group membership changes are recorded as distinct observations, and no group member receives pre-join messages. Player history and notifications contain actual player receipts only. The phone directory shows co-presence, last personally observable locations or `?`, avoiding omniscient backstage information.
 
+If two NPCs hold a quiet private exchange at a populated venue, the host can create a distinct observed-meeting event for actual co-located bystanders. A witness can remember meeting participants and location without acquiring the words or secrets exchanged. Their later decision to report the observed encounter creates a new attributed receipt for whoever actually receives that report.
+
 Private facts remain in their owner's store and the retrieval context identifies the original source channel, sender and actual recipients. The model may use a remembered private agreement as motivation for a gesture, tactical decision or changed attitude. To deliberately disclose a private detail beyond its original audience, the model must explicitly cite its own source and reason. An exact-identifier check plus a separate owner-scoped semantic review checks candidate visible responses for undeclared releases. A withheld response does not become a shared memory. A declared release produces actual new receipt evidence for only the new recipients. Natural-language reviewer accuracy is an empirical property and is tested separately from the hard routing boundary.
+
+Explicit historical questions receive an additional owner-scoped check for unsupported prior-event claims or denial despite available evidence. If needed, the character has one opportunity to revise using the original personal evidence. A deliberately declared bluff remains possible, and its private reason is stored with the owner's intention. Dialogue is attributed evidence of a statement, while its underlying claim remains unverified until separately observed.
 
 ### Autonomous decisions
 
 The scheduler chooses an eligible character and opportunity, prepares a prompt with only that character's personal evidence, releases the room lock for inference, then validates the selected delivery channel and physical state. It records the structured response before routing any event. A single per-story job prevents duplicated autonomous ticks. Durable world-tick and reply IDs support replay after interruption. The scheduler can arrange a private exchange between NPCs, give their interlocutor a separate response, publish a campus notice, send a direct message, or allow an ordinary solo activity.
 
 Arisu's agenda emphasizes intellectual leverage, factional strategy and precise challenges. Ryuen favors intimidation, pressure, risk and practical bargains. Horikita, Ichinose, Kushida, Hashimoto and other NPCs have their own distinct ambitions. MASM deliberation, affect and relationship reviews preserve subjective changes with actual evidence. Neither character can acquire another agent's private perspective by accessing a shared transcript.
+
+For significant interpersonal events, a private appraisal can establish, revise or hold an owner-specific relationship dimension with cited actual evidence. The current appraisal is available to future character prompts independently of dialogue. Character-specific model overrides also preserve the underlying memory store, goals and location. No model name is part of a character's memory identity.
 
 Autonomous activity runs while the browser has an active story and sends campus pulses. It pauses when disabled; reopening a story resumes future ticks without inventing a backlog of events while the application was closed.
 
